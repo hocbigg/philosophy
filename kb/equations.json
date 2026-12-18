@@ -4966,7 +4966,7 @@
     "entry": "carcassi",
     "latex": "\\frac{\\phi}{2\\pi}=\\frac pq,\\ \\cos\\phi\\in\\mathbb Q\\iff q\\in\\{1,2,3,4,6\\}:\\quad \\phi\\in\\{0,\\tfrac\\pi3,\\tfrac\\pi2,\\tfrac{2\\pi}3,\\pi,\\tfrac{4\\pi}3,\\tfrac{3\\pi}2,\\tfrac{5\\pi}3\\};\\quad 2\\cos n\\theta=P_n(2\\cos\\theta),\\ \\ P_{n+1}=xP_n-P_{n-1}\\ \\text{monic, integer}",
     "source_kind": "derived",
-    "source": "derived: elementary facts under T. Palmer, arXiv:2602.16382 (read through an automated summary)",
+    "source": "derived: elementary facts under T. Palmer, arXiv:2602.16382",
     "model": "rational_states",
     "notes": "The number 2 cos(n t) is a monic polynomial with integer coefficients in 2 cos t. If t is a rational part of a turn, some multiple of it is a full turn, so 2 cos t is a root of a monic integer polynomial; a rational root of such a polynomial is an integer, and 2 cos t lies between -2 and 2. So the cosine is 0, +-1/2 or +-1. Equivalently, the degree of 2 cos(2 pi/q) is half the totient of q, which is 1 only for q = 3, 4, 6. Palmer's theory rests on this theorem: on his discrete sphere a rational angle and a rational cosine exclude each other except at these places. The same eight directions are eight of the twelve edge directions of the Spectre, whose angles are multiples of 30 degrees; the other four have cosine +-sqrt(3)/2, and sqrt 3 = 2 cos 30 is the Hat's edge ratio. That coincidence is a remark about the number 12 and is not in the paper.",
     "verified": [
@@ -4989,7 +4989,7 @@
     "entry": "carcassi",
     "latex": "\\cos^2\\tfrac\\theta2=\\frac mL,\\ \\frac{\\phi}{2\\pi}=\\frac nL:\\quad \\#=L(L-1)+2\\ \\ (14\\ \\text{at}\\ L=4);\\qquad \\Delta(\\cos\\theta)\\,\\Delta\\phi=\\frac2L\\cdot\\frac{2\\pi}L=\\frac{4\\pi}{L^2}",
     "source_kind": "derived",
-    "source": "derived: elementary facts under T. Palmer, arXiv:2602.16382 (read through an automated summary)",
+    "source": "derived: elementary facts under T. Palmer, arXiv:2602.16382",
     "model": "rational_states",
     "notes": "With the poles counted once the level-L sphere has L - 1 circles of L points and two poles. Because cos^2(theta/2) = (1 + cos theta)/2, the grid is evenly spaced in cos theta and in phi, and these are the canonical coordinates of the sphere: its area form is d phi d(cos theta). Every cell of the grid has the same area, 4 pi/L^2, and L^2 of them cover the sphere. So Palmer's discretisation is a count of states by equal cells of the symplectic area, which is the measure the derivation of Carcassi arrives at from the other side: there the continuum and its invariant density are derived from assumptions on states, here the continuum is denied and the cells are taken as primary. The logarithm of the count grows as 2 ln L. At L = 1 there are two points, a bit.",
     "verified": [
@@ -5011,7 +5011,7 @@
     "entry": "carcassi",
     "latex": "\\mu=\\frac1L\\sum a_k=\\cos\\theta,\\ \\ \\sigma^2=1-\\mu^2=\\sin^2\\theta;\\qquad i(a_1,a_2)=(-a_2,a_1),\\ i^2=-1,\\ i^{\\mathsf T}\\omega\\,i=\\omega;\\quad I^2=J^2=K^2=-1,\\quad IJ=K=-JI\\quad\\text{(signed permutations of four signs)}",
     "source_kind": "derived",
-    "source": "derived: elementary facts under T. Palmer, arXiv:2602.16382 (read through an automated summary)",
+    "source": "derived: elementary facts under T. Palmer, arXiv:2602.16382",
     "model": "rational_states",
     "notes": "A string of L signs with a fraction cos^2(theta/2) of plus signs has mean cos theta and variance sin^2 theta, for every string. The operator that Palmer uses for the imaginary unit sends a pair of signs to the second negated and the first; it is a signed permutation, so it maps strings of signs to strings of signs, its square is negation and its fourth power the identity. As a matrix it is the rotation by a quarter turn, which preserves the symplectic form: it is the complex structure J of the derivation's account of the inner product (models/complex_inner_product.py), found there from the invariance of a product state and taken here as a permutation. On four signs there are signed permutations with the quaternion relations; the three displayed in the model are our choice, since the paper's own definitions did not survive extraction, and only the relations it states are claimed.",
     "verified": [
@@ -5033,7 +5033,7 @@
     "entry": "carcassi",
     "latex": "n_x^2+n_y^2+n_z^2=1:\\quad (1-n_x^2)(1-n_z^2)-n_y^2=n_x^2n_z^2\\ \\ge0\\ \\Longrightarrow\\ \\sigma_x\\,\\sigma_z\\ \\ge\\ |\\langle\\sigma_y\\rangle|,\\qquad \\sigma_a=\\sqrt{1-n_a^2}",
     "source_kind": "derived",
-    "source": "derived: elementary facts under T. Palmer, arXiv:2602.16382 (read through an automated summary)",
+    "source": "derived: elementary facts under T. Palmer, arXiv:2602.16382",
     "model": "rational_states",
     "notes": "Let a unit vector make angles t', t and t'' with three orthogonal axes, so that its components are the three cosines. Then sin t' sin t'' is at least |cos t|, with equality when the vector lies in a coordinate plane containing the middle axis, because the difference of the squares is n_x^2 n_z^2. For a qubit the components are the expectations of the Pauli matrices and sqrt(1 - n^2) their spreads, so this is the Robertson relation sigma_x sigma_z >= |<sigma_y>|. In the language of bit strings the spread of a string is sin and its mean cos. Reading the paper's inequality this way is ours, since its triangle was not legible in the text we had; the paper goes on from it to position and momentum by an averaging step that is not checked here. The uncertainty relation of the derivation is reached differently, from the Gaussian pair (qmo_gaussian_pair).",
     "verified": [
