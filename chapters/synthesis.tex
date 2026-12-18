@@ -42,9 +42,9 @@ Barbour's relational programme (Part~II) does not get a column of its own becaus
 \label{syn:tab:discrete}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
 \toprule
- & Rational states (Palmer) & Tilings (Hartshorn--Romanov) & Computed model and where \\
+ & Rational states (Palmer) & Tilings & Computed model and where \\
 \midrule
-What is a law & A restriction of the state space to rational points; measurement independence fails for exact settings & A global condition on the tiling, not a local rule; a hole has one filling & Oscillator end conditions; Niven's theorem; hole radius bound (sections~\ref{mf:time}, \ref{mf:rational}, \ref{mm:ribbons}) \\
+What is a law & A restriction of the state space to rational points; measurement independence fails for exact settings & A global condition on the tiling, not a local rule; a hole has one filling & Oscillator end conditions; Niven's theorem; the Laurent phenomenon and the exit of Somos-8; hole radius bound (sections~\ref{mf:time}, \ref{mf:rational}, \ref{sm:sec:laurent}, \ref{mm:ribbons}) \\
 \addlinespace
 The quantum state & A string of $L$ signs; $i$ a signed permutation & A bit per cone point, read as a spin-$\tfrac12$ & The level-$L$ sphere; the register count and Temperley--Lieb loop values (sections~\ref{mf:rational}, \ref{mm:spins}) \\
 \addlinespace
@@ -105,9 +105,13 @@ Cells show ``superquantum'' correlations $S>2\sqrt2$ & \stF\ (contradicts quantu
 The microtubule lattice realizes $G_2/U(2)$ and its Chern numbers protect $5{,}281$ states & \stF & a computed Berry curvature for the actual lattice \\
 Nanoconfined water around microtubules is in a hexatic or premelting phase that shields vibrational coherence & \stC & the D$_2$O and $^2$H~NMR tests of section~\ref{bio:sec:tests} \\
 Zizzi's register: $10^9$ is a step index of a $10^{18}$-qubit register; growth is an isometry (section~\ref{mf:copying}) & \stE\ (arithmetic) & -- \\
+Objective reduction would be a loss with no environment; every computed loss has one (Part~IV, section~\ref{sr:sec:dilation}) & \stC\ (mine) & a reduction model in which no dilation exists, or a demonstration that one always does \\
 Only rational qubit states are physical (Part~V) & \stC & an interference experiment at an irrational phase ratio; the paper is not peer reviewed \\
 The boundary bound of the gauged tiling register, one bit per cut edge (Part~V) & \stE\ count; \stC\ origin & a ground state violating the bound; a derivation of the area law \\
 The Spectre tiling is an all-at-once structure with no local flips (Part~V) & \stC & a finite local rearrangement \\
+A self is a distribution behind a Markov blanket, finite relative to a world that is infinite relative to it (Part~I, section~\ref{eh:sec:horizon}) & \stC\ (mine) & a case in which the relational account of the self fails where this model succeeds, or the reverse \\
+The Laurent phenomenon is a small model of a law that is not a regularity: a global constraint no step generates and no finite stretch certifies (Part~V, section~\ref{sm:sec:laurent}) & \stC\ (mine) & an account of modal force on which an algebraic identity does not qualify \\
+A floating-point Somos run leaves the exact sequence where the numerator passes $2^{53}$; the ``phase transition'' of the earlier draft is the register's (Part~V, section~\ref{sm:sec:register}) & \stE & -- \\
 TI and OR assign collapse different triggers; the derivation can take either but not both (claim~\ref{orr:claim:ordering}) & \stC\ (mine) & a derivation of one trigger from the other \\
 \bottomrule
 \end{longtable}}
@@ -156,6 +160,7 @@ The saying & Its precise version & Verdict \\
 \midrule
 Crystals hold energy and have a vibration & A lattice keeps information in its defects and has a phonon band structure (Parts~I, IV, V) & survives; the crystal does not know you are there \\ \addlinespace[2pt]
 Everything is connected & A correlation that carries no signal; a budget in ebits (Part~I) & survives \\ \addlinespace[2pt]
+Nobody can really know you & A self is a distribution behind a Markov blanket; the world reads only the blanket (Part~I) & survives; connection is containment, one way \\ \addlinespace[2pt]
 We were all one at the beginning & A register with no locally readable bit (Parts~I, V) & changed \\ \addlinespace[2pt]
 The universe is conscious & Objective reduction as proto-experience (Part~IV); a postulate in Part~I & a hypothesis, tagged~\stC/\stF \\ \addlinespace[2pt]
 Manifesting; the future reaches back & An all-at-once constraint with a future input and no signal (Parts~I, II) & not in the physics \\ \addlinespace[2pt]
@@ -167,7 +172,9 @@ Putting it out there; the universe responds & Offer and confirmation waves; the 
 Karma; nothing is free & One bit per measurement, paid at the measurement (Part~III) & survives as bookkeeping, not as justice \\ \addlinespace[2pt]
 Your body knows; plants feel & Cellular cognition and phonon condensation in proteins (Part~IV) & a hypothesis, tagged~\stC \\ \addlinespace[2pt]
 Expanding consciousness & A register that grows is an isometry, not a unitary (Part~IV) & changed \\ \addlinespace[2pt]
+Nothing is ever lost; the universe remembers & Pseudo-Hermiticity, dilation and the Page curve: the count is conserved across a cut (Part~IV) & survives; nothing inside can read the record \\ \addlinespace[2pt]
 Sacred geometry; numbers are the language of nature & Rational states and Niven's theorem; aperiodic monotiles (Part~V) & changed; nothing picks the golden ratio \\ \addlinespace[2pt]
+It's all Fibonacci & Tile counts obey a recurrence with an algebraic unit as growth rate (Part~V) & survives; no ratio of counts is a constant \\ \addlinespace[2pt]
 Everything is energy & Determinism as conservation of information (Appendix~\ref{app:mechanics}) & one unit short \\ \addlinespace[2pt]
 \bottomrule
 \end{tabularx}
