@@ -1,0 +1,57 @@
+% Chapter source for Part IV. Label prefix: mf:.
+% Adapted by tools/import_metaphysics.py from book/micro_*.tex of github.com/crustos/metaphysics (B. Hartshorn and
+% T. Romanov). The prose is theirs as written there; references into that book's appendices are re-pointed here.
+\begin{abstract}
+Kastner argues that Maxwell's demon is defeated by the entropy cost of measurement, not of erasure, and with Schlatter models the entropy produced when an absorption localizes an absorber. The quantity is one bit, $\ln 2$, and this chapter shows that the same number appears in the derivation's entropy law, in Boltzmann's formula, in the tiling register, in the classical uncertainty relation and in the measurement of a qubit, so that the cost of a measurement can be stated in several languages that agree. It then sets two elementary facts under the transactional interpretation of Part~IV, the retarded and advanced Green functions and the time-reversed conjugate of a Schr\"odinger solution, and notes that interference needs every component of a state.
+\keywords{Entropy $\cdot$ Landauer $\cdot$ Maxwell's demon $\cdot$ Advanced waves $\cdot$ Born rule}
+\end{abstract}
+
+Part~IV presented the transactional interpretation as an account of what a measurement is. This chapter asks what it costs, and finds that the derivation of Part~II, the tilings of Part~VI and Kastner's thermodynamic papers give the same answer in different units. It then isolates the two pieces of textbook mathematics that the transactional picture rests on, so that a reader can see exactly which of its claims go beyond them.
+
+\section{What a measurement costs: one bit}\label{mf:bit}
+Kastner argues that Maxwell's demon is defeated by the entropy cost of measurement and not of erasure: localising a
+molecule in a Szilard engine costs the quantity usually attributed to Landauer's principle~\cite{kastner-demon}. With
+Schlatter she models the entropy that must be produced when the absorption of a photon localises the
+absorber~\cite{schlatter-kastner}.
+
+The quantity is $\ln 2$, and it runs through the book. Halving the range of a uniform distribution lowers its
+information entropy by $\ln 2$, which is the entropy law with a Jacobian of two; in Boltzmann's formula it is
+$k_B\ln 2$ \checked{Eq.~\eqref{ceq:gcr_one_bit}}. It is the entropy of one bit of the tiling register, the bound per
+cut edge of the gauged model \checked{Eq.~\eqref{ceq:ghr_boundary_bound}}, and, compared with the semiclassical count,
+$4\ln 2$ Planck areas per edge. The classical uncertainty relation of the derivation says what localising costs at
+fixed entropy: the spread in momentum must grow \checked{Eq.~\eqref{ceq:ccl_uncertainty}}. The same number appears when a qubit with equal
+weights is measured and the outcome not kept: the state goes from pure to diagonal and its entropy from zero to $\ln2$
+\checked{Eq.~\eqref{ceq:cz_way_out}}. So the book can state the
+size of the cost in several languages and show they agree. When it is paid, at measurement or at erasure, is a
+question about irreversible processes, which a derivation built on reversible evolution leaves open by construction.
+
+
+\section{Retarded, advanced, and half of each}\label{mf:waves} Kastner's transactional picture takes the quantum state as an offer wave
+and the response of an absorber as a confirmation wave, after the half-retarded, half-advanced field of Wheeler and
+Feynman~\cite{kastner-ti-overview}. Two elementary facts sit under it. The wave equation has a retarded and an advanced
+Green function, one in each light cone, and their difference is a free solution; and for the Schr\"odinger equation the
+conjugate of a solution, with time reversed, is again a solution, so the adjoint of an offer wave is a time-reversed offer
+wave, and the product of the two is the Born weight \checked{Eq.~\eqref{ceq:akp_advanced_retarded}}
+(Figure~\ref{fig:ph-waves}). For a packet with real symmetric initial data the two coincide; with a momentum kick they do not.
+These are properties of two equations. That absorbers answer with confirmation waves, and that this is how events
+happen, are Kastner's claims and are not tested. Note also that the derivation's own remark, that deterministic and reversible
+evolution cannot supply an arrow, applies equally to the time-symmetric equations used here.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/fig_ph_waves.pdf}
+\caption{Retarded and advanced. (a)~The two Green functions of the one-dimensional wave equation, one in each light cone. (b)~A Schr\"odinger packet $\psi(x,2)$ and the time reverse of its conjugate, $\psi^*(x,-2)$: for real symmetric initial data they coincide, and with a momentum kick they do not (red).}\label{fig:ph-waves}
+\end{figure}
+
+
+
+\section{Interference needs every component}\label{mf:interference}
+Kastner's analysis of a nested-interferometer experiment argues that an account using only one component of the
+wave function cannot match the data~\cite{kastner-photons}. The book has nothing to say about that experiment or
+about the interpretations compared. The one point of contact is elementary: in the derivation amounts of material add
+with a term in the cosine of the phase difference, so a component cannot be dropped without changing the count, and
+in the model of fragment labels that term is a correlation coefficient
+\checked{Eq.~\eqref{ceq:cip_interference}}.
+
+
+\section*{Sources}
+Kastner on the demon~\cite{kastner-demon}, Schlatter and Kastner on entropy production~\cite{schlatter-kastner}, Kastner's overview of the transactional interpretation~\cite{kastner-ti-overview} and on nested interferometers~\cite{kastner-photons}, all as abstracts or excerpts. Models \texttt{carcassi\_bridges.py}, \texttt{adlam\_kastner.py}, \texttt{carcassi\_zizzi.py}; Appendix~\ref{app:checks}.

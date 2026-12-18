@@ -1,0 +1,65 @@
+% Chapter source for Part VI. Label prefix: mf:.
+% Adapted by tools/import_metaphysics.py from book/micro_*.tex of github.com/crustos/metaphysics (B. Hartshorn and
+% T. Romanov). The prose is theirs as written there; references into that book's appendices are re-pointed here.
+\begin{abstract}
+The derivation obtains the continuum from assumptions about states. Tim Palmer argues the opposite, that the continuum of Hilbert space is the source of quantum mechanics' puzzles, and proposes to keep only the states of a qubit whose squared amplitude and phase are rational with a common denominator. This chapter checks the mathematics underneath, Niven's theorem and the count of points on the rational sphere, and finds that the discretization is a count of states by cells of the very measure the derivation reaches from the other direction, so the two programmes disagree about which is primary and not about the measure. A second section follows a number that recurs through Part~VI, $4+\sqrt{15}$, from the Spectre tiling to the Kasner solutions of general relativity, and says why the coincidence is a fact about continued fractions and not about cosmology.
+\keywords{Discreteness $\cdot$ Rational quantum mechanics $\cdot$ Niven's theorem $\cdot$ Kasner $\cdot$ Continued fractions}
+\end{abstract}
+
+Every programme so far has accepted the continuum of states that Part~II derives. This Part asks what changes if one does not. The first chapter takes a proposal that keeps only finitely many states of a qubit; the second takes the aperiodic tilings, which are discrete state spaces that can be counted exactly, and asks what the derivation's ideas mean on them.
+
+\section{Against the continuum: rational states}\label{mf:rational}
+The derivation of Carcassi obtains the continuum: densities, differentiable state variables and an invariant measure
+follow from assumptions on states (section~\ref{pm:sec:count}). T.~Palmer argues the opposite, that the continuum of
+Hilbert space is the source of the puzzles of quantum mechanics, and proposes to keep only the states of a qubit whose
+squared amplitude and phase are rational with a common denominator $L$~\cite{palmer-raqm}. We read this preprint
+through an automated summary of its text, in which several equations were garbled, and did not read its companion papers;
+it is not peer reviewed. What can be checked without taking a side is the mathematics underneath.
+
+The engine is Niven's theorem: an angle that is a rational part of a turn has a rational cosine at only eight places,
+the multiples of $60^\circ$ and $90^\circ$, because $2\cos n\theta$ is a monic integer polynomial in $2\cos\theta$
+\checked{Eq.~\eqref{ceq:rqs_niven}}. The level-$L$ sphere has $L(L-1)+2$ points, fourteen at $L=4$, and they sit on a grid that is
+even in $\phi$ and in $\cos\theta$, the canonical coordinates of the sphere, so every cell has the same symplectic area
+\checked{Eq.~\eqref{ceq:rqs_sphere_count}} (Figure~\ref{fig:ph-rational}). The discretisation is therefore a count of states
+by cells of the measure that the derivation reaches from the other direction, and the two programmes disagree about which
+is primary and not about the measure. A state is a string of $L$ signs, whose mean is $\cos\theta$ and whose spread is
+$\sin\theta$; the imaginary unit is the signed permutation $(a_1,a_2)\mapsto(-a_2,a_1)$, which is the complex structure
+of the derivation (section~\ref{pm:sec:mereology}), and four signs carry quaternions \checked{Eq.~\eqref{ceq:rqs_bit_strings}}.
+An inequality between two sines and a cosine, read for the angles from a unit vector to three orthogonal axes, is the
+uncertainty relation of a qubit \checked{Eq.~\eqref{ceq:rqs_inequality}}; that reading is ours.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/fig_ph_rational.pdf}
+\caption{Rational states, after~\cite{palmer-raqm}. (a--c)~The points of the level-$L$ sphere in the coordinates $(\phi/2\pi,\cos\theta)$, in which area is uniform: $L-1$ circles of $L$ points and the two poles (red), on a grid of $L^2$ equal cells. (d)~The twelve directions at multiples of $30^\circ$: eight have a rational cosine (Niven's theorem) and four have $\pm\sqrt3/2$; the numbers count the edges of the Spectre in each direction.}\label{fig:ph-rational}
+\end{figure}
+
+
+Two remarks connect it to the rest of this chapter. Palmer locates the violation of Bell's inequality in a failure of
+measurement independence for the exact settings, and calls the result holism and not nonlocality; this sits beside the
+all-at-once road of Adlam, where the constraint is on the whole history, and we have checked neither argument; what giving
+up measurement independence alone can and cannot do is computed in section~\ref{mf:independence}. And the
+edges of the Spectre run in all twelve directions at multiples of $30^\circ$: eight of these are Niven's angles and the
+other four have cosine $\pm\sqrt3/2$, the number that sets the Hat's edge ratio (section~\ref{mm:connections}). That is a
+remark about the number twelve and is not in his paper.
+
+
+\section{An orbit that closes: Kasner exponents}\label{mf:kasner}
+The monotile note of Hartshorn and Romanov meets a cosmological map in one place. The Kasner solutions of 1921 have
+power-law exponents with $\sum p_i=1$ and $\sum p_i^2=1$, so that the volume grows linearly in time and the second
+condition is a constraint, the vanishing of a Hamiltonian, as the invariant Hamiltonian vanishes on the states in the
+relativistic derivation (section~\ref{pm:sec:count}) \checked{Eq.~\eqref{ceq:akp_kasner}}. Parametrised by one number $u$, they lie
+on a circle (Figure~\ref{fig:ph-kasner}), and the step $u\to u-1$ that takes one epoch to the next acts on them by a
+fractional-linear map. On the orbit of $3+\sqrt{15}$ the exponents return after seven epochs, with the multiplier
+$(4+\sqrt{15})^2$ that is the fourth power of the Spectre's length factor. That is a fact about a continued fraction and
+the unit of $\mathbb Z[\sqrt{15}]$, and holds for every periodic one; the tiling does not dictate the cosmology or the
+reverse (section~\ref{mm:connections}).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/fig_ph_kasner.pdf}
+\caption{Kasner exponents. (a)~The exponent triples of the closed Mixmaster orbit of $3+\sqrt{15}$ on the Kasner circle, the intersection of the plane $\sum p_i=1$ with the sphere $\sum p_i^2=1$; the squares mark the pure axes. (b)~The exponents against epoch, repeating after seven epochs.}\label{fig:ph-kasner}
+\end{figure}
+
+
+
+\section*{Sources}
+Palmer~\cite{palmer-raqm}, read through an automated summary of a preprint in which several equations were garbled; Kasner~\cite{kasner-1921}. Models \texttt{rational\_states.py} and \texttt{adlam\_kastner.py}; Appendix~\ref{app:checks}.

@@ -1,0 +1,58 @@
+% Chapter source for Part V. Label prefix: mf:.
+% Adapted by tools/import_metaphysics.py from book/micro_*.tex of github.com/crustos/metaphysics (B. Hartshorn and
+% T. Romanov). The prose is theirs as written there; references into that book's appendices are re-pointed here.
+\begin{abstract}
+Paola Zizzi models the inflationary universe as a register of qubits on de Sitter horizons that grows by one Planck area per Planck time, and reads the decoherence of this history as an objective reduction in Penrose's sense and a conscious event, comparing its scale with the Hameroff--Penrose tubulin count. We read both papers in full. The claims about consciousness are not statements a computation can reach; the arithmetic is, and this chapter checks it, with four corrections, and then reads the model with the derivation: the growth of the register is an isometry and not a unitary, so it is not deterministic reversible evolution of one system, which is why time can come from it; and the no-cloning theorem that Zizzi invokes is a consequence of the derivation's assumptions, while her way out, copying after collapse, produces correlated records and not independent registers.
+\keywords{Objective reduction $\cdot$ Holography $\cdot$ Qubits $\cdot$ No-cloning $\cdot$ Cosmology}
+\end{abstract}
+
+Part~V presented objective reduction as a process with a gravitational trigger and Orch~OR as its biological application. Zizzi's proposal is its cosmological application: a universe-sized register whose single decoherence event is an objective reduction. It belongs in this book because it is a counting model, and counting is what the derivation of Part~II says mechanics is.
+
+\section{A register that grows, and what can be copied}\label{mf:copying}
+P.~A.~Zizzi models the inflationary universe as a register of qubits on de Sitter horizons: at the $n$-th Planck time the
+horizon has $(n+1)^2$ Planck areas and as many qubits, and time is the growth of the entropy~\cite{zizzi-holography}. In a
+second paper she reads the decoherence of this history, placed at $n=10^9$, as an objective reduction in Penrose's sense
+and a conscious event, and compares the number with the $10^9$ tubulins of the Hameroff--Penrose
+model~\cite{zizzi-consciousness,penrose-reduction}. We read both in full. The claims about consciousness are not
+statements a computation can reach, and we say nothing for or against them. The arithmetic can be checked, and the model
+is a counting model, which is why it belongs in this book.
+
+The numbers hold with four remarks \checked{Eqs.~\eqref{ceq:zq_register}--\eqref{ceq:zq_lambda}}. The energy of the
+level $n=10^9$ is $1.2\times10^{10}$~GeV by the papers' own formula, not the $10^{11}$~GeV printed, while the temperature
+printed beside it, $10^{23}$~K, is right \checked{Eq.~\eqref{ceq:zq_threshold}}. The entropy of $N$ qubits, $N\ln2$, and
+the horizon entropy $N/4$, called mostly equivalent, differ by $4\ln2$, the number of Planck areas per bit met in
+section~\ref{mf:bit} \checked{Eq.~\eqref{ceq:zq_entropies}}. The uncertainty relation between two levels holds from the
+level of zero energy and between no two levels, since that would need a ratio equal to the square of the golden ratio
+\checked{Eq.~\eqref{ceq:zq_spectrum}}. And the quantised cosmological constant, evaluated at the Hubble time, is $H^2/c^2$:
+its agreement with observation is the statement that the dark-energy fraction is of order one today
+\checked{Eq.~\eqref{ceq:zq_lambda}}. The coincidence of $10^9$ with the tubulin count is between a step index, whose
+register has $10^{18}$ qubits, and a count; the two threshold energies differ by $5\times10^{33}$.
+
+Read with the derivation, a register of $N$ qubits is $N$ independent variables of two labels each, with $2^N$ joint
+labels, and its entropy is the logarithm of that count \checked{Eq.~\eqref{ceq:cz_counting}}. A step between horizons
+multiplies the count. It is therefore not a bijection, and the operator that adds a qubit is an isometry and not a unitary
+\checked{Eq.~\eqref{ceq:cz_isometry}}: in the derivation's terms the growth of the register is not the deterministic and
+reversible evolution of one system, which agrees with the derivation's remark that such evolution cannot define time and
+with Zizzi's choice to take time from the growth of entropy. The entropy step is the entropy law with the Jacobian read as
+the growth of the count; a single marker on the horizon would gain only the logarithm of the area factor, as a
+distribution over a tile does under inflation \checked{Eq.~\eqref{ceq:cz_entropy_law}}.
+
+\paragraph{No cloning, and the way out.} Zizzi argues that the register cannot reproduce itself, by the no-cloning
+theorem, and that there is a way out: when it collapses to classical bits, these can be copied. The elementary content
+divides in three. A bijection copies labels: adding a source to a blank writes the source on the blank. It does not copy a
+distribution over labels, because it conserves the entropy and two independent copies would have twice as much; what it
+makes are perfectly correlated copies~\cite{daffertshofer-classical-cloning} \checked{Eq.~\eqref{ceq:cz_classical_copy}}.
+The same permutation of basis labels is a unitary that copies basis states and sends a superposition to an entangled
+state, and a map that preserves inner products can copy two states only if they are orthogonal or
+equal~\cite{wootters-zurek-cloning} \checked{Eq.~\eqref{ceq:cz_no_cloning}}. Since preserving the inner product is what the
+derivation obtains for deterministic and reversible evolution of irreducible material (section~\ref{pm:sec:mereology}), no
+cloning is a consequence of its assumptions, and Zizzi's first step stands. After a measurement in the basis the state is
+diagonal, a distribution over labels, and the copying map gives two systems each in that
+state~\cite{barnum-broadcasting} \checked{Eq.~\eqref{ceq:cz_way_out}}. But the measurement is many to one and so lies
+outside reversible evolution, as the derivation leaves it; the copies are correlated records and not independent
+registers; and the phases, which made the register quantum, are in neither. Whether a copied record has ``the same
+organization'' as what was measured is where the arithmetic stops and her argument begins.
+
+
+\section*{Sources}
+Zizzi~\cite{zizzi-holography,zizzi-consciousness}, read in full; Penrose~\cite{penrose-reduction}; on cloning and broadcasting~\cite{wootters-zurek-cloning,daffertshofer-classical-cloning,barnum-broadcasting}. Models \texttt{zizzi\_qubits.py} and \texttt{carcassi\_zizzi.py}; Appendix~\ref{app:checks}.

@@ -1,6 +1,6 @@
 % Chapter source for Part VI. Label prefix: syn:
 \begin{abstract}
-The four programmes of this book agree on where deterministic, reversible evolution stops and disagree on what lies beyond. This chapter sets them side by side on five questions: what a law is, what the quantum state is, what a measurement is, where the arrow of time comes from, and what place the experimenter has. It then gives a reading path through the primary literature, keyed to the curriculum, and a set of projects in which the reader reconstructs, compares and extends the arguments.
+The programmes of this book agree on where deterministic, reversible evolution stops and disagree on what lies beyond. This chapter sets the four main ones side by side on five questions: what a law is, what the quantum state is, what a measurement is, where the arrow of time comes from, and what place the experimenter has; a second table places the discrete proposals of Part~VI and the computed chapters against the same questions, in the vocabulary of the taxonomy adopted in Part~III. It then gives a reading path through the primary literature, keyed to the curriculum, and a set of projects in which the reader reconstructs, compares and extends the arguments.
 \keywords{Comparison $\cdot$ Determinism $\cdot$ Reading path $\cdot$ Projects}
 \end{abstract}
 
@@ -32,7 +32,32 @@ The experimenter & Presupposed; outside the theory & A subsystem under global co
 \end{tabular}
 \end{table}
 
-Three patterns in the table are worth stating.
+The vocabulary of table~\ref{syn:tab:compare} is the one fixed in the taxonomy chapter (section~\ref{mf:independence}): \emph{time-reversible} means deterministic in both directions, which on a finite state space is a bijection; \emph{all-at-once} means a law that assigns probability to whole histories; \emph{superdeterministic} means a model that gives up statistical independence between hidden variables and settings while reproducing quantum predictions; \emph{retrocausal} means one with a future input requirement. In those words the derivation is time-reversible by assumption, Adlam's constraints are all-at-once, the transactional interpretation has a future input in its confirmation waves but is not retrocausal in actual time on Kastner's possibilist reading, and objective reduction is none of these, being a stochastic forward process.
+
+Table~\ref{syn:tab:discrete} does the same for the proposals that give up the continuum, and for the models of the computed chapters that bear on each question.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The discrete proposals of Part~VI, and the computed models that bear on each question. The last column names the chapter in which the model is worked and checked.}
+\label{syn:tab:discrete}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+ & Rational states (Palmer) & Tilings (Hartshorn--Romanov) & Computed model and where \\
+\midrule
+What is a law & A restriction of the state space to rational points; measurement independence fails for exact settings & A global condition on the tiling, not a local rule; a hole has one filling & Oscillator end conditions; Niven's theorem; hole radius bound (sections~\ref{mf:time}, \ref{mf:rational}, \ref{mm:ribbons}) \\
+\addlinespace
+The quantum state & A string of $L$ signs; $i$ a signed permutation & A bit per cone point, read as a spin-$\tfrac12$ & The level-$L$ sphere; the register count and Temperley--Lieb loop values (sections~\ref{mf:rational}, \ref{mm:spins}) \\
+\addlinespace
+Measurement & Not addressed beyond the failure of independence & The map from bits to links forgets, so is not an evolution; one bit per cut edge & CHSH with and without independence; the boundary bound; $\ln 2$ in five languages (sections~\ref{mf:independence}, \ref{mm:gauge}, \ref{mf:bit}) \\
+\addlinespace
+Arrow of time & Not addressed & A record that reads one way and no arrow; handedness independent of conjugation & Reflections and conjugation; the Spectre--Hat flow that is not reversible at its end (sections~\ref{mm:arrow}, \ref{mm:windows}) \\
+\addlinespace
+The experimenter & Not addressed & A bit is discernible only relative to a marked place inside the system & Wigner's friend in two lines; a reference not described relative to itself; a clock of four ticks (sections~\ref{mf:relational}, \ref{mf:frames}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three patterns in the first table are worth stating.
 
 First, the derivation and the constraints view are the two that are careful about what they do not claim, and they are careful in opposite directions. The derivation refuses metaphysics: it will not say what the state is or what makes the map a law. The constraints view refuses dynamics: it will not say that anything evolves. Each can be read as the other's missing half, and the claim in Part~III that they agree about information conservation is the hinge.
 
@@ -50,6 +75,7 @@ The path assumes the curriculum's core and its advanced tracks in mathematical l
   \item Adlam's \emph{Foundations of Quantum Mechanics}~\cite{AdlamElement}, then \emph{Laws of Nature as Constraints}~\cite{AdlamConstraints} and \emph{Determinism Beyond Time Evolution}~\cite{AdlamDeterminism}, both open access. For the surrounding debate, Chen and Goldstein~\cite{ChenGoldstein2022} and Meacham's survey~\cite{ErgoGlobalConstraints}.
   \item Cramer's original paper~\cite{Cramer1986}, then Kastner's \emph{On the Status of the Measurement Problem}~\cite{KastnerRTI2017}, which is the shortest full statement of the relativistic version and is open access, then the book~\cite{KastnerBook2022}. Maudlin's objection in \emph{Quantum Non-Locality and Relativity}~\cite{Maudlin2002} should be read in Maudlin's words.
   \item Penrose's \emph{Shadows of the Mind}~\cite{PenroseShadows} for the G\"odel argument and the gravitational proposal together, then the 2014 review~\cite{HameroffPenrose2014} with the comments published alongside it, then Donadi et al.~\cite{Donadi2021} and Khan et al.~\cite{Khan2024} for the experimental state of play.
+  \item For the computed chapters: the taxonomy~\cite{ahhp-taxonomy} first, since it fixes the words; then Adlam's relational papers~\cite{adlam-relationality,adlam-collapse}; Kastner on the demon~\cite{kastner-demon}; Zizzi~\cite{zizzi-holography,zizzi-consciousness}; Palmer~\cite{palmer-raqm}; and for the tilings, Smith, Myers, Kaplan and Goodman-Strauss~\cite{smith-hat,smith-spectre} before the monotile paper~\cite{hr-gauging-monotile}. The knowledge base itself, with its models and the paper generated from them, is in the metaphysics repository~\cite{MetaphysicsRepo}; the appendix of this book is a selection from it.
   \item The curriculum's \emph{Readings} list has the classical texts on determinism, laws and the measurement problem that these presuppose; the \emph{Courses} list has lecture series on the foundations of quantum mechanics.
 \end{enumerate}
 
@@ -65,7 +91,10 @@ These follow the formats of the curriculum's \emph{Projects} page and are listed
   \item[Exegesis of a primary text.] Choose one of~\cite{AdlamConstraints}, \cite{KastnerRTI2017} or~\cite{HameroffPenrose2014} and write an exegetical commentary in the curriculum's format: the thesis, the structure of the argument, the key terms and their definitions, the strongest objection the author anticipates, and your assessment.
   \item[Thought experiment.] Construct a thought experiment in which the derivation's experimenter is herself an irreducible system in the sense of assumption~\ref{pm:ass:irreducibility}. Test it against the Wigner's-friend literature~\cite{MukherjeeHance} and against Orch OR's claim that the experimenter is a system of reductions. Say what the derivation's assumptions would have to mean for such an experimenter.
   \item[Applied case analysis.] The G\"odel argument of Part~V is also an argument about what artificial systems can and cannot do. Using the curriculum's applied-ethics case framework, analyse a policy decision that would turn on whether the argument is sound, and state what the decision should be if it is unsound.
-  \item[Public philosophy.] Write an op-ed-length piece for a general reader on the single question ``does the world have an arrow of time?'' using only the four positions in table~\ref{syn:tab:compare}. Attribute each claim to its author and say which you find most persuasive and why.
+  \item[Run a check.] Install sympy, clone the metaphysics repository~\cite{MetaphysicsRepo}, and run one model named in Appendix~\ref{app:checks}. Read the model's source against the chapter that cites it and write down, for one equation, exactly what was checked and what the chapter claims that the check does not reach. This is the smallest unit of the book's method and the best way to learn its limits.
+  \item[Extend a model.] Choose a claim in Parts~III to~V that has no computed model (for example, Kastner's identification of the coupling $e$ with a response amplitude, or Adlam's hole-free condition) and write the smallest sympy model that would bear on it. Say in its notes what it does not show.
+  \item[Is a tiling a law?] Adlam's constraints select sets of histories; the Spectre tiling is fixed by a global condition with no local rule. Write out in what sense, if any, the tiling is a model of a law in her sense, and in what sense it is only a model of a constraint without modal force (section~\ref{lc:sec:constraints}).
+  \item[Public philosophy.] Write an op-ed-length piece for a general reader on the single question ``does the world have an arrow of time?'' using only the positions in tables~\ref{syn:tab:compare} and~\ref{syn:tab:discrete}. Attribute each claim to its author and say which you find most persuasive and why.
 \end{description}
 
 \section{A closing remark}

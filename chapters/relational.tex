@@ -1,0 +1,165 @@
+% Chapter source for Part III. Label prefix: mf: (kept from the source so the pointers between imported chapters resolve).
+% Adapted by tools/import_metaphysics.py from book/micro_*.tex of github.com/crustos/metaphysics (B. Hartshorn and
+% T. Romanov). The prose is theirs as written there; references into that book's appendices are re-pointed here.
+\begin{abstract}
+Four questions on which the derivation and Emily Adlam's recent work meet, each with a small model in which the property at issue can be counted: whether two things can differ only in number (Leibniz, and quantum indiscernibility); whether permuting the labels of identical particles is physical (a caution of Kastner's); what it means to describe a system relative to another, with Wigner's friend worked out in two lines of arithmetic; and what a theory with relational observables predicts, with a clock of four ticks and a change of quantum reference frame. Every computation is checked in the knowledge base of the metaphysics repository and listed in the appendix. The chapter is a map and not an argument: the connections are ours, and the authors need not accept them.
+\keywords{Discernibility $\cdot$ Identical particles $\cdot$ Relational quantum mechanics $\cdot$ Wigner's friend $\cdot$ Reference frames}
+\end{abstract}
+
+The thesis of the opening chapter, that a self is established by a relation to what it is not, has a counterpart in physics that is older and more precise: that a state is a description of one system relative to another. This chapter follows that idea through four of Emily Adlam's recent papers and one of Ruth Kastner's, and sets each beside the derivation of Part~II and, where a finite model helps, beside the tilings of Part~VI. We read most of these works through abstracts or automated summaries, as the sources note at the end says, and each connection drawn here is ours.
+
+\section{A state is what can be told apart}\label{mf:discernibility}
+The oldest question here is Leibniz's: can two things differ only in number, with no property to tell them apart?
+Identical quantum particles are the usual threat to his principle that they cannot. Adlam argues that the principle
+can probably be kept if discernibility is judged from an internal physical perspective, since a reference frame
+inside the system can tell apart what no external frame can~\cite{adlam-indiscernibility}.
+
+Carcassi's derivation makes discernibility the starting point and not a puzzle: a state is defined by what an
+experiment can distinguish, a label is a set of states, and counting labels is the whole of the argument
+(section~\ref{pm:sec:count}, Eq.~\eqref{ceq:ccl_labels}). The quantum case is where indiscernibility enters by
+assumption. An irreducible system has fragments that the state cannot tell apart, and the only freedom left is to
+relabel them, which is a complex number (section~\ref{pm:sec:mereology}, Eq.~\eqref{ceq:cip_relabelling}).
+
+The tilings give Adlam's distinction a small exact model. On a closed surface the gauged register cannot read a single
+bit: the map from bits to links sends every operator that reads one bit to zero. Remove one cone point, and the same
+operator becomes a string of links running from the bit to the hole; the bit is discernible relative to a marked
+place inside the system and not from outside (section~\ref{mm:gauge}). Nothing here decides the metaphysical
+question. It shows that ``discernible relative to an internal reference and not otherwise'' is a property a finite
+model can have, with a count attached: the free bits of a region are those on its boundary
+\checked{Eq.~\eqref{ceq:ghr_boundary_bound}}.
+
+
+\section{Labels, and whether permuting them is physical}\label{mf:labels}
+The textbook reason for symmetrising the states of identical particles is that particle labels are redundant.
+Kastner disputes that this holds universally: in electron scattering two physically distinct channels correspond to
+permuting the labels, so symmetrisation cannot be assumed in every case~\cite{kastner-symmetrization}.
+
+The derivation has labels of two kinds, and the difference is the one at issue. The labels of states are physical:
+they are what experiments distinguish. The labels of fragments are dummy variables, introduced only to count, and a
+transformation of them is physical only through what it does to the count (the amount of material) and to the
+correlation between two states (Eqs.~\eqref{ceq:cip_relabelling} and~\eqref{ceq:cip_interference}). On the tilings the
+exchange of two labels is an operator one can write down: the coupling of two cone points is one minus the exchange of
+their spins \checked{Eq.~\eqref{ceq:ghr_loop_values}}, so the energy of the register is a count of how far a state is
+from symmetric under each exchange. In that model a permutation is not a redundancy; it is the Hamiltonian. This is
+an instance in the direction of Kastner's caution, in a toy model, and no more.
+
+The arithmetic of exchange is small enough to do by hand. Of the $N^2$ states of two particles in $N$ levels,
+$N(N+1)/2$ are symmetric and $N(N-1)/2$ antisymmetric. In scattering, the amplitude of two identical spinless particles is
+symmetrised, and the intensity is the sum of the two direct intensities plus an exchange term,
+$2\,\mathrm{Re}\,f(\theta)f^*(\pi-\theta)$; at $90^\circ$ the symmetric intensity is twice that of distinguishable
+particles and the antisymmetric one is zero \checked{Eq.~\eqref{ceq:akp_exchange}} (Figure~\ref{fig:ph-exchange}). The
+exchange term is the same kind of object as the interference term of the derivation, a correlation between two amplitudes.
+That the two channels related by exchange are physically distinct, as Kastner argues, is what the term would measure; the
+arithmetic does not say whether they are.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/fig_ph_exchange.pdf}
+\caption{Labels and exchange. (a)~Two particles in $N$ levels: $N(N+1)/2$ symmetric and $N(N-1)/2$ antisymmetric states make up the $N^2$. (b)~The intensity for two identical spinless particles, with a model amplitude: the exchange term doubles it at $90^\circ$ for the symmetric state and removes it for the antisymmetric one.}\label{fig:ph-exchange}
+\end{figure}
+
+
+
+\section{Described relative to what}\label{mf:relational}
+Relational quantum mechanics holds that a quantum state describes a system relative to another system. Adlam
+develops a version in which the relations are part of the theory and dynamical~\cite{adlam-relationality}, and
+argues that a ``collapse'' is the discontinuity in a description when the system interacts with the very reference
+system relative to which it is described, because a reference system is not described relative to
+itself; the price is that quantum mechanics does not describe all physical facts~\cite{adlam-collapse}.
+
+Three things in this book have that shape. First, the information entropy of a distribution is not a number attached
+to the distribution: it is relative to the coordinates, and changes by $\ln J$ when they change
+(thesis~\ref{pm:thesis:information}, Eq.~\eqref{ceq:gci_entropy_law}). Second, the derivation separates a state from an
+unstated part that the state does not describe, and treats measurement as a different process from deterministic and
+reversible evolution; its authors say plainly that the assumptions cannot be fundamental for that reason
+(section~\ref{pm:sec:mereology}). A description that is complete for reversible evolution and silent about measurement is
+close in form to Adlam's conclusion, reached from another side. Third, the knowledge base itself is relational in a
+modest sense: a letter is not a quantity, and an equation can be joined to another only through a declared reading. The finite-detector argument of Banks belongs here too: what can be described depends on the
+system doing the describing \checked{Eq.~\eqref{ceq:gcr_state_count}}.
+
+\paragraph{Two observers, one system.} In the text of her paper on kinds of relationality Adlam separates the state that
+predicts an observer's future interactions from what is the case, and argues that only the first need be relative. Her
+example is Wigner's friend. The friend measures a system prepared in $a|0\rangle+b|1\rangle$; relative to the friend it
+then has a definite value, and relative to Wigner, who treats the two together, they are in $a|0\rangle|0\rangle+b|1\rangle|1\rangle$.
+The arithmetic is short. The system alone is pure relative to the friend and mixed relative to Wigner, with entropy up to
+$\ln2$; a look at the friend's record in the measured basis agrees with the system with probability one, which is what the
+postulate of cross-perspective links asks for; and in the conjugate basis the two agree with probability $\frac12+ab$, not
+the $\frac12$ of a mixture, so Wigner's state is not ignorance of the friend's result
+\checked{Eq.~\eqref{ceq:akp_relative_states}} (Figure~\ref{fig:ct-relational}a). The entropy of one system thus depends on
+who describes it, as the entropy of a distribution depends on the coordinates. Whether the friend's result is an
+absolute fact is where Adlam and orthodox relational quantum mechanics part; the numbers are the same on both sides.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/fig_ct_relational.pdf}
+\caption{Relative descriptions. (a)~Wigner's friend: the entropy of the system is zero relative to the friend and up to $\ln2$ relative to Wigner; in the conjugate basis the records agree with probability $\tfrac12+ab$, which a mixture cannot give. (b)~Positions relative to a reference of spread $\sigma_1$: two independent systems acquire mutual information, zero only for a sharp reference.}\label{fig:ct-relational}
+\end{figure}
+
+
+\paragraph{A reference is not described relative to itself.} In the paper on collapse Adlam compares a relative state to the
+position of a ball relative to a table, which is held fixed and is not a variable; a reference has no state relative to
+itself, the description relative to it is an approximation good while the coupling is weak, and an event is the stretch in
+which it fails. The first half has an exact classical model in the language of the derivation. Take positions relative to a
+reference particle. Its own relative position is identically zero, and one degree of freedom has left the description.
+With the reference's position kept alongside, the change of variables has Jacobian one and the entropy is unchanged; but the
+relative positions of two independent systems carry the spread of the reference and are correlated through it, with a
+mutual information that vanishes only when the reference is sharp \checked{Eq.~\eqref{ceq:akp_reference}}
+(Figure~\ref{fig:ct-relational}b). What the relative description omits, the reference's own state, shows up as correlation
+among the things described: this is the unstated part of the derivation in a model one can compute. The discontinuity
+when system and reference interact is not modelled here, and nothing quantum is.
+
+
+\section{Frames, clocks and what is predicted}\label{mf:frames}
+Three later papers of Adlam turn on relational observables: the quantities of a theory without a fixed background, which
+say how one thing stands when another takes a given value. One asks how such observables connect to experience and argues
+that an observer must be modelled as an agent located at a time, for which quantum reference frames as usually formulated
+are not enough~\cite{adlam-observing-relational}; one reads the formalisms of partial and complete observables and of
+quantum reference frames as a structural realism in which positions and other categorical features appear only relative
+to an internal view~\cite{adlam-quiddities}; and one uses black holes to ask what Wigner's friend
+teaches~\cite{adlam-black-holes-friend}. We read them through summaries that stopped short of the end of each. They have
+almost no equations, and the examples they lean on are small enough to compute.
+
+\paragraph{What is predicted.} A position and a clock reading can each be measured and neither is predicted; what a theory
+with a constraint predicts is the position when the clock reads $\tau$~\cite{rovelli-partial-observables}. For a free
+particle with time among its coordinates the constraint is $p_t+p^2/2m$, the invariant Hamiltonian of the derivation with
+$p_t=-E$ (section~\ref{pm:sec:count}). Position and time do not commute with it. The combination $q-(p/m)(t-\tau)$ does,
+is constant along every solution however the solution is parametrised, and with the momentum forms a canonical pair
+\checked{Eq.~\eqref{ceq:arl_complete_observable}}. The derivation's extended phase space, in which time is labelled like
+any other variable and adds no independent states (section~\ref{pm:sec:count}), is thus the classical setting of the
+partial observables, and its count of states is a count of complete ones.
+
+\paragraph{A state that does not evolve.} The quantum version conditions on a clock~\cite{page-wootters}. Take a clock
+of four readings and a qubit whose evolution has period four. Their joint state is unchanged when the clock advances and
+the qubit evolves together; given the reading $t$ the qubit is in the evolved state; and without the clock the qubit is
+in the diagonal, stationary state \checked{Eq.~\eqref{ceq:arl_clock}}. Deterministic and reversible evolution is here a
+relation between the parts of one state. The derivation says such evolution cannot define time
+(section~\ref{pm:sec:mereology}); this is a model in which it does not have to, and Adlam's question, how an observer inside
+comes to experience a time, is exactly what the model leaves out.
+
+\paragraph{A superposition relative to a frame.} In the construction the papers describe, the state relative to a frame
+is the one in which the frame sits at the identity of the symmetry group~\cite{hamette-galley-frames}. For positions on a
+cycle of $n$ points a change of frame subtracts labels. It is a bijection of the $n^2$ labels and its own inverse, and
+it turns ``$B$ spread over all positions, $C$ sharp'' relative to $A$ into ``$A$ and $C$ perfectly correlated'' relative
+to $B$: the entropy of $C$ goes from zero to $\ln n$ \checked{Eq.~\eqref{ceq:arl_frame_change}}. The count of labels is
+conserved, as for any bijection (Eq.~\eqref{ceq:ccl_labels}); what is not invariant is which system the spread is
+attributed to. This is the quantum counterpart of the reference of finite spread above
+(Eq.~\eqref{ceq:akp_reference}), and for $n=2$ the map is the controlled NOT that copies a bit in
+section~\ref{mf:copying}: changing the frame and copying a label are one permutation.
+
+\paragraph{Friends and black holes.} Adlam takes up the argument of Hausmann and Renner that the paradoxes of an old black
+hole have the structure of Wigner's-friend paradoxes~\cite{hausmann-renner-firewall}, and separates quantum mechanics
+being right for each observer's own predictions from its being right for joint predictions across observers. Four pieces
+of arithmetic sit under the discussion. The state of Frauchiger and Renner has three vanishing amplitudes, hence three
+certain inferences, and gives probability $1/12$ to the event their chain excludes; no four preset values do
+that~\cite{frauchiger-renner} \checked{Eq.~\eqref{ceq:arl_frauchiger_renner}}. An ``old'' black hole is one past the
+turning point of Page's curve; the mean entropy of half of a random two-qubit state is $1/3$ by direct integration, as his
+formula gives~\cite{page-entropy} \checked{Eq.~\eqref{ceq:arl_page}}. A qubit maximally entangled with one system has no
+correlation with another, which is why a description that entangles it with two is not a state
+\checked{Eq.~\eqref{ceq:arl_monogamy}}. And in the final-state proposal~\cite{horowitz-maldacena}, which she counts
+among the retrocausal options, a condition projecting matter and interior on a maximally entangled state hands the state
+to the outside unchanged, while any other final state gives a map that does not preserve inner products
+\checked{Eq.~\eqref{ceq:arl_final_state}}. Her conclusions, that the comparison favours inherent over effective
+relationality and points to retrocausal or teleological accounts, rest on assumptions about black holes that she states
+and that nothing here tests.
+
+
+\section*{Sources}
+Adlam on indiscernibility~\cite{adlam-indiscernibility}, kinds of relationality~\cite{adlam-relationality}, collapse in relational approaches~\cite{adlam-collapse}, observing relational observables~\cite{adlam-observing-relational}, quiddities~\cite{adlam-quiddities} and black holes and Wigner's friend~\cite{adlam-black-holes-friend}; Kastner on symmetrization~\cite{kastner-symmetrization}. The first three and the last three of Adlam's were read in the text through automated summaries that did not reach the end of each; the others as abstracts. The computations are in the models \texttt{adlam\_kastner.py} and \texttt{adlam\_relational.py} of the metaphysics repository~\cite{MetaphysicsRepo} and are listed in Appendix~\ref{app:checks}.

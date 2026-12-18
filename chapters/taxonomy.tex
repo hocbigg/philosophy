@@ -1,0 +1,87 @@
+% Chapter source for Part III. Label prefix: mf:.
+% Adapted by tools/import_metaphysics.py from book/micro_*.tex of github.com/crustos/metaphysics (B. Hartshorn and
+% T. Romanov). The prose is theirs as written there; references into that book's appendices are re-pointed here.
+\begin{abstract}
+The words retrocausal, all-at-once, superdeterministic and deterministic have been used with different meanings, and Adlam, Hance, Hossenfelder and Palmer have proposed a common terminology. This chapter adopts it, computes the elementary cases that its two central definitions rest on (time-reversibility as a bijection, and statistical independence as the premise of the CHSH bound), and then makes the all-at-once picture of Part~III concrete in mechanics: the harmonic oscillator with its position fixed at two times, whose action is the generating function of the canonical map and whose end-condition form fails exactly at the conjugate points. An aperiodic tiling is offered as the cleanest all-at-once structure we know, with a record that reads one way and no arrow.
+\keywords{Superdeterminism $\cdot$ Retrocausality $\cdot$ Statistical independence $\cdot$ Boundary conditions $\cdot$ Generating function}
+\end{abstract}
+
+Part~III presented Adlam's case that laws constrain whole histories. This chapter does two things with it. It fixes the vocabulary, following a taxonomy that Adlam wrote with Hance, Hossenfelder and Palmer, so that the comparison table of the final Part can use the words in one sense; and it asks what the all-at-once form amounts to in the one setting where everything can be computed, the mechanics of Part~II.
+
+\section{A taxonomy: statistical independence and time-reversibility}\label{mf:independence}
+The words used in this chapter, retrocausal, all-at-once, superdeterministic, deterministic, have been used with different
+meanings, and Adlam, Hance, Hossenfelder and Palmer propose a common terminology~\cite{ahhp-taxonomy}. Their paper, read in
+full, classifies models by how they are calculated and by which models are mathematically or empirically equivalent, and
+defines among other things continuity of action, time-reversibility, a future input requirement and statistical
+independence. It proves nothing about any model and says so. Two of its definitions meet the derivation directly.
+
+The first is time-reversibility: deterministic in both directions of time. On a finite set of states that is a bijection,
+the derivation's deterministic and reversible evolution (section~\ref{pm:sec:count}). The paper remarks that in such a
+model a future input can be replaced by a past one, so that calculating from the end is a choice and not a requirement;
+for a bijection every intermediate state is the same from either end and every set keeps its number of labels, and for a
+map that merges two states neither holds \checked{Eq.~\eqref{ceq:atx_reversible}}. The end-condition problems above are of
+the first kind where they have solutions. The paper also warns that a reversible model need not equal its own time
+reverse, and the book has a case: the free particle seen from a moving frame, whose flow is a bijection preserving area
+and whose reverse under $p\to-p$ misses the inverse flow by $2wt$ \checked{Eq.~\eqref{ceq:atx_reversal}}
+(section~\ref{pm:sec:count}).
+
+The second is statistical independence: the distribution of the additional variables does not depend on the settings of
+the detectors. With outcomes that are local functions of those variables it bounds the CHSH combination by
+2~\cite{chsh} \checked{Eq.~\eqref{ceq:atx_local_bound}}, and the singlet state gives $2\sqrt2$
+\checked{Eq.~\eqref{ceq:atx_tsirelson}}. In the language of the derivation the additional variables label states, and the
+bound says that one set of labels with one distribution cannot carry the four correlations. A model that gives up
+independence and nothing else is easy to write: a pair of preset outcomes whose distribution depends on both settings. It
+reproduces the singlet correlations with uniform marginals, the settings carrying $0.31$ bit about the pair; and the same
+construction reaches 4 \checked{Eq.~\eqref{ceq:atx_dependent}}. So the clause of the paper's definition of
+superdeterminism that asks for the predictions of quantum mechanics is not implied by the others, and the table of
+probabilities does not say whether the dependence comes from a common past or a future input, which is where the paper
+puts the difference between superdeterministic and retrocausal. Whether any such model is the right one is not something
+a table can show.
+
+
+\section{Time: all at once, a record, and no arrow}\label{mf:time}
+Adlam distinguishes two ways of having retrocausality: a dynamical one, with influences running backward, and an
+``all-at-once'' one, in which probabilities are assigned to whole histories; she finds the second more coherent, and
+argues that accepting nonlocality without a preferred frame leads to it~\cite{adlam-retrocausality}. Kastner rejects
+the supposed conflict between physical time and experienced passage, on the view that spacetime supervenes on quantum
+processes and that physical theory can therefore support temporal becoming~\cite{kastner-time}.
+
+The derivation is clear about its own limit: deterministic and reversible evolution cannot supply an arrow, and time
+has to come from another process (section~\ref{pm:sec:mereology}). Its classical anti-states make a related point without
+any metaphysics: a parameter can run against time while nothing physical goes backward
+\checked{Eq.~\eqref{ceq:crl_antistates}}.
+
+An aperiodic tiling is the cleanest example we know of an all-at-once structure. It is fixed by a global condition
+and not built by a local rule: for the Spectre tiling the monotile paper argues, with a computer search for the last
+step, that no finite patch can be changed alone and that a hole has one filling
+(section~\ref{mm:ribbons}, Eq.~\eqref{ceq:ghr_hole_radius}). A constraint on the whole fixes each part, with no
+signal passing between them. That is the form of Adlam's all-at-once picture, in a setting where nothing is quantum
+and nothing is causal; it shows the form is consistent, not that nature has it. And the tilings separate two things
+that talk of time often runs together: the order in which a substitution emits its tiles is a record that can be
+read one way only, while no dynamics of the model prefers a direction, and the handedness of the tiling is
+independent of the sign that time reversal flips \checked{Eq.~\eqref{ceq:ghr_reflections}}. A record with a direction
+and no arrow is at least a reminder that the two are different questions.
+
+\paragraph{All at once, made concrete.} In the text of Adlam's paper the all-at-once picture is a law on whole histories:
+it assigns probability to a complete mosaic, and the actual history must satisfy the constraint, with influence running both
+ways and no directed process; she ties it to Wharton's Lagrangian models, in which end conditions play the part that the initial
+state plays in dynamics. Mechanics has a precise version of the contrast. Give the oscillator its position at two times and the
+history is the stationary path, unique unless the duration is a multiple of $\pi/\omega$, where the data have no
+solution or a whole family; the classical action of the path is the generating function of the canonical map, with
+$p_0=-\partial S/\partial a$ and $p_T=\partial S/\partial b$, and the obstruction is the vanishing of
+$\partial q_T/\partial p_0$ \checked{Eq.~\eqref{ceq:akp_all_at_once}} (Figure~\ref{fig:ph-allatonce}). So where both
+descriptions exist they agree and are related by a symplectic map, which is the structure the derivation
+starts from (section~\ref{pm:sec:count}); the end-condition form is defined on less. For the Lagrangian of the note on the
+Lagrangian, linear in the velocity, the constraint is satisfied by every history and chooses none
+\checked{Eq.~\eqref{ceq:akp_nothing_selected}}. None of this tests Adlam's claim about quantum correlations, which is
+about probabilities over mosaics and not about one deterministic system.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/fig_ph_allatonce.pdf}
+\caption{All at once, and the conjugate point. (a)~The paths of the harmonic oscillator fixed by $q(0)=0$ and $q(T)=1$: as $T$ approaches $\pi/\omega$ the path's amplitude grows without bound. (b)~The derivative $\partial q_T/\partial p_0$ vanishes at the conjugate points (dots), where the end conditions cannot be met or are met by a family; the inset shows three different paths of a Lagrangian linear in the velocity with exactly the same action, so no end condition chooses one.}\label{fig:ph-allatonce}
+\end{figure}
+
+
+
+\section*{Sources}
+The taxonomy~\cite{ahhp-taxonomy} was read in full. Adlam's \emph{Two Roads to Retrocausality}~\cite{adlam-retrocausality} through an automated summary that did not reach the end; Kastner on time~\cite{kastner-time} as an abstract; CHSH~\cite{chsh}. Models \texttt{adlam\_taxonomy.py} and \texttt{adlam\_kastner.py}; Appendix~\ref{app:checks}.
