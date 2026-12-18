@@ -5,7 +5,7 @@
 % pm: (the appendix on mechanics from experimental practice).
 \input{preamble}
 
-\title{The Hidden State\\[0.6em]\large Counting Minds, Laws and Measurements\\beyond Determinism}
+\title{The Hidden State\\[0.6em]\large Consciousness, Crystals and the Count of States\\in a Universe beyond Determinism}
 \author{Brent Hartshorn\\[0.3em]\small Stockton, California}
 \date{\today}
 
@@ -17,42 +17,44 @@
 \chapter*{Preface}
 \addcontentsline{toc}{chapter}{Preface}
 \markboth{Preface}{Preface}
-This book asks one question in several sizes. If physical evolution is
-deterministic and reversible, it conserves a count of distinguishable states,
-and a great deal of mechanics follows; but a count cannot supply a
-measurement, a direction for time, or a mind to read the result. What lies
-beyond the count?
+I grew up in Stockton, California, among people who believe in a higher
+power and higher dimensions, in crystals that hold energy, in a universe
+that is all one and answers what you put into it. Books on the foundations
+of physics never mention any of this; books that mention it either sell it
+or sneer at it. This one does neither. It takes each saying, finds its
+precise version in current physics and philosophy, and reports whether it
+survives, survives with its meaning changed, or is not in the physics at
+all. Every chapter carries one such passage, headed \textsc{California},
+and the last chapter collects the verdicts. Some sayings come out better
+than their critics expect. None comes out the way its believers expect.
 
-Part~I answers in the first person and at the largest scale. It begins in
-Stockton, California, with a complaint about the vagueness of what people
-there believe, and proposes to replace Descartes's \emph{I think, therefore I
-am} with \emph{I am because you are}; it then takes that thesis to a thought
-experiment about a mind at the end of time entangled with the beginning, with
-every claim tagged as established~\stE, conjectural~\stC\ or postulated~\stF.
-Parts~II to~IV present the programmes that each begin where the count
-stops: Emily Adlam's laws as global constraints and Julian Barbour's
-relational universe with its gravitational arrow, Ruth Kastner's transactional
-account of measurement, and Penrose and Hameroff's objective reduction, carried down to the
-single cell in a chapter on non-neural agency. Each
-is followed by chapters of small computed models, written with Tristan
-Romanov, in which the property at issue can be counted. Part~V asks what
-changes if the continuum of states is given up, with Palmer's rational quantum
-mechanics and the aperiodic tilings. Part~VI compares everything on five
-questions and gives a reading path and projects.
+Under the sayings runs one question. A deterministic, reversible evolution
+conserves a count of distinguishable states, and a surprising amount of
+mechanics follows from that alone; but a count cannot supply a measurement,
+a direction for time, or a mind to read the result. What lies beyond the
+count? My answer to the oldest form of the question, Descartes's, is to
+replace \emph{I think, therefore I am} with \emph{I am because you are},
+and to show that this is the shape of the measurement problem: no event
+without an other. The four programmes the book presents, Adlam's laws as
+constraints, Barbour's relational universe, Kastner's transactional
+measurement, and Penrose and Hameroff's objective reduction, are read as
+four positions on that thesis, from a mind at the end of time entangled
+with the beginning down to a single cell that learns without a neuron.
 
-The derivation of mechanics from experimental practice, due to Gabriele
-Carcassi, Christine Aidala and their collaborators, is the ground the book
-stands on; it is set out in the editor's words in
-Appendices~\ref{app:mechanics}--\ref{app:edges}, in small type, for the
-reader who wants the foundations. Appendix~\ref{app:checks} lists every
-equation the computed chapters point to and what a sympy model verified about
-it. The status tags run through the whole book: a claim marked~\stC\ is a live
-hypothesis, one marked~\stF\ is kept because an argument needs it, and the
-ledger at the end of Part~VI collects them.
-
-Each chapter ends with its sources and says what was read in full and what in
-abstract. Where a connection between programmes is the editor's, it is marked
-as a claim, so that it can be found and disputed.
+Everything is tagged established~\stE, conjectural~\stC\ or postulated~\stF;
+every equation the computed chapters use was checked in a small symbolic
+model, listed in Appendix~\ref{app:checks} with what the check does not
+reach; and every connection I draw between programmes is stated as a claim
+with my name on it and collected in the ledger of Part~VI. Part~I is the
+thought experiment, in the first person. Parts~II to~IV are the programmes,
+each with computed chapters written with Tristan Romanov. Part~V gives up
+the continuum, with Palmer's rational states and the aperiodic monotiles.
+Part~VI compares, gives the verdict on California, and sets projects. The
+derivation of mechanics from experimental practice, due to Carcassi, Aidala
+and their collaborators, is the ground under all of it and is set out in my
+words in the appendices. I am not a physicist or a philosopher by training;
+the tags, the models and the sources at the end of each chapter are how I
+keep myself honest.
 
 \tableofcontents
 
@@ -61,88 +63,75 @@ as a claim, so that it can be found and disputed.
 \part{Orientation}
 
 \chapter{Starting from Stockton}
-\chaptermeta{Brent Hartshorn}{chapters/stockton.tex}{2026-12-17}
 \input{../chapters/stockton}
 
 \chapter{Counting the Mind at Both Ends of Time}
 \shorttitle{Counting the Mind}
-\chaptermeta{Brent Hartshorn}{chapters/hidden_premise.tex}{2026-12-18}
 \input{../chapters/hidden_premise}
 
 \chapter{A Substrate, Its Ceilings, and the Anatomy of a Mind}
 \shorttitle{A Substrate and Its Ceilings}
-\chaptermeta{Brent Hartshorn}{chapters/hidden_substrate.tex}{2026-12-18}
 \input{../chapters/hidden_substrate}
 
 \chapter{Closing the Loop Without Time Travel}
-\chaptermeta{Brent Hartshorn}{chapters/hidden_closure.tex}{2026-12-18}
 \input{../chapters/hidden_closure}
 
 \chapter{How to Read This Book}
-\chaptermeta{Editor}{chapters/orientation.tex}{2026-12-17}
 \input{../chapters/orientation}
 
 \part{Laws beyond Time Evolution}
 
 \chapter{Laws of Nature as Constraints}
 \shorttitle{Laws as Constraints}
-\chaptermeta{Editor, on the work of Emily Adlam}{chapters/constraints.tex}{2026-12-17}
+\buildson{the work of Emily Adlam}
 \input{../chapters/constraints}
 
 \chapter{Gravity Without Absolutes}
-\chaptermeta{Editor, on the work of Julian Barbour and collaborators}{chapters/barbour.tex}{2026-12-18}
+\buildson{the work of Julian Barbour and collaborators}
 \input{../chapters/barbour}
 
 \chapter{Described Relative to What}
-\chaptermeta{Brent Hartshorn and Tristan Romanov}{chapters/relational.tex}{2026-12-18}
 \input{../chapters/relational}
 
 \chapter{A Taxonomy, and All at Once Made Concrete}
 \shorttitle{A Taxonomy, and All at Once}
-\chaptermeta{Brent Hartshorn and Tristan Romanov}{chapters/taxonomy.tex}{2026-12-18}
 \input{../chapters/taxonomy}
 
 \part{Measurement as a Process}
 
 \chapter{The Transactional Interpretation}
-\chaptermeta{Editor, on the work of Ruth E. Kastner}{chapters/transactions.tex}{2026-12-17}
+\buildson{the work of Ruth E. Kastner}
 \input{../chapters/transactions}
 
 \chapter{What a Measurement Costs}
-\chaptermeta{Brent Hartshorn and Tristan Romanov}{chapters/cost.tex}{2026-12-18}
 \input{../chapters/cost}
 
 \part{Objective Reduction and Mind}
 
 \chapter{Objective Reduction and Orchestrated Objective Reduction}
 \shorttitle{Objective Reduction and Orch OR}
-\chaptermeta{Editor, on the work of Roger Penrose and Stuart Hameroff}{chapters/objective_reduction.tex}{2026-12-17}
+\buildson{the work of Roger Penrose and Stuart Hameroff}
 \input{../chapters/objective_reduction}
 
 \chapter{From Mind to Cell}
-\chaptermeta{Brent Hartshorn and the editor}{chapters/cell.tex}{2026-12-18}
 \input{../chapters/cell}
 
 \chapter{A Register That Grows, and What Can Be Copied}
 \shorttitle{A Register That Grows}
-\chaptermeta{Brent Hartshorn and Tristan Romanov}{chapters/register.tex}{2026-12-18}
 \input{../chapters/register}
 
 \part{Against the Continuum}
 
 \chapter{Rational States, and an Orbit That Closes}
 \shorttitle{Rational States}
-\chaptermeta{Brent Hartshorn and Tristan Romanov}{chapters/rational.tex}{2026-12-18}
 \input{../chapters/rational}
 
 \chapter{Counting on Tilings}
-\chaptermeta{Brent Hartshorn and Tristan Romanov}{chapters/tilings.tex}{2026-12-18}
 \input{../chapters/tilings}
 
 \part{Where the Views Meet}
 
 \chapter{Four Programmes, One Boundary}
-\chaptermeta{Editor}{chapters/synthesis.tex}{2026-12-17}
 \input{../chapters/synthesis}
 
 \appendix
@@ -151,17 +140,17 @@ as a claim, so that it can be found and disputed.
 \chapter{Mechanics from Experimental Practice I: Verifiable Statements}
 \label{app:mechanics}
 \shorttitle{Mechanics from Practice I}
-\chaptermeta{Editor, on the work of Gabriele Carcassi and Christine A. Aidala}{chapters/verification.tex}{2026-12-17}
+\buildson{the work of Gabriele Carcassi and Christine A. Aidala}
 \input{../chapters/verification}
 
 \chapter{Mechanics from Experimental Practice II: Determinism as Conservation}
 \shorttitle{Mechanics from Practice II}
-\chaptermeta{Editor, on the work of Carcassi, Aidala, Baker and Bieri}{chapters/counting.tex}{2026-12-17}
+\buildson{the work of Carcassi, Aidala, Baker and Bieri}
 \input{../chapters/counting}
 
 \chapter{Mechanics from Experimental Practice III: The Edges of the Derivation}
 \label{app:edges}
-\chaptermeta{Editor, on the work of Carcassi, Aidala, Baker and Bieri}{chapters/edges.tex}{2026-12-17}
+\buildson{the work of Carcassi, Aidala, Baker and Bieri}
 \shorttitle{Mechanics from Practice III}
 \input{../chapters/edges}
 
@@ -169,7 +158,6 @@ as a claim, so that it can be found and disputed.
 \chapter{The Checked Equations}
 \label{app:checks}
 \begingroup\footnotesize
-\chaptermeta{Generated by tools/kb\_appendix.py}{chapters/appendix_checks.tex}{2026-12-18}
 \renewcommand{\theequation}{A.\arabic{equation}}\setcounter{equation}{0}
 \input{../chapters/appendix_checks}
 \endgroup

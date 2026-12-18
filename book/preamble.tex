@@ -94,10 +94,10 @@
 \newenvironment{acknowledgements}{\par\medskip\noindent\textbf{Acknowledgements.}\ }{\par}
 
 % ---- chapter framing -------------------------------------------------------
-% \chaptermeta{authors}{source path}{last revised}  (empty arguments are skipped)
-\newcommand{\chaptermeta}[3]{%
-  \begin{quote}\small\noindent
-    \ifx\relax#1\relax\else\textbf{Authors:} #1\\\fi
-    \textbf{Source:} \nolinkurl{#2}%
-    \ifx\relax#3\relax\else\ (last revised #3)\fi
-  \end{quote}}
+% The California passages: one per chapter, set off from the argument. Each takes one thing people say
+% where the author grew up, gives its precise version, and says whether it survives.
+\newenvironment{california}{\par\medskip\begin{quote}\small\noindent\textsc{California.}\ }{\end{quote}\medskip}
+
+% \buildson{the work of ...}  one line under the chapter title, for chapters that present another author's programme
+\newcommand{\buildson}[1]{%
+  \begin{quote}\small\noindent\emph{This chapter builds on #1.}\end{quote}}
