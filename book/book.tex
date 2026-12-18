@@ -1,0 +1,126 @@
+% Where Determinism Ends. Build with: python3 tools/build_book.py (or make book)
+% All chapters are in chapters/, with label prefixes st: (Stockton), or: (orientation),
+% pm: (Part II, mechanics from practice), lc: (laws as constraints),
+% tr: (transactions), orr: (objective reduction), syn: (synthesis).
+% Part II explains and credits the Assumptions of Physics programme of
+% Carcassi, Aidala and collaborators in the editor's own words; the proofs
+% are in their open-access papers, cited at the end of each chapter.
+\input{preamble}
+
+\title{Where Determinism Ends\\[0.6em]\large Laws, Measurement and Mind beyond Deterministic Evolution\\[0.4em]\normalsize A philosophy-of-physics reader}
+\author{Brent Hartshorn\\[0.3em]\small Stockton, California}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
+This book is the capstone reader of the philosophy curriculum kept in the same
+repository. It opens with a personal introduction that says where it comes from
+and what it is for; the preface says what is in it. The curriculum teaches logic, the history of the subject and the
+systematic fields; its advanced track on the philosophy of physics ends here,
+with one question worked through in detail.
+
+The question is this. Suppose, with Gabriele Carcassi, Christine Aidala and
+their collaborators, that the evolution of a physical system is deterministic
+and reversible, and ask what follows. Part~II explains their answer: almost
+all of particle mechanics, classical and quantum, Hamiltonian and Lagrangian,
+follows from that assumption together with an assumption about how the whole
+of a system relates to its parts. The derivation is remarkable for how much it
+recovers, and equally for what it declines to recover. It cannot say what a
+law is, beyond a map that carries states to states. It cannot describe a
+measurement, which it hands to a process outside its scope. It cannot supply
+an arrow of time. And it says nothing about the mind that prepares the states
+and reads the detectors.
+
+The rest of the book is about those gaps, and about three contemporary
+programmes that each take one of them as its starting point. Emily Adlam
+argues that laws should be understood not as rules of time evolution at all
+but as global constraints on whole histories, which changes what determinism
+means (Part~III). Ruth E. Kastner's relativistic transactional interpretation
+makes measurement a physical process between emitters and absorbers, with the
+Born rule as its consequence (Part~IV). Roger Penrose and Stuart Hameroff's
+orchestrated objective reduction makes the collapse of the quantum state a
+gravitational, non-computable event, and locates conscious moments in it
+(Part~V). Part~VI sets the four programmes side by side and gives a reading
+path and projects.
+
+Every chapter was written for this book. Part~II presents the Assumptions of
+Physics programme in the editor's words and from the standpoint of the
+philosophy it connects with: the logic of testable statements, the metaphysics
+of composition, and the limits of a method that starts from experimental
+practice. It explains and credits; it does not reproduce the authors' proofs
+or their text, which are in their open-access papers, cited at the end of
+each chapter, and the reader is expected to go to them. The chapters on the
+three later programmes are expository and take positions only where they say
+so. Where a claim rests on an abstract or a review rather than on a full text,
+the chapter says so. Several of the connections drawn between the programmes
+are the editor's, not the authors', and are marked as claims so that they can
+be found and disputed.
+
+\tableofcontents
+
+\mainmatter
+
+\part{Orientation}
+
+\chapter{Starting from Stockton}
+\chaptermeta{Brent Hartshorn}{chapters/stockton.tex}{2026-12-17}
+\input{../chapters/stockton}
+
+\chapter{What Determinism Buys, and What It Leaves Out}
+\shorttitle{What Determinism Buys}
+\chaptermeta{Editor}{chapters/orientation.tex}{2026-12-17}
+\input{../chapters/orientation}
+
+\part{Mechanics from Experimental Practice}
+
+\chapter{Verifiable Statements and the Shape of a State Space}
+\shorttitle{Verifiable Statements}
+\chaptermeta{Editor, on the work of Gabriele Carcassi and Christine A. Aidala}{chapters/verification.tex}{2026-12-17}
+\input{../chapters/verification}
+
+\chapter{Determinism as the Conservation of Distinguishability}
+\shorttitle{Determinism as Conservation}
+\chaptermeta{Editor, on the work of Carcassi, Aidala, Baker and Bieri}{chapters/counting.tex}{2026-12-17}
+\input{../chapters/counting}
+
+\chapter{The Edges of the Derivation}
+\chaptermeta{Editor, on the work of Carcassi, Aidala, Baker and Bieri}{chapters/edges.tex}{2026-12-17}
+\input{../chapters/edges}
+
+\part{Laws beyond Time Evolution}
+
+\chapter{Laws of Nature as Constraints}
+\shorttitle{Laws as Constraints}
+\chaptermeta{Editor, on the work of Emily Adlam}{chapters/constraints.tex}{2026-12-17}
+\input{../chapters/constraints}
+
+\part{Measurement as a Process}
+
+\chapter{The Transactional Interpretation}
+\chaptermeta{Editor, on the work of Ruth E. Kastner}{chapters/transactions.tex}{2026-12-17}
+\input{../chapters/transactions}
+
+\part{Objective Reduction and Mind}
+
+\chapter{Objective Reduction and Orchestrated Objective Reduction}
+\shorttitle{Objective Reduction and Orch OR}
+\chaptermeta{Editor, on the work of Roger Penrose and Stuart Hameroff}{chapters/objective_reduction.tex}{2026-12-17}
+\input{../chapters/objective_reduction}
+
+\part{Where the Views Meet}
+
+\chapter{Four Programmes, One Boundary}
+\chaptermeta{Editor}{chapters/synthesis.tex}{2026-12-17}
+\input{../chapters/synthesis}
+
+\cleardoublepage
+\addcontentsline{toc}{chapter}{Bibliography}
+\input{references}
+
+\end{document}
