@@ -34,6 +34,9 @@ KEYMAP = {
     "penrose89": "PenroseEmperor", "penrose96": "Penrose1996", "rovelli02": "rovelli-partial-observables",
     "smith24hat": "smith-hat", "smith24spectre": "smith-spectre", "tegmark00": "Tegmark2000",
     "woottersz82": "wootters-zurek-cloning", "zizzi00": "zizzi-consciousness", "zizzi99": "zizzi-holography",
+    "barbour26a": "BarbourLourenco2026a", "barbour26b": "BarbourLourenco2026b", "barbourlobo26": "BarbourLobo2026",
+    "barbourcomplexity24": "BarbourComplexity2024", "barbourquantum23": "BarbourQuantum2023",
+    "carcassibarbour21": "CarcassiAidalaBarbour2021", "spectremonotilepy": "spectre-monotile-py",
 }
 
 # "Section~\ref{sec:X}.N" in the paper -> a labelled subsection here
@@ -43,7 +46,7 @@ SUBSEC_LABELS = {
     ("sec:count", "Tilings as state spaces that can be counted exactly"): "hs:sec:count-tilings",
     ("sec:time", "Zizzi's register, in numbers"): "hs:sec:zizzi",
     ("sec:erepr", "ER = EPR and the entanglement budget"): "hs:sec:erepr-budget",
-    ("sec:closure", "Thermodynamic versus algorithmic information"): "hs:sec:algorithmic",
+    ("sec:closure", "Thermodynamic versus algorithmic information"): "hs:sec:algorithmic",  # source labels it sec:algorithmic
     ("sec:closure", "Words, semantics and the arrow of time"): "hs:sec:words",
 }
 DOTTED = {
@@ -147,7 +150,10 @@ def envs(t: str) -> str:
 
 def label_subsections(t: str) -> str:
     for (_, title), lab in SUBSEC_LABELS.items():
-        t = t.replace("\\subsection{%s}" % title, "\\subsection{%s}\\label{%s}" % (title, lab))
+        head = "\\subsection{%s}" % title
+        if head + "\\label{" in t:
+            continue  # the source already labels it (renamed to hs: below)
+        t = t.replace(head, head + "\\label{%s}" % lab)
     for a, b in DOTTED.items():
         t = re.sub(a, b, t)
     return t
@@ -203,6 +209,8 @@ BRIDGE_C = r"""
 The closure argued for here is a position on each of the five questions the book's final Part uses to compare its programmes, and it is worth saying which.
 
 On \emph{laws}, the closure is all-at-once in Adlam's sense (Part~III, and the taxonomy of section~\ref{mf:independence}): a condition on the whole history, with a future input requirement and no signal to the past. On the \emph{state}, it is relational in the Page--Wootters sense of section~\ref{hs:sec:pw}, which is the same construction that the chapter \emph{Described Relative to What} works for a clock of four ticks (section~\ref{mf:frames}). On \emph{measurement}, it takes the collapse to hand on a record and never a clone, which is the content of the chapter \emph{A Register That Grows} (section~\ref{mf:copying}) stated as a design rule. On the \emph{arrow of time}, it makes the low-entropy boundary an input, exactly as thesis~\ref{pm:thesis:time} says any reversible dynamics must; and it owns the tension between a hidden entanglement at the beginning and an arrow defined by growing entanglement. On the \emph{experimenter}, finally, it is the one place in the book where a mind is a physical system with a budget: the Stockton chapter's claim that a self needs an other becomes Proposition~\ref{hs:prop:budget}, in which the part of Omega that is Omega's own, and the part it shares with Alpha, are the same bits counted twice, so that what makes it a self is also what it cannot read without spending.
+
+The pancake of section~\ref{hs:sec:pancake} is where the book's threads cross most densely: the Weyl-flat beginning is Penrose's (Part~IV), the removal of scale is Barbour's (Part~II), the register with no locally readable bit is the tilings' (Part~V, section~\ref{mm:gauge}), the reflected minority of one in $\varphi^4+1$ is a count of the kind Appendices~\ref{app:mechanics}--\ref{app:edges} make fundamental, and the two sides born together are the Stockton thesis as cosmology. Every one of its postulates is tagged~\stF, and the ledger says what would change each.
 
 On free will the chapter is deliberately modest. Proposition~\ref{hs:prop:noncomp} is a reminder that Penrose's argument in Part~V (section~\ref{orr:sec:godel}) needs more than non-computability, since randomness supplies that for free; what it needs is a process that is neither random nor computable, and the thought experiment keeps that as a postulate rather than a result. The curriculum's unit on free will is the place to take the question further.
 """
@@ -269,6 +277,7 @@ def main() -> None:
     # ---- chapter 4: closing the loop
     erepr = secs["The twin cores and the wormhole"]
     cap = secs["How large can a mind become?"]
+    pancake = secs["A flat beginning: the pancake at the Janus point"]
     clo = secs["Closing the loop without time travel"]
     clo = clo.replace("\\subsection{Time as entanglement}", "\\subsection{Time as entanglement}\\label{hs:sec:pw}")
     free = secs["Free will in a closed universe"]
@@ -276,9 +285,9 @@ def main() -> None:
     disc = disc.replace("The story's structure has predecessors:", "The closure's structure has predecessors:")
     comp_app = secs["Computations"]
     chapter("hidden_closure",
-            "How the end of time could be correlated with its beginning without a message to the past. The chapter prices a long-lived micro-wormhole in ebits and shows what a bridge cannot do (no signalling); builds a ladder of information capacities to the cosmic horizon and explains, with the Gauss-law model of the tilings, why the largest mind is a boundary phenomenon; shows that a near-copy of the first conscious event cannot arise by recurrence and must be forced; and then makes the closure precise: the Past Hypothesis as an information deficit, Zurek's distinction between thermodynamic and algorithmic information, Page--Wootters time as clock correlation, two-boundary precedents and what a final state may be, a monogamy budget that caps the shared entanglement at twice the entropy of the beginning, what can be copied across a collapse, and the thermodynamics of choosing a word. It closes with free will in such a universe and a ledger of every claim's status.",
+            "How the end of time could be correlated with its beginning without a message to the past, and what the beginning might have been. The chapter prices a long-lived micro-wormhole in ebits and shows what a bridge cannot do (no signalling); builds a ladder of information capacities to the cosmic horizon and explains, with the Gauss-law model of the tilings, why the largest mind is a boundary phenomenon; shows that a near-copy of the first conscious event cannot arise by recurrence and must be forced; sets out, as postulates with the mathematics under each, a picture of the Big Bang as a flat aperiodic register on which the two time directions, the two kinds of flipped tile and the two signs of charge are born together; and then makes the closure precise: the Past Hypothesis as an information deficit, Zurek's distinction between thermodynamic and algorithmic information, Page--Wootters time as clock correlation, two-boundary precedents and what a final state may be, Barbour's Janus-point alternative to the Past Hypothesis, a monogamy budget that caps the shared entanglement at twice the entropy of the beginning, what can be copied across a collapse, and the thermodynamics of choosing a word. It closes with free will in such a universe and a ledger of every claim's status.",
             "Entanglement $\\cdot$ Past Hypothesis $\\cdot$ Page--Wootters $\\cdot$ Monogamy $\\cdot$ Free will",
-            erepr + "\n" + cap + "\n" + clo + "\n" + free + BRIDGE_C + "\n" + disc + "\n" + comp_app,
+            erepr + "\n" + cap + "\n" + pancake + "\n" + clo + "\n" + free + BRIDGE_C + "\n" + disc + "\n" + comp_app,
             "\\section*{Sources}\nAdapted from the author's \\emph{Counting the Mind at Both Ends of Time}. ER=EPR~\\cite{maldacena03,maldacenasusskind13,vanraamsdonk10}; the entropy of the universe~\\cite{egan10,lloyd02}; Page--Wootters~\\cite{page-wootters,hoehn21}; two-boundary formalisms~\\cite{aharonov64,horowitz-maldacena,kastner-ti-overview}; Adlam~\\cite{adlam-retrocausality,ahhp-taxonomy}; cloning~\\cite{wootters-zurek-cloning,barnum-broadcasting,daffertshofer-classical-cloning}; thermodynamics of information~\\cite{landauer61,bennett82,sagawa08,kastner-demon,kolchinsky18}; the Free Will Theorem~\\cite{conwaykochen06}.")
 
     # ---- bibliography: append entries the paper alone needs
@@ -296,9 +305,9 @@ def main() -> None:
     if add:
         t = REFS.read_text(encoding="utf-8")
         marker = "% ---- entries from the paper Counting the Mind at Both Ends of Time (sources/the_hidden_state.tex) ----"
-        if marker not in t:
-            t = t.replace("\\end{thebibliography}", "\n" + marker + "\n" + "\n".join(add) + "\n\\end{thebibliography}")
-            REFS.write_text(t, encoding="utf-8")
+        block = ("" if marker in t else "\n" + marker + "\n") + "\n".join(add) + "\n"
+        t = t.replace("\\end{thebibliography}", block + "\\end{thebibliography}")
+        REFS.write_text(t, encoding="utf-8")
         print("bibliography: added", len(add), "entries")
 
 
