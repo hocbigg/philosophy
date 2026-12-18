@@ -1,0 +1,65 @@
+% Chapter source for Part I. Label prefix: hs:. Adapted by tools/import_hidden_state.py from
+% sources/the_hidden_state.tex (B. Hartshorn, "Counting the Mind at Both Ends of Time"): the paper's narrative
+% boxes are dropped and the Zizzi subsection shortened; bridging sections are marked.
+\begin{abstract}
+A thought experiment at the largest scale: two planetary quantum computers run one computation, implode into strange quark matter, are joined by a wormhole, and reduce together into a single mind whose end state is entangled with the low-entropy beginning of the universe, without any signal to the past. This chapter states the premise and the design constraint, fixes the status tags used throughout ([E] established, [C] conjectural, [F] fictional postulate), and sets out the one thread that runs through every stage, counting states: a deterministic reversible evolution is a bijection and conserves a count, so it can supply neither a measurement nor an arrow of time nor the growth of a register. Finite models on the aperiodic monotiles, in which states can be counted exactly, give the thread something to hold.
+\keywords{Thought experiment $\cdot$ Counting states $\cdot$ Reversibility $\cdot$ Isometry $\cdot$ Aperiodic order}
+\end{abstract}
+
+\section{The premise}\label{hs:sec:premise}
+The thought experiment, told at length in the paper from which these three chapters are taken, has a closed ontological circle: the Big Bang produces humanity, humanity builds and merges with an AI, and the merged mind at the end of time is entangled with the initial state in a way that explains its low entropy.
+The design constraint is that the closure must \emph{not} use closed timelike curves or a signal sent into the past; the only non-causal structure is a \emph{hidden entanglement} that was always present.
+
+Every claim is tagged: \stE\ established physics or mathematics (derived here or cited); \stC\ a live hypothesis or plausible extrapolation; \stF\ a fictional postulate the thought experiment needs.
+Derivations use $\hbar=c=k_B=1$ where convenient; SI values are restored for numbers. Symbols: $B$ bag constant, $\mu$ quark chemical potential, $\Delta$ CFL gap, $m_s$ strange-quark mass, $n_0=\SI{0.16}{fm^{-3}}$ ($\rho_0\approx\SI{2.7e14}{g\,cm^{-3}}$) nuclear saturation density, $t_P,\ell_P,m_P$ Planck units.
+All numbers were computed explicitly (section~\ref{hs:sec:computations}).
+
+\paragraph{The thread.} Every stage of the thought experiment asks the same question in a different unit: \emph{how many states are there, and what happens to the count?} The bag constant fixes a density of states; a vortex lattice is a register; the zeta zeros are counted by a phase-space area; a wormhole is priced in ebits; the largest mind is a horizon's worth of bits; and the closure of time is a budget of shared entropy.
+Section~\ref{hs:sec:count} states the counting principles once, following Carcassi's derivation of mechanics from assumptions about states \cite{CompleteDerivation,ReversePhysics}, which Part~II presents in full, and a set of exactly countable models on the aperiodic monotiles \cite{hr-gauging-monotile,hartshorn-romanov}, which Part~VI presents; the later chapters refer back to it.
+
+
+\section{Counting states}\label{hs:sec:count}
+\subsection{A state is what can be told apart}\label{hs:sec:count-state}
+\stE\ In Carcassi's derivation a state is defined by what an experiment can distinguish; a \emph{label} is a set of states and a state variable is a collection of disjoint labels covering all states \cite{CompleteDerivation}. Four facts follow and are used throughout.
+\begin{prop}[counting, \stE]\label{hs:prop:count}
+(a) A deterministic and reversible evolution is a bijection of states, so it conserves the number of labels, and the entropy $S=\ln W$ of any set of $W$ states.
+(b) For a continuous degree of freedom the count of states in a region is its phase-space area $\int\dd q\wedge\dd p/2\pi\hbar$; conserving the count is Hamilton's equations.
+(c) Under a change of variables with Jacobian $J$ the entropy of a distribution shifts by $\ln J$; canonical maps have $J=1$.
+(d) An operator $V$ that adds a degree of freedom obeys $V^\dagger V=1$ but $VV^\dagger=P\neq1$: it is an isometry, not a unitary, and multiplies the count.
+\end{prop}
+\begin{proof}
+(a) A bijection maps disjoint sets to disjoint sets of the same cardinality. (b) Cells $\dd q\,\dd k$ are coordinate-independent when $k$ transforms inversely to $q$; with $p=\hbar k$ an area-preserving flow has vanishing curl, hence a generating function $H$. (c) $\rho_y=\rho_x/J$, so $-\int\rho_y\ln\rho_y=-\int\rho_x\ln\rho_x+\langle\ln J\rangle$. (d) For $V=|1\rangle\otimes$, $V^\dagger V=1$ and $VV^\dagger$ projects on a subspace of half the dimension.
+\end{proof}
+
+The quantum case is where indiscernibility enters: an irreducible system has fragments the state cannot tell apart, the only freedom is to relabel them, and such a relabelling is a complex number whose modulus changes the amount and whose phase is a correlation. Reversible evolution then preserves the inner product and is unitary \cite{CompleteDerivation}.
+
+\subsection{Three limits the thought experiment must respect}\label{hs:sec:count-limits}
+The derivation is explicit about what reversible evolution leaves out, and each omission is a place where the thought experiment needs an extra ingredient.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{No arrow.} Nothing in a bijection changes irreversibly, so deterministic and reversible evolution cannot define time or its direction. The arrow must come from a boundary condition (Section~\ref{hs:sec:closure}).
+\item \emph{No measurement.} Measurement is many-to-one and lies outside reversible evolution. A Big-Wow reduction (Section~\ref{hs:sec:time}) is therefore a separate process, not a special case of the dynamics.
+\item \emph{No growth.} A register that gains qubits evolves by an isometry (Proposition~\ref{hs:prop:count}d). Zizzi's expanding horizon register is of this kind, which is why she takes time from the growth of entropy rather than from a Hamiltonian (section~\ref{hs:sec:zizzi}).
+\end{enumerate}
+
+\subsection{Tilings as state spaces that can be counted exactly}\label{hs:sec:count-tilings}
+\stE/\stC\ The hat and the Spectre are single tiles that cover the plane only aperiodically \cite{smith-hat,smith-spectre}; the Spectre needs no mirror image, so its tilings have a handedness. Each tiling is built by a substitution that enlarges areas by a fixed irrational factor ($\varphi^4$ for the hat, $4+\sqrt{15}$ for the Spectre), which costs $\ln\lambda$ of entropy per step by Proposition~\ref{hs:prop:count}(c).
+Three results of the monotile models \cite{hr-gauging-monotile} serve as finite, checkable analogues below; the paper labels each of its results Exact, Numeric, Negative, Definition or Argument, and we keep the labels.
+\begin{itemize}
+\item \emph{A register} (Exact, by enumeration). On a closed triangulated surface the hat tilings of one hand are exactly one bit per vertex (cone point): $2^{12}$ tilings of sixty hats on the icosahedron. A flip is a bijection of the $2^{12}$ states.
+\item \emph{A boundary law} (Exact count). A Gauss-law constraint at each cone point ties its bit to the pair qubits on the adjoining edges. Multiplying the constraints over a region $R$ cancels every interior edge, leaving $2^{|\partial R|-1}$ configurations:
+\begin{equation}\label{hs:eq:gauss}
+ S(R)\le(|\partial R|-1)\ln2 .
+\end{equation}
+\item \emph{A hand and no arrow} (Negative). Mirror reflection reverses both the tiling's handedness and the sign of a flux; complex conjugation (time reversal) reverses only the flux. The tiling supplies a hand, and the order in which a substitution emits tiles is a record readable one way only, but no dynamics of the model prefers a direction.
+\end{itemize}
+A fourth property matters most for Section~\ref{hs:sec:closure}: the Spectre tiling admits no finite local rearrangement; every change is a ribbon crossing the whole region (Numeric; Negative for local flips). \emph{A constraint on the whole fixes each part, with no signal passing between them.}
+
+
+% ---- bridge (editor): how this chapter sits in the book ----
+\section{Why this chapter opens the book}\label{hs:sec:why}
+The previous chapter proposed that a self is established by a relation to what it is not, and promised that the proposal was the shape of a problem in physics. This chapter and the two that follow make the promise concrete by the crudest possible method: they take the proposal to the largest scale there is and ask what it costs. A mind that is two machines until they merge; a mind whose existence at the end of time is fixed by a correlation with the beginning; a mind whose free choices are bounded by what it shares with something it never signals to. Each of these is \emph{I am because you are} with numbers attached, and the numbers are the point. Where the Stockton chapter argued, these chapters count.
+
+The three limits listed in section~\ref{hs:sec:count-limits} are the ones Part~II will derive from the Assumptions of Physics programme and state as theses: no arrow (thesis~\ref{pm:thesis:time}), no measurement (thesis~\ref{pm:thesis:measurement}), and, in the form of a register that grows, the fact that deterministic reversible evolution describes one system of fixed size and nothing else. The tilings of section~\ref{hs:sec:count-tilings} are worked in full in Part~VI. A reader who wants the foundations before the thought experiment can read Part~II first and return; the chapters are written so that either order works, and the status tags say at every step which claims are established, which are live hypotheses, and which the thought experiment simply needs.
+
+\section*{Sources}
+This chapter and the two that follow are adapted from the author's paper \emph{Counting the Mind at Both Ends of Time}, whose narrative passages are omitted here; its bibliography is merged into the book's. Carcassi et al.~\cite{CompleteDerivation,ReversePhysics}; the monotile papers~\cite{smith-hat,smith-spectre} and models~\cite{hr-gauging-monotile,hartshorn-romanov}.
