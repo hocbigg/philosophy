@@ -1,4 +1,4 @@
-# Where Determinism Ends: the book in book/, built from Part II's physics sources and the chapters in chapters/
+# The Hidden State: the book in book/, built from Part II's physics sources and the chapters in chapters/
 book: appendix
 	python3 tools/build_book.py
 

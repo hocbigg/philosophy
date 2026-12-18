@@ -8,7 +8,7 @@ A curated directory of concrete project walkthroughs, step-by-step methodologica
 - [Conduct an Applied Ethics Case Analysis](#conduct-an-applied-ethics-case-analysis)
 - [Write an Exegetical Commentary on a Primary Text](#write-an-exegetical-commentary-on-a-primary-text)
 - [Draft a Public Philosophy Essay or Op-Ed](#draft-a-public-philosophy-essay-or-op-ed)
-- [Work Through *Where Determinism Ends*](#work-through-where-determinism-ends)
+- [Work Through *The Hidden State*](#work-through-where-determinism-ends)
 
 ## Write an Argumentative Philosophy Essay
 
@@ -48,7 +48,7 @@ A curated directory of concrete project walkthroughs, step-by-step methodologica
 - [Op-Ed Writing: The Basics (The OpEd Project)](https://www.theopedproject.org/resources)
 - [Public Philosophy Editors on Pitching (Helen De Cruz & David V. Johnson / Blog of the APA)](https://blog.apaonline.org/2020/12/10/public-philosophy-editors-on-pitching/)
 
-## Work Through *Where Determinism Ends*
+## Work Through *The Hidden State*
 
 Projects from the capstone book of the Philosophy of Physics track ([PDF](book/book.pdf); the full list with instructions is in its last chapter). Each uses one of the formats above.
 
