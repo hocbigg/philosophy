@@ -1,0 +1,79 @@
+% Shared preamble for the book. The chapters were originally standalone papers
+% (revtex4-1 / article) with near-identical preambles; they are merged here.
+\documentclass[11pt,letterpaper,openany,oneside]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{bbm}
+\usepackage{braket}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{pdflscape}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage{standalone}
+\usepackage{booktabs,array}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% ---- page style ---------------------------------------------------------
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+% \shorttitle{...} after a long \chapter title sets a shorter running head.
+\newcommand{\shorttitle}[1]{\markboth{#1}{#1}}
+
+% ---- numbering: equations, propositions, theorems share one counter per section
+\numberwithin{equation}{section}
+\renewcommand{\thesubsection}{\thesection.\Alph{subsection}}
+
+% ---- theorem-like environments -----------------------------------------
+\newtheorem{assump}{Assumption}
+\renewcommand{\theassump}{\Roman{assump}}
+\newtheorem{thrm}[equation]{Theorem}
+\newtheorem{thm}[equation]{Theorem}
+\newtheorem{cor}[equation]{Corollary}
+\newtheorem{lem}[equation]{Lemma}
+\theoremstyle{definition}
+\newtheorem{prop}[equation]{Proposition}
+\newtheorem{defn}[equation]{Definition}
+% Environments for the expository chapters (Parts I, III--VI).
+\newtheorem{thesis}[equation]{Thesis}
+\newtheorem{question}[equation]{Open question}
+\newtheorem{claim}[equation]{Claim}
+% Unnumbered assumptions of the 2014 papers (to disappear when those are merged
+% into the full derivation).
+\newtheorem*{assumpClassical}{Classical assumption}
+\newtheorem*{assumpInfRed}{Infinite reducibility (or classical) assumption}
+\newtheorem*{assumpDetRev}{Determinism and Reversibility assumption}
+\newtheorem*{assumpKinEq}{Kinematic equivalence assumption}
+\newenvironment{rationale}{\emph{Rationale}.}{\qed}
+\newenvironment{justification}{\emph{Justification}.}{\qed}
+\renewenvironment{proof}{\emph{Proof}.}{\qed}
+
+% ---- macros used by the papers -------------------------------------------
+\newcommand{\id}{\textrm{id}}
+\renewcommand{\descriptionlabel}[1]{\hspace\labelsep\upshape\bfseries #1:}
+
+% ---- abstracts, keywords, acknowledgements (books have no abstract environment)
+\newenvironment{abstract}{\begin{quote}\small\noindent\textbf{Abstract.}\ }{\end{quote}}
+\providecommand{\and}{\ \textperiodcentered\ }
+\newcommand{\keywords}[1]{\par\smallskip\noindent\textbf{Keywords:} #1}
+\newenvironment{acknowledgements}{\par\medskip\noindent\textbf{Acknowledgements.}\ }{\par}
+
+% ---- chapter framing -------------------------------------------------------
+% \chaptermeta{authors}{source path}{last revised}  (empty arguments are skipped)
+\newcommand{\chaptermeta}[3]{%
+  \begin{quote}\small\noindent
+    \ifx\relax#1\relax\else\textbf{Authors:} #1\\\fi
+    \textbf{Source:} \nolinkurl{#2}%
+    \ifx\relax#3\relax\else\ (last revised #3)\fi
+  \end{quote}}
