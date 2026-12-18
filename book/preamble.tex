@@ -16,7 +16,13 @@
 \usepackage{tikz}
 \usetikzlibrary{calc,arrows.meta}
 \usepackage{standalone}
-\usepackage{booktabs,array}
+\usepackage{booktabs,array,tabularx}
+\usepackage{mathtools}
+\usepackage{siunitx}
+\sisetup{group-separator={,},per-mode=symbol}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta}
 \newcommand{\checked}[1]{\textsf{\small[checked: #1]}}
 % Scale a displayed equation down to the line width when it is too wide (appendix of checked equations).
 \newsavebox{\fitbox}
@@ -53,6 +59,20 @@
 \newtheorem{thesis}[equation]{Thesis}
 \newtheorem{question}[equation]{Open question}
 \newtheorem{claim}[equation]{Claim}
+\newtheorem{remark}[equation]{Remark}
+% Fictional postulates of the thought experiment in Part I, numbered F1, F2, ...
+\newtheorem{postulate}{Postulate}
+\renewcommand{\thepostulate}{F\arabic{postulate}}
+% Status tags of Part I: [E] established, [C] conjectural physics, [F] fictional postulate
+\newcommand{\stE}{{\footnotesize\textcolor{green!40!black}{\textbf{[E]}}}}
+\newcommand{\stC}{{\footnotesize\textcolor{orange!80!black}{\textbf{[C]}}}}
+\newcommand{\stF}{{\footnotesize\textcolor{red!70!black}{\textbf{[F]}}}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\Lmsun}{M_\odot}
 % Unnumbered assumptions of the 2014 papers (to disappear when those are merged
 % into the full derivation).
 \newtheorem*{assumpClassical}{Classical assumption}
