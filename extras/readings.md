@@ -57,6 +57,11 @@ A curated collection of field-defining monographs, seminal essays, and landmark 
 | [*Naming and Necessity*](https://books.google.com/books?isbn=9780674598461) | Saul A. Kripke |
 | [*The Structure of Scientific Revolutions*](https://books.google.com/books?isbn=9780226458120) | Thomas S. Kuhn |
 | [*The Scientific Image*](https://books.google.com/books?isbn=9780198244271) | Bas C. van Fraassen |
+| [*Laws of Nature as Constraints*](https://arxiv.org/abs/2109.13836) | Emily Adlam |
+| [*The Transactional Interpretation of Quantum Mechanics: A Relativistic Treatment*](https://doi.org/10.1017/9781108907538) | Ruth E. Kastner |
+| [*Reverse Physics: From Laws to Physical Assumptions*](https://arxiv.org/abs/2111.09107) | Gabriele Carcassi & Christine A. Aidala |
+| [*Consciousness in the Universe: A Review of the 'Orch OR' Theory*](https://doi.org/10.1016/j.plrev.2013.08.002) | Stuart Hameroff & Roger Penrose |
+| [*Where Determinism Ends*](../book/book.pdf) (this repository's capstone book) | Brent Hartshorn (ed.) |
 
 ## Continental Philosophy, Phenomenology, and Critical Theory
 
