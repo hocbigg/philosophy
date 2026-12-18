@@ -36,7 +36,7 @@ KEYMAP = {
     "woottersz82": "wootters-zurek-cloning", "zizzi00": "zizzi-consciousness", "zizzi99": "zizzi-holography",
     "barbour26a": "BarbourLourenco2026a", "barbour26b": "BarbourLourenco2026b", "barbourlobo26": "BarbourLobo2026",
     "barbourcomplexity24": "BarbourComplexity2024", "barbourquantum23": "BarbourQuantum2023",
-    "carcassibarbour21": "CarcassiAidalaBarbour2021", "spectremonotilepy": "spectre-monotile-py",
+    "carcassibarbour21": "CarcassiAidalaBarbour2021", "hartshornphonon26": "HartshornPhonon2026", "spectremonotilepy": "spectre-monotile-py",
 }
 
 # "Section~\ref{sec:X}.N" in the paper -> a labelled subsection here
