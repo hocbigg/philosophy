@@ -126,7 +126,7 @@ For a basketball at $\Omega=2\pi\times\SI{1}{kHz}$, $N_v=8.4\times10^8$, the ord
 
 \subsection{Signalling speeds and coherence}
 \stE\ The fastest collective signal in the bulk is the phonon at $c_s=c/\sqrt3\approx0.577\,c$; mesons are massive and slower. Below, $c$ is used as the optimistic limit.
-\stC\ Quasi-particle densities are suppressed as $\ee^{-\Delta/T}$, so scattering of collective modes off thermal quarks is exponentially small for $T\ll\Delta$, the best physical reply to the decoherence objection that ionic superpositions in a warm brain decohere in $10^{-13}$--$10^{-20}\,$s against dynamics at \SIrange{1}{100}{ms} \cite{Tegmark2000}. It is not a complete answer: the medium still couples to gravitons, neutrinos and the surface.
+\stC\ Quasi-particle densities are suppressed as $\ee^{-\Delta/T}$, so scattering of collective modes off thermal quarks is exponentially small for $T\ll\Delta$, the best physical reply to the decoherence objection that ionic superpositions in a warm brain decohere in $10^{-13}$--$10^{-20}\,$s against dynamics at \SIrange{1}{100}{ms} \cite{Tegmark2000}; the objection and the replies to it for Orch~OR are in section~\ref{orr:sec:evidence}. It is not a complete answer: the medium still couples to gravitons, neutrinos and the surface.
 
 \subsection{Topological computing}
 \stC\ In topological quantum computation \cite{nayak08}, information lives in the state space $V_n$ of $n$ non-Abelian anyons and gates are images of braid generators
@@ -139,7 +139,7 @@ A slice of a vortex lattice is a planar set of punctures whose worldlines trace 
 \begin{equation}
  e_i^2=d\,e_i,\qquad e_ie_{i\pm1}e_i=e_i,\qquad e_ie_j=e_je_i\ (|i-j|\ge2),
 \end{equation}
-with loop value $d=2$ \cite{hr-gauging-monotile}. Replacing $d$ by $d_k=2\cos\frac{\pi}{k+2}$ gives a family of levels, and the braid generators act as $\sigma_i=A+A^{-1}e_i$ with $d=-A^2-A^{-2}$ (the Jones representation). The number of invariant states of twelve punctures at level $k$ is the number of closed twelve-step walks on a path of $k+1$ nodes:
+with loop value $d=2$ \cite{hr-gauging-monotile} (section~\ref{mm:spins}). Replacing $d$ by $d_k=2\cos\frac{\pi}{k+2}$ gives a family of levels, and the braid generators act as $\sigma_i=A+A^{-1}e_i$ with $d=-A^2-A^{-2}$ (the Jones representation). The number of invariant states of twelve punctures at level $k$ is the number of closed twelve-step walks on a path of $k+1$ nodes:
 \begin{center}\small
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
@@ -184,6 +184,7 @@ With $N(T)=\#\{\rho:0<\gamma\le T\}$,
 \end{equation}
 The mean zero density is $\frac1{2\pi}\ln\frac T{2\pi}$.
 \end{prop}
+That $N(T)$ is a phase-space area divided by $2\pi\hbar$ is the same counting of states that gives mechanics its symplectic structure (thesis~\ref{pm:thesis:information}, section~\ref{pm:sec:count}); here the count is of eigenvalues, there of distinguishable states.
 
 \paragraph{Berry--Keating derivation of the smooth part.}\stC\ For $H=xp$ with $|x|>\ell_x$, $|p|>\ell_p$, the first-quadrant phase-space area divided by $2\pi\hbar$ is
 \begin{equation}
@@ -260,7 +261,7 @@ The left side sums over ``organs'' (zeros), the right over ``prime flux channels
 By \eqref{hs:eq:vonM}, a zero with real part $\beta$ adds a term of size $x^\beta/|\rho|$ to $\psi(x)-x$, and RH is equivalent to $\psi(x)=x+\mathcal O(\sqrt x\ln^2x)$ . The ``pain signal'' is anomalous growth of the prime-counting error; a proof of RH is the statement that the global geometry forces all contributions back to $\beta=\tfrac12$.
 
 \begin{remark}[two rigid bodies]\label{hs:rem:rigid}\label{hs:sec:rigid}
-The zero set and the Spectre tiling are rigid in the same way. A zero cannot move off the line alone (it drags a quadruple and shifts $\psi(x)$ at every scale), and a Spectre tile cannot be rearranged alone (every change is a ribbon across the whole region, section~\ref{hs:sec:count-tilings}). In both, a \emph{local} defect is forbidden by a \emph{global} condition, and both are counted the same way: $N(T)$ is a phase-space area in the sense of Proposition~\ref{hs:prop:count}(b), and the inflation factor $4+\sqrt{15}$ is the fundamental unit of $\mathbb Z[\sqrt{15}]$ (the smallest solution of $x^2-15y^2=1$), so tile counts at successive levels obey an integer recurrence as primes obey the explicit formula.
+The zero set and the Spectre tiling are rigid in the same way. A zero cannot move off the line alone (it drags a quadruple and shifts $\psi(x)$ at every scale), and a Spectre tile cannot be rearranged alone (every change is a ribbon across the whole region, section~\ref{hs:sec:count-tilings}). In both, a \emph{local} defect is forbidden by a \emph{global} condition, and both are counted the same way: $N(T)$ is a phase-space area in the sense of Proposition~\ref{hs:prop:count}(b), and the inflation factor $4+\sqrt{15}$ is the fundamental unit of $\mathbb Z[\sqrt{15}]$ (the smallest solution of $x^2-15y^2=1$), so tile counts at successive levels obey an integer recurrence as primes obey the explicit formula. The same unit closes the Kasner orbit of section~\ref{mf:kasner}, and the same rigidity is what Part~II will call a constraint on a whole mosaic.
 The analogy is structural \stC: nothing in the tiling produces the zeros. It does suggest the right picture of the mind's ``homeostasis'': error correction by a constraint that has no local moves, the feature that makes topological memories robust.
 \end{remark}
 
@@ -289,7 +290,7 @@ Memory & knots of vortices (Postulate~\ref{hs:post:vortex}) & topological storag
 \begin{equation}\label{hs:eq:speedsize}
  \boxed{S\le\frac{\tau_h c}{2R}=\frac{\SI{3.7e6}{m}}{R}}\qquad(\text{use }c/\sqrt3\text{ for phonon-borne integration}).
 \end{equation}
-Speed times size is bounded by a constant.
+Speed times size is bounded by a constant. The philosophical point was made in the Stockton chapter from hypnosis and psychedelics: a unified self is assembled, not given, and here the assembly has a frame rate.
 
 \begin{table}[ht]
 \centering\small
@@ -339,7 +340,7 @@ $\tau_{\rm whole}$ & whole \SI{5.8e27}{kg} body superposed & \SI{1.6e-40}{s} & \
 \end{table}
 
 \emph{A planet-sized body cannot be one coherent superposition}: it would self-reduce in $10^{-40}$--$10^{-35}\,$s, some thirty orders of magnitude faster than light crosses it. The ``registers'' are patches: a macro-frame of \SI{1e-5}{s} needs coherent patches of only $\sim\SI{5}{g}$ ($0.54$\,\AA), and micro-frames of \SI{1e-21}{s} need $\sim\SI{5e13}{kg}$ patches, about $10^{14}$ of them in the body.
-The Penrose--Hameroff identification of $10^9$ tubulins ($\sim\SI{1.8e-13}{kg}$) with a \SI{25}{ms} moment \cite{HameroffPenrose2014} differs from this scaling by two to seven orders of magnitude; the scaling is a guide, not a prediction.
+The Penrose--Hameroff identification of $10^9$ tubulins ($\sim\SI{1.8e-13}{kg}$) with a \SI{25}{ms} moment \cite{HameroffPenrose2014} differs from this scaling by two to seven orders of magnitude; the scaling is a guide, not a prediction. Part~IV presents the proposal and its standing; the Gran Sasso bound on the parameter $a$ used here is the one experiment that bears on the mechanism.
 
 \subsection{Zizzi's register, in numbers}\label{hs:sec:zizzi}
 \stC\ The anchor is Zizzi's model of the inflationary universe as a register of qubits on de~Sitter horizons \cite{zizzi-holography}. At the $n$-th Planck time the horizon has area $(n+1)^2\ell_P^2$ and carries
@@ -357,7 +358,7 @@ In what follows ``$10^9$ registers'' is the thought experiment's Big-Wow frame s
 
 % ---- bridge (editor) ----
 \section{What this chapter adds to the philosophy}\label{hs:sec:bridge-b}
-Three things in this chapter will recur. The speed--size trade-off of section~\ref{hs:sec:speedsize} is the physical form of the observation, made in the Stockton chapter from hypnosis and psychedelics, that a unified self is not given but assembled: a mind has a frame rate set by how long its parts take to reach one another, and below that scale there are only patches. The coherent-mass table of section~\ref{hs:sec:coherent} takes Penrose's reduction time seriously enough to compute with it, and finds that a planet-sized body cannot be one superposition; this is the quantitative reason that Part~IV's Orch~OR must be a theory of patches, and that Zizzi's cosmological version (Part~IV, section~\ref{mf:copying}) must fix its threshold by something other than the reduction time. And the rigidity remark of section~\ref{hs:sec:rigid} is the first appearance of an idea that Part~II will state as Adlam's: a global condition that forbids every local move. Here it is a property of two mathematical objects, the zeros of a function and an aperiodic tiling; there it will be a proposal about what a law is.
+Three things in this chapter will recur. The speed--size trade-off of section~\ref{hs:sec:speedsize} is the physical form of the observation, made in the Stockton chapter from hypnosis and psychedelics, that a unified self is not given but assembled: a mind has a frame rate set by how long its parts take to reach one another, and below that scale there are only patches. The coherent-mass table of section~\ref{hs:sec:coherent} takes Penrose's reduction time seriously enough to compute with it, and finds that a planet-sized body cannot be one superposition; this is the quantitative reason that Part~V's Orch~OR must be a theory of patches, and that Zizzi's cosmological version (Part~V, section~\ref{mf:copying}) must fix its threshold by something other than the reduction time. And the rigidity remark of section~\ref{hs:sec:rigid} is the first appearance of an idea that Part~III will state as Adlam's: a global condition that forbids every local move. Here it is a property of two mathematical objects, the zeros of a function and an aperiodic tiling; there it will be a proposal about what a law is.
 
 \section*{Sources}
 Adapted from the author's \emph{Counting the Mind at Both Ends of Time}. The physics of strange matter and colour superconductivity follows the reviews~\cite{weber05,asrs08}; topological computation~\cite{nayak08}; the Riemann material~\cite{schumayer11,berrykeating99,rudnicksarnak96}; objective reduction~\cite{Penrose1996,Diosi1987,Donadi2021}. All numbers were recomputed for the paper (section~\ref{hs:sec:computations}).
