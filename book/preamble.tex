@@ -17,6 +17,10 @@
 \usetikzlibrary{calc,arrows.meta}
 \usepackage{standalone}
 \usepackage{booktabs,array}
+\newcommand{\checked}[1]{\textsf{\small[checked: #1]}}
+% Scale a displayed equation down to the line width when it is too wide (appendix of checked equations).
+\newsavebox{\fitbox}
+\newcommand{\fitmath}[1]{\sbox{\fitbox}{$\displaystyle #1$}\ifdim\wd\fitbox>0.92\linewidth\resizebox{0.92\linewidth}{!}{\usebox{\fitbox}}\else\usebox{\fitbox}\fi}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
 
