@@ -1,15 +1,10 @@
----
-title: Hocbigg - Philosophy
-description: Path to a free self-taught education in Philosophy!
----
-
 ## A result worth reading first
 
 The book's chapter on the cell ends with a calculation that nobody had done. A phonon condensate in a microtubule lattice is a persistent superposition of very little displaced mass: in the zero-point superposition of the 0.314 THz collective mode, each nucleus moves by about 10⁻¹⁷ m. Put that into the Diósi–Penrose reduction time τ = ħ/E_G and, for a neuron's 10⁹ tubulin dimers, τ is 6 × 10⁴ s on Penrose's most aggressive smearing length (1 fm) and 10¹⁹ s, twenty times the age of the universe, on the length the Gran Sasso experiment allows (0.54 Å). The same table shows that the 25 ms Orch OR needs is unreachable even with every nucleus of those 10⁹ dimers fully separated from its copy unless the smearing length is at or below 1 fm, the version the Gran Sasso test excludes.
 
 So the biology of the cell chapter and Penrose's gravitational argument point the same way at exactly one place: a phonon condensate is in the regime where gravitational reduction is slow, and whatever ends it is the environment, not gravity. That fits Neven et al.'s conjecture that experience accompanies the *formation* of a superposition better than Orch OR's reduction. The table is in `calculations/dp_phonon_table.csv`, the code in `calculations/dp_phonon.py` (numpy, scipy, pandas), and the discussion in the chapter *From Mind to Cell*.
 
-## Introduction
+## Introduction by Hocbigg
 
 Philosophy is the systematic examination of fundamental questions concerning reality, knowledge, reason, mind, and value. Unlike disciplines that rely on empirical data collection or laboratory experimentation, philosophy operates through conceptual analysis, logical deduction, thought experiments, and disciplined argument evaluation. Studying philosophy trains you to identify unexamined assumptions, detect fallacious reasoning, and articulate complex positions with precision.
 
