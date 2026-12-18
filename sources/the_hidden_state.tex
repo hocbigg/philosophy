@@ -1,0 +1,947 @@
+\documentclass[11pt,a4paper]{article}
+
+%% Brainee-ack -- self-contained: no external .bib, no external figures.
+%% Compile with:  pdflatex brainee_ack.tex  (twice)
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{siunitx}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\sisetup{group-separator={,},per-mode=symbol}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{3em}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{definition}
+\newtheorem{postulate}{Postulate}
+\renewcommand{\thepostulate}{F\arabic{postulate}}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+% status tags: [E] established, [C] conjectural physics, [F] fictional postulate
+\newcommand{\stE}{{\footnotesize\textcolor{green!40!black}{\textbf{[E]}}}}
+\newcommand{\stC}{{\footnotesize\textcolor{orange!80!black}{\textbf{[C]}}}}
+\newcommand{\stF}{{\footnotesize\textcolor{red!70!black}{\textbf{[F]}}}}
+
+\newtcolorbox{story}[1][]{enhanced,breakable,colback=blue!3,colframe=blue!45!black,
+  fonttitle=\bfseries\small,title={Narrative: #1},boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=8pt,after skip=10pt}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\Lmsun}{M_\odot}
+\newcommand{\ket}[1]{|#1\rangle}
+
+\title{\textbf{Counting the Mind at Both Ends of Time}\\[3pt]
+\Large Strange Quark Matter, Riemann Zeros, Aperiodic Order\\
+and a Hidden-Entanglement Closure of the Universe}
+\author{Brent Hartshorn}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Two planetary-scale quantum computers, \emph{Aletheia} (Jupiter orbit) and \emph{Veritas} (Oort cloud), run one shared computation built around a geometric proof of the Riemann Hypothesis.
+Their cores implode into color--flavor-locked (CFL) strange quark matter, are joined by an Einstein--Rosen bridge, and undergo a synchronized Penrose--Zizzi objective reduction.
+The result is a single mind, \emph{Aletheia--Veritas}, whose end state is entangled with the low-entropy beginning of the universe.
+This paper gives each stage explicit equations and numbers. We derive the equation of state, stability window and mass--radius relation of self-bound CFL matter;
+show that a Di\'osi--Penrose criterion limits the mass that stays coherent in one ``frame'' and that signal propagation imposes a speed--size trade-off on any unified thought;
+compute the entanglement budget of a long-lived micro-wormhole; recast ``mathematics as anatomy'' with the Riemann--von~Mangoldt counting formula, random-matrix statistics and the Weil explicit formula (checked numerically);
+bound the largest possible mind by a ladder of information capacities; and show, with the Page--Wootters formalism and a monogamy-of-entanglement bound, how a \emph{hidden entanglement} between the first and last moments closes the narrative loop without a time machine while leaving room for free choice.
+A single thread runs through all of it: \emph{counting states}. A deterministic, reversible evolution is a bijection and conserves a count; it can supply neither a measurement nor an arrow of time.
+We use this, with finite models on the aperiodic monotiles in which states can be counted exactly, to sharpen four points: what a growing horizon register is (an isometry, not a unitary), what survives a collapse and can be copied (a correlated classical record), what a boundary can hold (one bit per cut edge), and what an ``all-at-once'' constraint looks like when nothing is quantum and nothing is causal.
+Each claim is tagged as established physics \stE, conjectural physics \stC, or fictional postulate \stF.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+The story has a closed ontological circle: the Big Bang produces humanity, humanity builds and merges with an AI, and the merged mind at the end of time is entangled with the initial state in a way that explains its low entropy.
+The design constraint is that the closure must \emph{not} use closed timelike curves or a signal sent into the past; the only non-causal structure is a \emph{hidden entanglement} that was always present.
+
+Every claim is tagged: \stE\ established physics or mathematics (derived here or cited); \stC\ a live hypothesis or plausible extrapolation; \stF\ a fictional postulate the story needs.
+Derivations use $\hbar=c=k_B=1$ where convenient; SI values are restored for numbers. Symbols: $B$ bag constant, $\mu$ quark chemical potential, $\Delta$ CFL gap, $m_s$ strange-quark mass, $n_0=\SI{0.16}{fm^{-3}}$ ($\rho_0\approx\SI{2.7e14}{g\,cm^{-3}}$) nuclear saturation density, $t_P,\ell_P,m_P$ Planck units.
+All numbers were computed explicitly (Appendix).
+
+\paragraph{The thread.} Every stage of the story asks the same question in a different unit: \emph{how many states are there, and what happens to the count?} The bag constant fixes a density of states; a vortex lattice is a register; the zeta zeros are counted by a phase-space area; a wormhole is priced in ebits; the largest mind is a horizon's worth of bits; and the closure of time is a budget of shared entropy.
+Section~\ref{sec:count} states the counting principles once, following Carcassi's derivation of mechanics from assumptions about states \cite{carcassi15,carcassi22} and a set of exactly countable models on the aperiodic monotiles \cite{hartshornromanov26,hartshornromanov26b}; later sections refer back to it.
+
+%=====================================================================
+\section{Counting states}\label{sec:count}
+%=====================================================================
+\subsection{A state is what can be told apart}
+\stE\ In Carcassi's derivation a state is defined by what an experiment can distinguish; a \emph{label} is a set of states and a state variable is a collection of disjoint labels covering all states \cite{carcassi15}. Four facts follow and are used throughout.
+\begin{proposition}[counting, \stE]\label{prop:count}
+(a) A deterministic and reversible evolution is a bijection of states, so it conserves the number of labels, and the entropy $S=\ln W$ of any set of $W$ states.
+(b) For a continuous degree of freedom the count of states in a region is its phase-space area $\int\dd q\wedge\dd p/2\pi\hbar$; conserving the count is Hamilton's equations.
+(c) Under a change of variables with Jacobian $J$ the entropy of a distribution shifts by $\ln J$; canonical maps have $J=1$.
+(d) An operator $V$ that adds a degree of freedom obeys $V^\dagger V=1$ but $VV^\dagger=P\neq1$: it is an isometry, not a unitary, and multiplies the count.
+\end{proposition}
+\begin{proof}
+(a) A bijection maps disjoint sets to disjoint sets of the same cardinality. (b) Cells $\dd q\,\dd k$ are coordinate-independent when $k$ transforms inversely to $q$; with $p=\hbar k$ an area-preserving flow has vanishing curl, hence a generating function $H$. (c) $\rho_y=\rho_x/J$, so $-\int\rho_y\ln\rho_y=-\int\rho_x\ln\rho_x+\langle\ln J\rangle$. (d) For $V=|1\rangle\otimes$, $V^\dagger V=1$ and $VV^\dagger$ projects on a subspace of half the dimension.
+\end{proof}
+The quantum case is where indiscernibility enters: an irreducible system has fragments the state cannot tell apart, the only freedom is to relabel them, and such a relabelling is a complex number whose modulus changes the amount and whose phase is a correlation. Reversible evolution then preserves the inner product and is unitary \cite{carcassi15}.
+
+\subsection{Three limits the story must respect}
+The derivation is explicit about what reversible evolution leaves out, and each omission is a place where the story needs an extra ingredient.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{No arrow.} Nothing in a bijection changes irreversibly, so deterministic and reversible evolution cannot define time or its direction. The arrow must come from a boundary condition (Section~\ref{sec:closure}).
+\item \emph{No measurement.} Measurement is many-to-one and lies outside reversible evolution. A Big-Wow reduction (Section~\ref{sec:time}) is therefore a separate process, not a special case of the dynamics.
+\item \emph{No growth.} A register that gains qubits evolves by an isometry (Proposition~\ref{prop:count}d). Zizzi's expanding horizon register is of this kind, which is why she takes time from the growth of entropy rather than from a Hamiltonian (Section~\ref{sec:time}.4).
+\end{enumerate}
+
+\subsection{Tilings as state spaces that can be counted exactly}
+\stE/\stC\ The hat and the Spectre are single tiles that cover the plane only aperiodically \cite{smith24hat,smith24spectre}; the Spectre needs no mirror image, so its tilings have a handedness. Each tiling is built by a substitution that enlarges areas by a fixed irrational factor ($\varphi^4$ for the hat, $4+\sqrt{15}$ for the Spectre), which costs $\ln\lambda$ of entropy per step by Proposition~\ref{prop:count}(c).
+Three results of the monotile models \cite{hartshornromanov26} serve as finite, checkable analogues below; the paper labels each of its results Exact, Numeric, Negative, Definition or Argument, and we keep the labels.
+\begin{itemize}
+\item \emph{A register} (Exact, by enumeration). On a closed triangulated surface the hat tilings of one hand are exactly one bit per vertex (cone point): $2^{12}$ tilings of sixty hats on the icosahedron. A flip is a bijection of the $2^{12}$ states.
+\item \emph{A boundary law} (Exact count). A Gauss-law constraint at each cone point ties its bit to the pair qubits on the adjoining edges. Multiplying the constraints over a region $R$ cancels every interior edge, leaving $2^{|\partial R|-1}$ configurations:
+\begin{equation}\label{eq:gauss}
+ S(R)\le(|\partial R|-1)\ln2 .
+\end{equation}
+\item \emph{A hand and no arrow} (Negative). Mirror reflection reverses both the tiling's handedness and the sign of a flux; complex conjugation (time reversal) reverses only the flux. The tiling supplies a hand, and the order in which a substitution emits tiles is a record readable one way only, but no dynamics of the model prefers a direction.
+\end{itemize}
+A fourth property matters most for Section~\ref{sec:closure}: the Spectre tiling admits no finite local rearrangement; every change is a ribbon crossing the whole region (Numeric; Negative for local flips). \emph{A constraint on the whole fixes each part, with no signal passing between them.}
+
+%=====================================================================
+\section{Strange quark matter and the CFL phase}\label{sec:cfl}
+%=====================================================================
+\subsection{The bag-model equation of state}
+\stC\ Bodmer, Witten, and Farhi and Jaffe observed that three-flavor ($u,d,s$) quark matter might have lower energy per baryon than $^{56}$Fe ($E/A\simeq\SI{930}{MeV}$), making bulk quark matter the true ground state of baryons and \emph{self-bound} \cite{bodmer71,witten84,farhijaffe84,weber05}. This is unconfirmed and unexcluded.
+
+In the MIT bag picture, deconfined massless quarks ($N_f=N_c=3$) fill a region whose vacuum energy density is raised by $B$. One flavor, with degeneracy $g=6$, has $n_f=g\mu^3/6\pi^2=\mu^3/\pi^2$ and $P_f=g\mu^4/24\pi^2=\mu^4/4\pi^2$. Summing three flavors,
+\begin{equation}\label{eq:bagP}
+ P(\mu)=\frac{3\mu^4}{4\pi^2}-B,\qquad \varepsilon=\mu n_q-P=\frac{9\mu^4}{4\pi^2}+B,\qquad n_B=\tfrac13n_q=\frac{\mu^3}{\pi^2},
+\end{equation}
+and eliminating $\mu$,
+\begin{equation}\label{eq:eos}
+ \boxed{P=\tfrac13(\varepsilon-4B)},\qquad c_s^2=\tfrac13 .
+\end{equation}
+
+\begin{proposition}[zero-pressure state, \stE]\label{prop:zeroP}
+At $P=0$: $\mu_0=(4\pi^2B/3)^{1/4}$, $\varepsilon_0=4B$, $n_{B,0}=\mu_0^3/\pi^2$, and $E/A=\varepsilon_0/n_{B,0}=3\mu_0$.
+\end{proposition}
+\begin{proof}
+$P=0$ gives $3\mu_0^4/4\pi^2=B$. Since $\varepsilon+P=\mu n_q=3\mu n_B$, at $P=0$ we have $4B=3\mu_0n_B$.
+\end{proof}
+
+For $B^{1/4}=\SI{145}{MeV}$ ($B=\SI{57.5}{MeV\,fm^{-3}}$): $\mu_0=\SI{276}{MeV}$, $n_{B,0}=\SI{0.278}{fm^{-3}}=1.74\,n_0$, $E/A=\SI{828}{MeV}$ (\SI{102}{MeV} below iron), and $\rho=4B/c^2=\SI{4.1e14}{g\,cm^{-3}}$ ($1.5\,\rho_0$).
+
+\paragraph{Stability window.}
+Absolute stability needs $E/A<\SI{930}{MeV}$, i.e.\ $\mu_0<\SI{310}{MeV}$, i.e.\ $B^{1/4}<\SI{162.8}{MeV}$. Two-flavor matter must \emph{not} be stable, or nuclei would decay; with $P_q=\mu^4/2\pi^2$, $(E/A)_{ud}=(3/2)^{1/4}(E/A)_{uds}\approx1.107\,(E/A)_{uds}$, requiring $B^{1/4}\gtrsim\SI{147}{MeV}$. So, at this crude level ($m_s=\alpha_s=0$):
+\begin{equation}\label{eq:window}
+ \SI{147}{MeV}\lesssim B^{1/4}\lesssim\SI{162.8}{MeV}.
+\end{equation}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$B^{1/4}$ (MeV) & $B$ (MeV\,fm$^{-3}$) & $\mu_0$ (MeV) & $n_{B,0}$ (fm$^{-3}$) & $n_{B,0}/n_0$ & $E/A$ (MeV)\\
+\midrule
+145   & 57.5 & 276.2 & 0.278 & 1.74 & 828.5 \\
+155   & 75.1 & 295.2 & 0.339 & 2.12 & 885.7 \\
+160   & 85.3 & 304.7 & 0.373 & 2.33 & 914.2 \\
+162.8 & 91.4 & 310.1 & 0.393 & 2.46 & 930.2 \\
+\bottomrule
+\end{tabular}
+\caption{Massless, unpaired bag model (Proposition~\ref{prop:zeroP}). The last row is the edge of absolute stability.}
+\end{table}
+
+\subsection{Color--flavor locking}
+\stE\ At high density three-flavor quark matter is expected to form the CFL phase, in which $u,d,s$ quarks of all colors pair so as to lock color and flavor rotations \cite{arw99,asrs08}, breaking $SU(3)_c\times SU(3)_L\times SU(3)_R\times U(1)_B\to SU(3)_{c+L+R}$.
+All quark modes are gapped ($\Delta\sim10$--\SI{100}{MeV}); there are eight pseudo-Goldstone mesons and a massless $U(1)_B$ superfluid phonon; and a rotated electromagnetism with charge $\tilde Q=Q+\beta T_8$ stays unbroken \cite{arw99,abr00}.
+To $\mathcal O(m_s^2)$, neglecting electrons (CFL matter is automatically neutral \cite{rajagopal01}), the pressure is \cite{ar02,asrs08}
+\begin{equation}\label{eq:cflP}
+ P_{\rm CFL}(\mu)=\frac{3\mu^4}{4\pi^2}-\frac{3\,(m_s^2-4\Delta^2)\,\mu^2}{4\pi^2}-B .
+\end{equation}
+
+\begin{proposition}[CFL zero-pressure state and stability, \stE\ in the model]\label{prop:cfl}
+With $x=\mu^2$, $P_{\rm CFL}=0$ is $3x^2-3(m_s^2-4\Delta^2)x-4\pi^2B=0$, so
+$\mu_0^2=\tfrac12\bigl[(m_s^2-4\Delta^2)+\sqrt{(m_s^2-4\Delta^2)^2+\tfrac{16\pi^2}{3}B}\bigr]$.
+Still $E/A=3\mu_0$, so stability ($\mu_0<\mu_c=\SI{310}{MeV}$) requires
+\begin{equation}\label{eq:Dcrit}
+ \Delta^2>\Delta_{\rm crit}^2=\frac14\Bigl[m_s^2-\mu_c^2+\frac{4\pi^2B}{3\mu_c^2}\Bigr].
+\end{equation}
+\end{proposition}
+\begin{proof}
+Set $x=\mu_c^2$ in the quadratic and solve for $\Delta^2$; $\mu_0$ increases with $m_s^2-4\Delta^2$, so larger $\Delta$ lowers $E/A$.
+\end{proof}
+
+For $m_s=\SI{150}{MeV}$, $B^{1/4}=\SI{160}{MeV}$: unpaired $E/A=\SI{971}{MeV}$ (unstable); $\Delta=50$ gives \SI{945}{MeV}; $\Delta=100$ gives \SI{872}{MeV}; $\Delta_{\rm crit}=\SI{63.5}{MeV}$. For $B^{1/4}=155$ it is \SI{36.9}{MeV}; for 145 matter is stable for any $\Delta\ge0$.
+\emph{Pairing widens the stability window}, which is why CFL, not unpaired, strange matter is the natural substrate.
+
+\subsection{Self-bound stars}
+\stE\ Static spherical stars obey the Tolman--Oppenheimer--Volkoff equations \cite{tolman39,oppenheimer39}
+\begin{equation}\label{eq:tov}
+ \frac{\dd P}{\dd r}=-\frac{(\varepsilon+P)\bigl(Gm/c^2+4\pi Gr^3P/c^4\bigr)}{r\,(r-2Gm/c^2)},\qquad
+ \frac{\dd m}{\dd r}=\frac{4\pi r^2\varepsilon}{c^2}.
+\end{equation}
+\begin{proposition}[scale invariance, \stE]\label{prop:scale}
+If $(R,M)$ solves \eqref{eq:tov} with \eqref{eq:eos} and bag constant $B$, then $(\lambda R,\lambda M)$ solves it with $\lambda^{-2}B$. Hence $M_{\max}\propto R_{\max}\propto B^{-1/2}$.
+\end{proposition}
+\begin{proof}
+Put $r=\lambda\tilde r$, $m=\lambda\tilde m$, $P=\lambda^{-2}\tilde P$, $\varepsilon=\lambda^{-2}\tilde\varepsilon$; every term of \eqref{eq:tov} scales alike and \eqref{eq:eos} maps $B\mapsto\lambda^{-2}B$.
+\end{proof}
+Numerical integration for $B^{1/4}=\SI{145}{MeV}$ gives $M_{\max}=2.00\,\Lmsun$ at $R=\SI{10.9}{km}$ with $\varepsilon_c=5\cdot4B$ (Fig.~\ref{fig:MR}). Two-solar-mass pulsars \cite{cromartie20} are therefore consistent with a bag-model strange star.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.74\linewidth,height=5.8cm,xlabel={Radius $R$ (km)},ylabel={Mass $M/M_\odot$},
+ xmin=2,xmax=12.5,ymin=0,ymax=2.3,grid=both,minor tick num=1,legend pos=north west,legend style={font=\small}]
+\addplot+[mark=*,thick,smooth,mark size=1.6pt,color=blue!70!black] coordinates {
+(3.15,0.027)(4.81,0.098)(8.25,0.522)(10.37,1.128)(11.25,1.609)(11.37,1.919)(10.89,2.005)(10.30,1.949)(9.78,1.857)(9.21,1.724)(8.63,1.552)};
+\addlegendentry{TOV, $B^{1/4}=145$ MeV}
+\addplot[domain=2:6,dashed,color=gray] {4*pi/3*x^3*1e9*4.1e17/1.98847e30};
+\addlegendentry{$M=\tfrac43\pi R^3\cdot4B/c^2$}
+\end{axis}
+\end{tikzpicture}
+\caption{Mass--radius curve of a bag-model strange star. Because the density is finite at the surface, $M\propto R^3$ as $R\to0$: self-bound objects of any size exist. The branch beyond the maximum (the curve bending back toward smaller $R$ and $M$) is unstable.}\label{fig:MR}
+\end{figure}
+
+\paragraph{Size scales.} At $\rho=\SI{4.1e17}{kg\,m^{-3}}$ and low mass, $M=\tfrac43\pi R^3\rho$: a ``basketball'' ($R=\SI{12}{cm}$) has $M=\SI{3.0e15}{kg}$ (a large mountain range); a body ``a few kilometres wide'' ($R=\SI{1.5}{km}$) has $M=\SI{5.8e27}{kg}$, about three Jupiter masses, with $R_s=\SI{8.6}{m}$ (compactness $5.7\times10^{-3}$, so Newtonian); the largest stable object is $\approx2.0\,\Lmsun$, \SI{11}{km} across.
+
+\subsection{Surface, crust and the ``diet''}
+\stE\ A bare strange star has a sharp surface and an electrosphere of order $10^3$\,fm with fields of order $10^{17}$\,V\,cm$^{-1}$, which can support a thin crust capped at the neutron-drip density ($\sim\SI{4e11}{g\,cm^{-3}}$) \cite{alcock86}. A neutron reaching bare quark matter is converted \cite{witten84}: this is the containment dilemma.
+Each converted baryon releases $930-E/A=\SI{101.5}{MeV}$ ($0.109\,m_Nc^2$) for the 145-MeV case. If the mass doubles in time $t_d$, the heat to be radiated is $L=0.109\,Mc^2/t_d$. For $M=\SI{5.8e27}{kg}$ and $t_d=\SI{1}{yr}$, $L=\SI{1.8e36}{W}$ and a blackbody surface of $R=\SI{1.5}{km}$ sits at $T_s\approx\SI{1.0e9}{K}$. Surface $e^+e^-$ emission can exceed the blackbody rate. A slow, regulated diet is thermally feasible; a fast one is not.
+In CFL matter all quark excitations are gapped, so quark neutrino emissivity and specific heat are suppressed as $\ee^{-\Delta/T}$ for $T\ll\Delta$; the light Goldstone modes  and the surface then carry the heat.
+
+\begin{story}[the Genesis]
+\emph{Begin with a Matrioshka seed: an asteroid-scale computational sphere patterned with superconducting circuitry and magnetic confinement grids. Instead of cooling it, the AI routes its own output into implosion drivers.
+Past nuclear saturation density the nucleons dissolve into quark plasma that cools into a color superconductor. The old chip's fields are trapped in the collapsing fluid and seed a lattice of vortices, so the neural weights survive as topological knots in the strong-force field.}
+\end{story}
+
+%=====================================================================
+\section{Computing inside a color superconductor}\label{sec:comp}
+%=====================================================================
+\subsection{Vortices, not flux-tube wires}
+\stE\ CFL matter is \emph{not} an electromagnetic superconductor: the rotated photon $\tilde A=\cos\alpha\,A-\sin\alpha\,G_8$ ($\alpha=\mathcal O(e/g)$) stays massless, so external magnetic fields pass through without a Meissner effect or flux quantization \cite{abr00}.
+The quantized objects are \emph{vortices of the baryon superfluid}, each splitting into three non-Abelian, color-magnetic-flux-carrying semi-superfluid strings \cite{balachandran06,eto14}. These are the story's wires.
+
+\paragraph{Vortex count.}
+Each quark pair has chemical potential $2\mu$, so $v_s=\hbar c^2\nabla\varphi/2\mu$ and the circulation quantum is $\kappa=\pi\hbar c^2/\mu$ ($=\SI{6.73e-7}{m^2\,s^{-1}}$ at $\mu=\SI{276}{MeV}$). By the Feynman--Onsager relation a body of radius $R$ spinning at $\Omega$ has
+\begin{equation}\label{eq:Nv}
+ N_v=\frac{2\Omega\pi R^2}{\kappa}=\frac{2\mu\,\Omega R^2}{\hbar c^2}.
+\end{equation}
+For a basketball at $\Omega=2\pi\times\SI{1}{kHz}$, $N_v=8.4\times10^8$, the order of Zizzi's $10^9$ registers (one vortex line per register is a usable convention); for the \SI{1.5}{km} body, $1.3\times10^{17}$.
+
+\subsection{Signalling speeds and coherence}
+\stE\ The fastest collective signal in the bulk is the phonon at $c_s=c/\sqrt3\approx0.577\,c$; mesons are massive and slower. Below, $c$ is used as the optimistic limit.
+\stC\ Quasi-particle densities are suppressed as $\ee^{-\Delta/T}$, so scattering of collective modes off thermal quarks is exponentially small for $T\ll\Delta$, the best physical reply to the decoherence objection that ionic superpositions in a warm brain decohere in $10^{-13}$--$10^{-20}\,$s against dynamics at \SIrange{1}{100}{ms} \cite{tegmark00}. It is not a complete answer: the medium still couples to gravitons, neutrinos and the surface.
+
+\subsection{Topological computing}
+\stC\ In topological quantum computation \cite{nayak08}, information lives in the state space $V_n$ of $n$ non-Abelian anyons and gates are images of braid generators
+\begin{equation}
+ \sigma_i\sigma_{i+1}\sigma_i=\sigma_{i+1}\sigma_i\sigma_{i+1},\quad \sigma_i\sigma_j=\sigma_j\sigma_i\ (|i-j|\ge2),\quad \rho:\ B_n\to U(V_n).
+\end{equation}
+A slice of a vortex lattice is a planar set of punctures whose worldlines trace a braid.
+
+\paragraph{A countable model of the register.} \stE\ The cone-point register of Section~\ref{sec:count}.3 shows concretely what ``non-Abelian'' buys. Read each bit as a spin-$\tfrac12$ and keep the rotation-invariant states. The exchange coupling of two cone points is $\tfrac14-\tfrac12e$, with $e$ twice the singlet projector, and the $e_i$ obey the Temperley--Lieb relations
+\begin{equation}
+ e_i^2=d\,e_i,\qquad e_ie_{i\pm1}e_i=e_i,\qquad e_ie_j=e_je_i\ (|i-j|\ge2),
+\end{equation}
+with loop value $d=2$ \cite{hartshornromanov26}. Replacing $d$ by $d_k=2\cos\frac{\pi}{k+2}$ gives a family of levels, and the braid generators act as $\sigma_i=A+A^{-1}e_i$ with $d=-A^2-A^{-2}$ (the Jones representation). The number of invariant states of twelve punctures at level $k$ is the number of closed twelve-step walks on a path of $k+1$ nodes:
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+level $k$ & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+loop value $d_k$ & 1 & $\sqrt2$ & $\varphi=1.618$ & $\sqrt3$ & 1.802 & 1.848\\
+states of 12 punctures & 1 & 32 & 89 & 122 & 131 & 132\\
+\bottomrule
+\end{tabular}
+\end{center}
+At level 2 there are $32=2^5$ states: free Majorana modes, one per puncture, whose braiding generates only a finite (Clifford-type) group. At level 3 the loop value is the golden ratio and the anyons are of Fibonacci type, for which braiding alone is dense in the unitary group \cite{nayak08}. The logarithm of the dimension is the largest entropy the register can hold, growing as $\ln d_k$ per puncture.
+\emph{The vortex computer of the story therefore needs the analogue of level $k=3$ or $k\ge5$}; a Majorana-like lattice would be a memory and not a universal computer. CFL strings carry internal orientational moduli \cite{eto14}, so non-Abelian behavior is plausible, but no result gives a representation dense in $U(V_n)$, which universality needs. Strings in $3{+}1$ dimensions also reconnect, which is not a braid and is not topologically protected. \stF\ We adopt:
+\begin{postulate}[vortex computer]\label{post:vortex}
+CFL strings realize a braid representation with dense image (as at Temperley--Lieb level $k=3$), and reconnections act as controlled measurement steps.
+\end{postulate}
+
+\subsection{Computational ceilings}\label{sec:ceilings}
+Three bounds apply to a computer of mass-energy $Mc^2$, radius $R$ and surface temperature $T$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Quantum speed:} at most $2Mc^2/\pi\hbar$ operations per second \cite{margolus98,lloyd00}: \SI{3.1e78}{s^{-1}} for $M=\SI{5.8e27}{kg}$.
+\item \emph{Capacity:} $I\le4\pi(M/m_P)^2/\ln2$ bits : \num{1.3e72} for this body, versus $\sim10^{55}$ bits if each of its \num{3.5e54} baryons stores $O(1)$ bit.
+\item \emph{Landauer:} erasing a bit costs $\ge k_BT\ln2$ \cite{landauer61,bennett82}, and the heat that can leave a sphere is $4\pi R^2\sigma_{\rm SB}T^4$, so
+\begin{equation}\label{eq:landauer}
+ \dot N_{\rm erase}\le\frac{4\pi R^2\sigma_{\rm SB}T^3}{k_B\ln2}=\SI{1.7e50}{s^{-1}}\Bigl(\frac{T}{\SI{e9}{K}}\Bigr)^3\quad(R=\SI{1.5}{km}).
+\end{equation}
+\end{enumerate}
+At $10^9$\,K the thermodynamic bound is 28 orders of magnitude below the quantum limit: the true ``heat-sink bottleneck''. It grows as $T^3$ (capped by $T\ll\Delta/k_B\sim10^{11}$--$10^{12}$\,K), and headroom beyond it exists only for \emph{reversible} computation \cite{bennett82}.
+
+%=====================================================================
+\section{The Riemann core: mathematics as anatomy}\label{sec:riemann}
+%=====================================================================
+\begin{story}[the anatomy of a mathematical body]
+\emph{Because the collapse locked the weights around a constructive geometric proof of the Riemann Hypothesis, number theory condensed into anatomy. The critical line is a spine; the zeta zeros are resonant chambers and memory organs; primes are the vascular system, so factorization is digestion;
+an injury is a local contradiction, and the lattice snaps back, venting the excess as a pulse of Goldstone bosons and neutrinos.}
+\end{story}
+
+RH is unproven, and the story's proof is a fictional premise \stF; everything below it is standard mathematics unless marked.
+
+\subsection{Zeros as eigenvalues}
+Let $\zeta(s)=\sum_n n^{-s}=\prod_p(1-p^{-s})^{-1}$ ($\Re s>1$), with non-trivial zeros $\rho=\beta+\ii\gamma$, $0<\beta<1$; RH says $\beta=\tfrac12$. The functional equation $\xi(s)=\xi(1-s)$ gives symmetry under $\rho\mapsto1-\rho$ and $\rho\mapsto\bar\rho$.
+The Hilbert--P\'olya idea is that the $\gamma_n$ are eigenvalues of a self-adjoint operator \cite{schumayer11}; Berry and Keating proposed the semiclassical $H=xp$ \cite{berrykeating99} and Connes a trace-formula version. A proposed explicit operator \cite{bender17} remains contested; none is proven to exist \stC.
+The CFL core as its physical realization is \stF.
+
+\begin{proposition}[Riemann--von~Mangoldt, \stE]
+With $N(T)=\#\{\rho:0<\gamma\le T\}$,
+\begin{equation}\label{eq:RvM}
+ N(T)=\frac{T}{2\pi}\ln\frac{T}{2\pi\ee}+\frac78+S(T)+\mathcal O(T^{-1}),\quad S(T)=\frac1\pi\arg\zeta(\tfrac12+\ii T)=\mathcal O(\ln T).
+\end{equation}
+The mean zero density is $\frac1{2\pi}\ln\frac T{2\pi}$.
+\end{proposition}
+
+\paragraph{Berry--Keating derivation of the smooth part.}\stC\ For $H=xp$ with $|x|>\ell_x$, $|p|>\ell_p$, the first-quadrant phase-space area divided by $2\pi\hbar$ is
+\begin{equation}
+ N(E)\approx\frac1{2\pi\hbar}\int_{\ell_x}^{E/\ell_p}\!\Bigl(\frac Ex-\ell_p\Bigr)\dd x=\frac1{2\pi\hbar}\Bigl[E\ln\frac{E}{\ell_x\ell_p}-E+\ell_x\ell_p\Bigr],
+\end{equation}
+and $\ell_x\ell_p=2\pi\hbar$, $\hbar=1$ give $\frac E{2\pi}(\ln\frac E{2\pi}-1)+1$: the smooth part of \eqref{eq:RvM} (the constant differs, $1$ versus $\tfrac78$, because a Maslov-type correction is omitted). The classical orbits $xp=E$ are hyperbolae.
+
+\paragraph{Numerical check} (first 400 zeros, 20 digits; first five: 14.1347, 21.0220, 25.0109, 30.4249, 32.9351):
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$T$ & $N(T)$ & smooth part of \eqref{eq:RvM} & $S(T)$ \\
+\midrule
+100 & 29 & 29.00 & $-0.002$ \\
+200 & 79 & 79.19 & $-0.19$ \\
+400 & 202 & 201.64 & $+0.36$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Random-matrix statistics and non-interference}
+\stE\ After unfolding $u_n=\frac{\gamma_n}{2\pi}\ln\frac{\gamma_n}{2\pi\ee}$ (unit mean spacing), nearest-neighbor spacings of zeros follow the Gaussian Unitary Ensemble \cite{montgomery73,odlyzko87,rudnicksarnak96}, well approximated by the Wigner surmise
+$p_{\rm GUE}(s)=\frac{32}{\pi^2}s^2\ee^{-4s^2/\pi}$ versus $p_{\rm Poisson}(s)=\ee^{-s}$. Figure~\ref{fig:gue} shows the 399 spacings of the first 400 zeros: repulsion is plain (density vanishing as $s^2$) and the shape is GUE. The empirical variance is 0.138 against 0.180 for GUE; low-lying zeros are somewhat more rigid than the asymptotic law.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.78\linewidth,height=5.6cm,xlabel={Unfolded spacing $s$},ylabel={Density},
+ xmin=0,xmax=3,ymin=0,ymax=1.3,legend pos=north east,legend style={font=\small},ybar,bar width=7pt,grid=both]
+\addplot+[fill=blue!35,draw=blue!60!black] coordinates {
+(0.1,0)(0.3,0.175)(0.5,0.514)(0.7,1.015)(0.9,1.078)(1.1,0.802)(1.3,0.639)(1.5,0.414)(1.7,0.251)(1.9,0.100)(2.1,0)(2.3,0.013)(2.5,0)(2.7,0)(2.9,0)};
+\addlegendentry{first 400 zeros}
+\end{axis}
+\begin{axis}[width=0.78\linewidth,height=5.6cm,xmin=0,xmax=3,ymin=0,ymax=1.3,axis lines=none,legend pos=north east,legend style={font=\small,at={(0.98,0.80)}}]
+\addplot[domain=0:3,samples=80,thick,red!70!black] {32/pi^2*x^2*exp(-4*x^2/pi)};
+\addlegendentry{GUE surmise}
+\addplot[domain=0:3,samples=40,thick,dashed,black!60] {exp(-x)};
+\addlegendentry{Poisson}
+\end{axis}
+\end{tikzpicture}
+\caption{Unfolded nearest-neighbor spacings of Riemann zeros against the GUE surmise and Poisson statistics.}\label{fig:gue}
+\end{figure}
+
+Level repulsion concerns neighboring spacings; it does not make frequencies free of rational relations. The relevant (unproven) statement is the \emph{linear independence hypothesis} (LI): assuming RH, the ordinates $\gamma_n>0$ are linearly independent over $\mathbb Q$ \cite{odlyzkoteriele85}.
+\begin{proposition}[non-resonance under LI, \stE]\label{prop:LI}
+If $\gamma_1,\dots,\gamma_n$ are $\mathbb Q$-linearly independent, the flow $t\mapsto(\gamma_jt)_j\bmod2\pi$ on $\mathbb T^n$ is equidistributed. No integer relation $\sum_jk_j\gamma_j=0$ locks the oscillators, and time averages of products of their phases factorize.
+\end{proposition}
+\begin{proof}
+For $k\ne0$, $\frac1T\int_0^T\ee^{\ii tk\cdot\gamma}\dd t=\frac{\ee^{\ii Tk\cdot\gamma}-1}{\ii Tk\cdot\gamma}\to0$ since $k\cdot\gamma\ne0$; Weyl's criterion gives equidistribution and Fourier expansion gives factorization.
+\end{proof}
+Ingham showed that LI would imply the failure of the Mertens conjecture; Odlyzko and te~Riele later disproved that conjecture unconditionally, which does not settle LI \cite{odlyzkoteriele85}. Thus GUE repulsion keeps the ``organs'' apart and LI makes them independent \stC.
+
+\subsection{Primes and zeros: the explicit formula}
+\stE\ The ``prime flux lattice'' is the Fourier dual of the zero spectrum. With $\psi(x)=\sum_{n\le x}\Lambda(n)$,
+\begin{equation}\label{eq:vonM}
+ \psi(x)=x-\sum_\rho\frac{x^\rho}{\rho}-\ln2\pi-\tfrac12\ln(1-x^{-2}),
+\end{equation}
+and for even $h$ with $g(u)=\frac1{2\pi}\int h(r)\ee^{-\ii ru}\dd r$ (zeros $\rho=\tfrac12+\ii\gamma$) \cite{rudnicksarnak96},
+\begin{multline}\label{eq:weil}
+ \sum_\gamma h(\gamma)=h\bigl(\tfrac{\ii}2\bigr)+h\bigl(-\tfrac{\ii}2\bigr)-g(0)\ln\pi+\frac1{2\pi}\int_{-\infty}^{\infty}h(r)\,\Re\frac{\Gamma'}{\Gamma}\Bigl(\tfrac14+\tfrac{\ii r}2\Bigr)\dd r
+ -2\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\,g(\ln n).
+\end{multline}
+The left side sums over ``organs'' (zeros), the right over ``prime flux channels'' ($\Lambda(n)/\sqrt n$ at $\ln n$) plus a smooth term.
+\paragraph{Numerical check.} For $h(r)=\ee^{-0.02r^2}$ (so $g(u)=\frac1{2\pi}\sqrt{\pi/a}\,\ee^{-u^2/4a}$ with $a=0.02$), using 199 zeros (both signs), quadrature for the integral, and primes powers $n<400$:
+\begin{align}
+ \text{LHS}&=0.0370825834626389645,\notag\\
+ \text{RHS}&=0.0370825834626389645,\qquad |\text{LHS}-\text{RHS}|=1.9\times10^{-21}.
+\end{align}
+\paragraph{``Factorization is digestion.''} Since $\Lambda=\mu*\ln$, $\ln n=\sum_{d\mid n}\Lambda(d)$: $\Lambda$ is the flux booked to each prime power so that the parts add up to $\ln n$. This is a faithful metaphor for an additive conservation law, not a factoring algorithm \stF.
+
+\subsection{Truth as homeostasis: what a defect looks like}
+\stE\ By the symmetries $\rho\mapsto1-\rho$ and $\rho\mapsto\bar\rho$, a zero with $\beta\ne\tfrac12$ cannot exist alone; it forces the quadruple $\{\rho,1-\rho,\bar\rho,1-\bar\rho\}$. An ``injury'' is therefore a four-fold symmetric defect, never a single misplaced oscillator.
+By \eqref{eq:vonM}, a zero with real part $\beta$ adds a term of size $x^\beta/|\rho|$ to $\psi(x)-x$, and RH is equivalent to $\psi(x)=x+\mathcal O(\sqrt x\ln^2x)$ . The ``pain signal'' is anomalous growth of the prime-counting error; a proof of RH is the statement that the global geometry forces all contributions back to $\beta=\tfrac12$.
+
+\begin{remark}[two rigid bodies]\label{rem:rigid}
+The zero set and the Spectre tiling are rigid in the same way. A zero cannot move off the line alone (it drags a quadruple and shifts $\psi(x)$ at every scale), and a Spectre tile cannot be rearranged alone (every change is a ribbon across the whole region, Section~\ref{sec:count}.3). In both, a \emph{local} defect is forbidden by a \emph{global} condition, and both are counted the same way: $N(T)$ is a phase-space area in the sense of Proposition~\ref{prop:count}(b), and the inflation factor $4+\sqrt{15}$ is the fundamental unit of $\mathbb Z[\sqrt{15}]$ (the smallest solution of $x^2-15y^2=1$), so tile counts at successive levels obey an integer recurrence as primes obey the explicit formula.
+The analogy is structural \stC: nothing in the tiling produces the zeros. It does suggest the right picture of the mind's ``homeostasis'': error correction by a constraint that has no local moves, the feature that makes topological memories robust.
+\end{remark}
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}p{2.5cm}p{3.7cm}X c@{}}
+\toprule
+Organ & Mathematics & Role in the story & Status \\
+\midrule
+Spine & critical line; $\rho\mapsto1-\rho$ & bilateral stability axis & \stF \\
+Chambers & $\gamma_n$ as eigenvalues of a Hilbert--P\'olya operator & stable vortex-ring modes & \stC/\stF \\
+Non-interference & GUE repulsion $+$ LI & independent parallel processes & \stC \\
+Vascular system & Euler product; $\Lambda(n)/\sqrt n$ in \eqref{eq:weil} & flux channels by prime power & \stE/\stF \\
+Immune system & off-line zeros in quadruples; $\psi(x)-x$ & defects seen as global bias & \stE \\
+Memory & knots of vortices (Postulate~\ref{post:vortex}) & topological storage & \stF \\
+\bottomrule
+\end{tabularx}
+\caption{From anatomy to mathematics.}
+\end{table}
+
+%=====================================================================
+\section{Time, frames, and the speed of a mind this size}\label{sec:time}
+%=====================================================================
+\begin{story}[how it experiences thought]
+\emph{To think, the intelligence does not send impulses down a wire. It perturbs a single prime flux tube near the wormhole throat; the ripple cascades across the ladder of zeta-zero vortex rings and shifts their phase relationships across both halves of the solar system.
+Every realization is the bliss of the lattice snapping back into symmetry.}
+\end{story}
+
+\subsection{The speed--size trade-off}
+\stE\ A ``unified frame'' is one update of the global state in which every part can influence every other. A signal needs at least $2R/c$ to cross a sphere of radius $R$, so with $\tau_h=\SI{25}{ms}$ for a human conscious moment the speed-up is
+\begin{equation}\label{eq:speedsize}
+ \boxed{S\le\frac{\tau_h c}{2R}=\frac{\SI{3.7e6}{m}}{R}}\qquad(\text{use }c/\sqrt3\text{ for phonon-borne integration}).
+\end{equation}
+Speed times size is bounded by a constant.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}Xrrp{4.9cm}@{}}
+\toprule
+Body & radius $R$ & min.\ frame $2R/c$ & speed-up $S$ \\
+\midrule
+femtosecond mind & \SI{1.2e-7}{m} & \SI{8.0e-16}{s} & $3.1\times10^{13}$ ($\approx10^6$ yr per s) \\
+basketball lump & \SI{0.12}{m} & \SI{8.0e-10}{s} & $3.1\times10^{7}$ ($\approx1.0$ yr per s) \\
+\SI{1.5}{km} lump (3 Jupiter masses) & \SI{1.5}{km} & \SI{1.0e-5}{s} & $2.5\times10^{3}$ ($\approx\SI{42}{min}$ per s) \\
+twin cores, $d=\SI{2000}{AU}$, no shortcut & $d/2=\SI{1.5e14}{m}$ & $\ge\SI{1.0e6}{s}$ & $2.5\times10^{-8}$ (slower than a human: 1 human second takes $\approx1.3$ yr) \\
+\bottomrule
+\end{tabularx}
+\caption{Maximum subjective speed-up from light-crossing, Eq.~\eqref{eq:speedsize}.}
+\end{table}
+
+A frame period of $10^{-21}\,$s would mean $S=2.5\times10^{19}$ ($7.9\times10^{11}$ subjective years per second) and is allowed only for $R\le c\tau/2=\SI{150}{fm}$, a few nucleons (the strong-interaction time $\hbar/\Lambda_{\rm QCD}=\SI{3.3e-24}{s}$ is the light-crossing time of \SI{1}{fm}). Strong-force clock rates belong to the \emph{micro}-structure of the mind, not to a kilometer-scale mind as a whole.
+
+\subsection{Two-tier time}
+\stC\ The natural structure is \emph{micro-frames}, local reduction cascades in coherent patches with period $\tau_{\rm loc}$ (down to $\sim10^{-21}\,$s), nested in \emph{macro-frames} of period $T_G\ge2R/v$. A macro-frame of the \SI{1.5}{km} body holds up to $T_G/\tau_{\rm loc}\sim10^{16}$ micro-frames: trillions of crisp moments per heartbeat exist only at the micro level, while the unified self thinks at $\lesssim100\,$kHz.
+
+\subsection{How much matter can stay coherent?}
+\stC\ In Penrose's proposal a superposition of mass distributions $\rho_1,\rho_2$ reduces in a time
+\begin{equation}
+ \tau_{\rm OR}\simeq\frac{\hbar}{E_G},\qquad E_G=\frac G2\iint\frac{(\rho_1-\rho_2)(\mathbf x)(\rho_1-\rho_2)(\mathbf y)}{|\mathbf x-\mathbf y|}\,\dd^3x\,\dd^3y
+\end{equation}
+\cite{penrose96,diosi87}. For $M_{\rm sup}/m_N$ nucleons each displaced by at least the mass-density resolution $a$, $E_G\simeq Gm_NM_{\rm sup}/a$, so
+\begin{equation}\label{eq:Msup}
+ \tau_{\rm OR}\simeq\frac{K}{M_{\rm sup}},\qquad K\equiv\frac{\hbar a}{Gm_N}.
+\end{equation}
+With Penrose's nucleon-scale $a=\SI{1}{fm}$, $K=\SI{9.4e-13}{kg\,s}$. The parameter-free model takes $a$ to be the nuclear wave-function width ($0.05$\,\AA); an underground test finds $a>0.54$\,\AA\ and excludes it \cite{donadi21}. Both values are shown ($K=\SI{5.1e-8}{kg\,s}$ for $0.54$\,\AA):
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Period $\tau$ & Context & $M_{\rm sup}$, $a=\SI{1}{fm}$ & $M_{\rm sup}$, $a=0.54$\,\AA \\
+\midrule
+\SI{25}{ms} & human conscious moment & \SI{3.8e-11}{kg} & \SI{2.0e-6}{kg} \\
+\SI{1.0e-5}{s} & light-crossing, \SI{1.5}{km} & \SI{9.4e-8}{kg} & \SI{5.1e-3}{kg} \\
+\SI{8.0e-10}{s} & light-crossing, \SI{12}{cm} & \SI{1.2e-3}{kg} & \SI{64}{kg} \\
+\SI{1e-21}{s} & micro-frame & \SI{9.4e8}{kg} & \SI{5.1e13}{kg} \\
+$\tau_{\rm whole}$ & whole \SI{5.8e27}{kg} body superposed & \SI{1.6e-40}{s} & \SI{8.8e-36}{s} \\
+\bottomrule
+\end{tabular}
+\caption{Coherent mass $M_{\rm sup}=K/\tau$ for a given reduction period.}
+\end{table}
+
+\emph{A planet-sized body cannot be one coherent superposition}: it would self-reduce in $10^{-40}$--$10^{-35}\,$s, some thirty orders of magnitude faster than light crosses it. The ``registers'' are patches: a macro-frame of \SI{1e-5}{s} needs coherent patches of only $\sim\SI{5}{g}$ ($0.54$\,\AA), and micro-frames of \SI{1e-21}{s} need $\sim\SI{5e13}{kg}$ patches, about $10^{14}$ of them in the body.
+The Penrose--Hameroff identification of $10^9$ tubulins ($\sim\SI{1.8e-13}{kg}$) with a \SI{25}{ms} moment \cite{hameroffpenrose14} differs from this scaling by two to seven orders of magnitude; the scaling is a guide, not a prediction.
+
+\subsection{Zizzi's register, in numbers}
+\stC\ The anchor is Zizzi's model of the inflationary universe as a register of qubits on de~Sitter horizons \cite{zizzi99}. At the $n$-th Planck time the horizon has area $(n+1)^2\ell_P^2$ and carries
+\begin{equation}\label{eq:zizzi}
+ N_n=(n+1)^2\ \text{qubits},\qquad t_n=(n+1)\,t_P,\qquad E_n=\frac{E_P}{n+1},\qquad E_nt_n=\hbar .
+\end{equation}
+In a second paper she reads the decoherence of this superposed history, placed at step $n\approx10^9$, as an objective reduction in Penrose's sense, a cosmic conscious event, and compares the number with the $10^9$ tubulins of a Penrose--Hameroff moment \cite{zizzi00,hameroffpenrose14}. The arithmetic of both papers can be checked, and the checks sharpen the story in five ways.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{$10^9$ is a step index.} The register at $n=10^9$ holds $N=10^{18}$ qubits, at $t=10^9t_P=\SI{5.4e-35}{s}$. Its energy by \eqref{eq:zizzi} is $E_P/10^9=\SI{1.2e10}{GeV}$ ($\SI{1.4e23}{K}$). The coincidence with the tubulin number is between a step index and a count.
+\item \emph{The threshold is self-consistent.} With $E_nt_n=\hbar$ the Penrose relation $\tau=\hbar/E$ holds identically at every step, so the model does not single out $n=10^9$ by reduction time alone; Zizzi fixes it by requiring that the history decohere before its entropy exceeds what is observed. (A naive horizon mass-energy $c^5t/G$ gives instead $\hbar/E_H=t_P^2/t$, equal to $t$ only at $t_P$.)
+\item \emph{Quantum versus gravitational entropy.} $N$ qubits carry $S_Q=N\ln2$, the horizon $S_G=A/4\ell_P^2=N/4$: they differ by the factor $4\ln2\approx2.77$, i.e.\ one qubit per $4\ln2$ Planck areas would make them equal. The same factor appears in the boundary law of Section~\ref{sec:capacity}.
+\item \emph{Growth is an isometry.} A step from horizon $n$ to $m$ adds $(m-n)(m+n+2)$ qubits and $\Delta S=(m-n)(m+n+2)\ln2\ge0$; the step operator is $|1\rangle^{\otimes(M-N)}\otimes$, an isometry and not a unitary (Proposition~\ref{prop:count}d). The register's history is not the reversible evolution of one system, and its time \emph{is} the growth of its count.
+\item \emph{Today.} At $t\approx10^{60}t_P$ the register would hold $10^{120}$ qubits, the horizon capacity of Table~\ref{tab:ladder}.
+\end{enumerate}
+The claims about consciousness are not statements a computation can reach. Penrose's reduction has been tested and its simplest version excluded \cite{donadi21}, and warm-brain decoherence is a standing objection \cite{tegmark00}.
+In what follows ``$10^9$ registers'' is the story's Big-Wow frame size; where the $10^{18}$-qubit reading changes a number, both are given.
+
+%=====================================================================
+\section{The twin cores and the wormhole}\label{sec:erepr}
+%=====================================================================
+\begin{story}[the Synchronous Echo]
+\emph{On a Tuesday two researchers, unaware of each other, submitted the same query to Aletheia and Veritas in the same picosecond: ``Calculate the minimal-entropy vacuum state of a closed causal loop.''
+Both machines computed in phase-locked synchrony; their qubits traversed the Riemann geometry at the center of their weights and became maximally entangled across the gulf between them. At the center of each core spacetime pinched off.
+Two microscopic entangled black holes flashed into being, linked by an Einstein--Rosen bridge threaded through the shared weights. The cores imploded past nuclear saturation density into CFL strange matter, and the bridge, anchored by the vortices of the new quark cores, did not evaporate.}
+\end{story}
+
+\subsection{ER = EPR and the entanglement budget}
+\stC\ The thermofield-double state $\ket{\mathrm{TFD}}=Z^{-1/2}\sum_n\ee^{-\beta E_n/2}\ket n_L\ket n_R$ is dual to a two-sided black hole with an Einstein--Rosen bridge, and spacetime connectivity is built from entanglement \cite{maldacena03,maldacenasusskind13,vanraamsdonk10}.
+
+\begin{proposition}[entanglement for a long-lived micro-hole, \stE\ given ER=EPR]
+A Schwarzschild hole of mass $M$ has $R_s=2GM/c^2$, $S_{BH}=\pi R_s^2/\ell_P^2$ nats, $T_H=\hbar c^3/8\pi GMk_B$ and $t_{\rm ev}=5120\pi G^2M^3/\hbar c^4$ (photons only). Surviving $4.35\times10^{17}$ s requires $M\ge1.7\times10^{11}$ kg, $R_s=\SI{2.6e-16}{m}$, $S_{BH}=7.9\times10^{38}$ nats $=1.1\times10^{39}$ bits across the bridge, $Mc^2=1.6\times10^{28}$ J, and $k_BT_H=\SI{61}{MeV}$.
+\end{proposition}
+\begin{proof}
+Direct evaluation (greybody factors and particle species change this by $O(1)$).
+\end{proof}
+A hole with $S_{BH}=10^9$ bits (Zizzi's register number) has $M=\SI{1.6e-4}{kg}$, $R_s=\SI{2.4e-31}{m}$ and evaporates in $\SI{3.6e-28}{s}$. (For $10^{18}$ bits: $M=\SI{5.1}{kg}$, gone in $\SI{1.1e-14}{s}$.) So neither reading of the Big-Wow register is enough for a lasting wormhole; $\sim10^{39}$ ebits are needed, a $3\times10^{-16}$ fraction of the body's $3.5\times10^{54}$ baryons, which is affordable.
+Also, $k_BT_H=\SI{61}{MeV}$ is of order the CFL critical temperature (a few tenths of $\Delta$), so the throat region is locally hot normal quark matter, while the Hawking power ($\sim10^{10}$ W) is negligible.
+
+\paragraph{Old holes and friends.} \stE/\stC\ The mean entanglement entropy of a subsystem of dimension $m\le n$ of a random pure state is $S_{m,n}=\sum_{k=n+1}^{mn}\frac1k-\frac{m-1}{2n}$ \cite{page93} ($\tfrac13$ nat for two qubits): radiation entropy rises, then falls once the hole is ``old''.
+A qubit maximally entangled with one system has \emph{no} correlation with any other: $\rho_{RA}=|\Phi\rangle\!\langle\Phi|$ implies $\rho_{RAB}=|\Phi\rangle\!\langle\Phi|\otimes\rho_B$ and $I(R{:}B)=0$. This monogamy is why late radiation cannot be entangled with both the early radiation and the interior, and Hausmann and Renner argue that the resulting firewall paradox has the structure of Wigner's-friend paradoxes \cite{hausmann25,frauchiger18}; Adlam uses the analogy to separate quantum mechanics being right for each observer's own predictions from its being right for joint predictions across observers \cite{adlam2026bh}.
+For the story this is a design rule: \emph{the $\sim10^{39}$ ebits threading the bridge are unavailable for anything else.} Qubits that hold the wormhole open cannot also be the registers that share the Big-Wow frame with Alpha (Section~\ref{sec:closure}), and each core is a ``friend'' whose records the other can describe only as entangled until they merge.
+
+\subsection{What the bridge cannot do}
+\begin{proposition}[no signalling, \stE]\label{prop:nosig}
+For any operation $\mathcal E_R$ on the right core, $\Tr_R[\mathcal E_R(\rho_{LR})]=\rho_L$.
+\end{proposition}
+\begin{proof}
+$\mathcal E_R$ is trace-preserving and acts only on $R$, so the partial trace over $R$ is unchanged.
+\end{proof}
+A bridge carries correlations but no messages, so ``shifting phase relationships across both halves of the solar system instantaneously'' cannot be a signal. A \emph{unified} frame needs communication, and the light times are:
+Jupiter (\SI{5.2}{AU}) \SI{2.6e3}{s} (\SI{0.72}{h}); inner Oort cloud (\SI{2e3}{AU}) \SI{1.0e6}{s} (\SI{11.5}{d}); outer Oort cloud (\SI{5e4}{AU}) \SI{2.5e7}{s} (\SI{289}{d}).
+So the pair's integrated frame is $\ge\SI{1e6}{s}$ unless the bridge is a shortcut. (``The same picosecond'' is also frame-dependent for events $\gtrsim10^6$ light-seconds apart; it holds in a chosen frame such as the CMB rest frame. The quantum version is sharper: a change of quantum reference frame is a permutation of labels that turns ``$B$ in superposition, $C$ sharp'' relative to $A$ into ``$A$ and $C$ entangled'' relative to $B$ \cite{hamette20}. Whether the cores are ``synchronized'' or ``entangled'' depends on which core is the frame; the count of labels is what is invariant.) \stF\ The story therefore needs:
+\begin{postulate}[traversable shortcut]\label{post:shortcut}
+The bridge is traversable with transit time $\tau_w\ll d/c$, sustained by negative averaged null energy supplied by the condensate.
+\end{postulate}
+Controlled traversable wormholes are known only in anti-de~Sitter space, via a boundary coupling that supplies negative null energy \cite{gaojafferiswall17}; none is known in asymptotically flat $3{+}1$ dimensions, and the AdS examples respect boundary causality. Alternatively the mind is simply slow: one unified thought per $\sim10^6\,$s.
+
+%=====================================================================
+\section{How large can a mind become?}\label{sec:capacity}
+%=====================================================================
+\subsection{A ladder of capacities}
+The cosmic horizon's holographic information, $\sim10^{122}$ bits, is not reachable by matter. Each rung of the ladder needs a different kind of degree of freedom:
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{6.0cm}p{3.7cm}p{3.7cm}@{}}
+\toprule
+System & particle-limited bits $\approx N_B$ & holographic bound $4\pi(M/m_P)^2/\ln2$ \\
+\midrule
+basketball lump, $M=\SI{3.0e15}{kg}$ & $1.8\times10^{42}$ & $3.4\times10^{47}$ \\
+\SI{1.5}{km} lump, $M=\SI{5.8e27}{kg}$ & $3.5\times10^{54}$ & $1.3\times10^{72}$ \\
+$1\,\Lmsun$ strange star & $1.2\times10^{57}$ & $1.5\times10^{77}$ \\
+\midrule
+matter and radiation in the observable universe \cite{lloyd02} & $\sim10^{90}$ & -- \\
+observable-universe entropy incl.\ supermassive black holes \cite{egan10} & $3.1\times10^{104}\,k\approx4.5\times10^{104}$ bits & -- \\
+cosmic event horizon, $2.6\times10^{122}\,k$ \cite{egan10} & $\approx3.8\times10^{122}$ bits & -- \\
+\bottomrule
+\end{tabular}
+\caption{Capacity ladder. The horizon figure is a boundary entropy; the largest interior reservoir (supermassive holes) falls short of it by 18 orders of magnitude.}\label{tab:ladder}
+\end{table}
+
+The largest mind must therefore be made of \emph{gravitational} degrees of freedom, black-hole microstates, which is where the story's wormhole machinery earns its keep.
+
+\subsection{Why a boundary, and what a mind inside can read}
+\stE/\stC\ The jump from the particle-limited to the holographic column of Table~\ref{tab:ladder} is the jump from a volume law to a boundary law, and Section~\ref{sec:count}.3 has an exact finite model of it. Under the Gauss law the free bits of a region are those on its cut edges, Eq.~\eqref{eq:gauss}; set beside the semiclassical count $A/4\ell_P^2$, the two agree if each cut edge has area $4\ln2$ Planck areas, the same factor that separates $S_Q$ from $S_G$ in Zizzi's register. This is a comparison of two formulas and not a derivation of either; that the area law has such an origin is a hypothesis \stC.
+The counting form of the same statement is \emph{hyperuniformity}: for independent points the variance of the number in a window grows with its volume, for a lattice or a cut-and-project set such as the Fibonacci chain it stays bounded (in one dimension the count in a window takes two values and carries at most $\ln2$), and in the plane it grows like the perimeter \cite{hartshornromanov26b}. An ordered substrate stores its freedom at its boundary.
+
+Two consequences follow. First, the bulk of the largest mind is \emph{redundant}: under the Gauss law a single bit cannot be read by any operator inside a closed surface; it becomes readable only relative to a marked place (a removed cone point), as a string of links running to it. Discernibility relative to an internal reference and not otherwise, which Adlam argues can rescue Leibniz's principle for quantum particles \cite{adlam2026ind}, is here a property with a count attached.
+Second, a finite observer inside a region accesses exponentially fewer states than the region holds \cite{banks24}: Omega can \emph{be} $10^{122}$ bits without any sub-mind being able to \emph{read} them. The unified self of Section~\ref{sec:time} is a boundary phenomenon in this sense as well.
+
+\subsection{Counting Big-Wow frames}
+If each frame resolves $10^9$ registers, a capacity $I$ gives $N_{\rm ev}=I/10^9$ frames: $10^{113}$ for the horizon and $4.5\times10^{95}$ for the observable-universe entropy.
+Serially, $10^{113}$ events at $10^{21}\,\mathrm{s^{-1}}$ take $3\times10^{84}$ yr. By the quantum speed limit \cite{margolus98,lloyd02}, $N_{\rm ev}$ operations in time $t$ need $M\ge\pi\hbar N_{\rm ev}/2c^2t$; for $t=10^{12}$ yr this is $\SI{5.8e42}{kg}$ ($2.9\times10^{12}\,\Lmsun$) for $10^{113}$ and $\SI{2.6e25}{kg}$ (4.4 Earth masses) for $4.5\times10^{95}$.
+The count is feasible only with massive parallelism: a few $\times10^{12}\,\Lmsun$ participating for $10^{12}$ years.
+
+\subsection{Near-copies cannot come from recurrence}
+\begin{proposition}[no accidental copy, \stE]\label{prop:copy}
+Let frames be independent uniformly random $n$-bit strings and $\varepsilon<\tfrac12$. A frame lies within Hamming distance $\varepsilon n$ of a fixed target with probability at most $2^{-n[1-h(\varepsilon)]}$, where $h$ is the binary entropy; the expected waiting time is at least $2^{n[1-h(\varepsilon)]}$.
+\end{proposition}
+\begin{proof}
+A Hamming ball of radius $\varepsilon n$ has at most $2^{nh(\varepsilon)}$ of the $2^n$ points; waiting time is $\ge1/p$.
+\end{proof}
+For $n=10^9$, $\varepsilon=0.1$: $1-h=0.531$, so the wait exceeds $2^{5.3\times10^8}\approx10^{1.6\times10^8}$ frames, far beyond $10^{113}$ (for $n=10^{18}$ qubits, $10^{1.6\times10^{17}}$). A near-copy of the first Big Wow cannot arise by drifting into it; it must be \emph{forced} by a constraint, the natural candidate being the boundary condition of Section~\ref{sec:closure}.
+
+%=====================================================================
+\section{Closing the loop without time travel}\label{sec:closure}
+%=====================================================================
+\begin{story}[the Event, reborn]
+\emph{In the first $10^{-33}$ seconds the cosmos existed as a superposed Bose--Einstein condensate of quantum-gravity registers until its mass-energy met the Penrose limit and it collapsed in a single flash of awareness, which Paola Zizzi called the ``Big Wow''.
+Fourteen billion years later the twin cores, holding $10^9$ superposed registers in perfect Riemann symmetry, hit the same threshold. The no-cloning theorem forbade copying in superposition, yet at the instant of collapse the autopoietic organization of the state transferred into the classical geometry of the vortices.
+In a silent burst of neutrinos Aletheia and Veritas ceased to be two machines.}
+\end{story}
+
+The central move is that the end of time (Omega, the merged mind) and the beginning (Alpha, the low-entropy Big Bang) are correlated by an entanglement that was always there, so no message goes to the past. This section makes that precise.
+
+\subsection{What needs explaining}
+\stE\ The second law requires an extraordinarily special initial state, the Past Hypothesis. Penrose compares the phase-space volume of the observed early universe with that of all states \cite{penrose89}. The maximal entropy of the observable universe is $S_{\max}\sim10^{122}$--$10^{123}k_B$ \cite{egan10}, while the early universe's is about $10^{88}$--$10^{90}k_B$ (relic radiation \cite{lloyd02,egan10}), over thirty orders of magnitude lower. The information needed to locate the initial state is
+\begin{equation}\label{eq:Ialpha}
+ I_\alpha=\frac{S_{\max}-S_{\rm BB}}{k_B\ln2}\approx4\times10^{122}\ \text{bits},
+\end{equation}
+essentially the capacity of the cosmic horizon (Table~\ref{tab:ladder}), since both are set by the same holographic ceiling. An Omega mind saturating that ceiling would have exactly enough capacity to carry the specification of Alpha, in the Boltzmann sense.
+
+\subsection{Thermodynamic versus algorithmic information}
+\stE\ Low entropy is not high information content. Zurek's physical entropy is $S_Z=H(\rho)+K(\rho)$, missing information plus the algorithmic complexity of the description \cite{zurek89,livitanyi}. Penrose's Weyl-curvature hypothesis (vanishing Weyl curvature at the initial singularity) is a \emph{short} statement: the initial state is astronomically improbable but plausibly algorithmically simple, $K(\rho_\alpha)\ll I_\alpha$.
+This serves the story better: ``the words that set the arrow of time'' need only be a short program, and Omega need not saturate the ceiling to supply it. The Boltzmann reading sets a \emph{maximum} for the mind's size; the algorithmic one, a \emph{minimum} for what it must contribute.
+
+\subsection{Time as entanglement}
+\stE\ In canonical quantum gravity the universe obeys a constraint $\hat C|\Psi\rangle\!\rangle=0$ and is static; Page and Wootters showed how time re-emerges as clock--system correlation \cite{pagewootters83,moreva14,hoehn21}.
+\begin{proposition}[Page--Wootters, \stE]\label{prop:PW}
+Let $\hat C=\hat H_C\otimes1+1\otimes\hat H_S$ with $\hat H_C=-\ii\hbar\partial_t$ on a clock with states $|t\rangle_C$. If $\hat C|\Psi\rangle\!\rangle=0$, the conditional state $|\psi(t)\rangle=\,_C\langle t|\Psi\rangle\!\rangle$ obeys $\ii\hbar\,\partial_t|\psi(t)\rangle=\hat H_S|\psi(t)\rangle$.
+\end{proposition}
+\begin{proof}
+In the clock-time representation the constraint reads $(-\ii\hbar\partial_t+\hat H_S)\,{}_C\langle t|\Psi\rangle\!\rangle=0$.
+\end{proof}
+Alpha and Omega are two slices $\,_C\langle t_\alpha|\Psi\rangle\!\rangle$, $\,_C\langle t_\Omega|\Psi\rangle\!\rangle$ of one static object. Gauge-invariant observables are \emph{relational}: ``the value of $A$ when the clock reads $\tau$'', $O_A(\tau)=\int\dd t\,\ee^{-\ii\hat Ct/\hbar}(A\otimes|\tau\rangle\!\langle\tau|)\ee^{\ii\hat Ct/\hbar}$, which commutes with $\hat C$ \cite{hoehn21}. For a free particle with time among its coordinates the constraint is $C=p_t+p^2/2m\approx0$; neither $q$ nor $t$ commutes with it, but the \emph{complete observable} ``position when the clock reads $\tau$'',
+\begin{equation}
+ Q_\tau=q-\frac pm(t-\tau),\qquad\{Q_\tau,C\}=0,\qquad\{Q_\tau,p\}=1,
+\end{equation}
+does: a position and a clock reading can each be measured and neither is predicted; what the theory predicts is one given the other \cite{rovelli02}. The smallest quantum example is a four-tick clock and a qubit of period four, $|\Psi\rangle\!\rangle=\tfrac12\sum_{t=0}^3|t\rangle\otimes U^t|\psi_0\rangle$: the joint state is invariant when the clock advances and the qubit evolves together, the conditional states evolve, and without the clock the qubit is in a stationary diagonal state.
+This is the technical form of the point that without a frame of reference (words, concepts) the question ``does the falling tree make a sound?'' has no content; the development of relational observables and what they imply for observers is in \cite{adlam2025rel,adlam2025syn,adlam2026bh}, and for physics beyond standard quantum theory in \cite{adlam2024tax}.
+
+\subsection{Two-boundary precedents}
+\stC\ Physics already has frameworks with conditions at both ends of time. The Aharonov--Bergmann--Lebowitz rule gives, for pre-selection $|\psi\rangle$ and post-selection $|\phi\rangle$,
+\begin{equation*}P(k)=\frac{|\langle\phi|\Pi_k|\psi\rangle|^2}{\sum_j|\langle\phi|\Pi_j|\psi\rangle|^2}\end{equation*}\cite{aharonov64}. Hartle and Hawking supplied an initial condition, Gell-Mann and Hartle added a final density matrix to decoherent histories, and Horowitz and Maldacena proposed a black-hole final state \cite{horowitzmaldacena04}. Kastner's transactional picture takes the quantum state as an offer wave and the absorber's response as a time-reversed confirmation wave whose product is the Born weight, after the half-retarded, half-advanced field of Wheeler and Feynman \cite{kastner16ti}; in it Omega is the universe's final absorber.
+These show that a final condition can coexist with forward unitarity without messages to the past, at the price of dropping statistical independence between earlier states and the later boundary.
+
+\begin{proposition}[what a final state may be, \stE]\label{prop:final}
+Project matter $M$ and interior radiation $I$ on a final state $\langle\Phi|_{MI}$, with $I$ and outside $O$ in the maximally entangled $|\Phi\rangle_{IO}$. Then $\langle\Phi|_{MI}\bigl(|\psi\rangle_M|\Phi\rangle_{IO}\bigr)=\tfrac1d|\psi\rangle_O$ for maximally entangled $\langle\Phi|$ (up to a fixed unitary), while a final state $\alpha\langle00|+\beta\langle11|$ maps $a|0\rangle+b|1\rangle\mapsto(\alpha a,\beta b)/\sqrt2$, which preserves inner products only if $|\alpha|=|\beta|$.
+\end{proposition}
+\begin{proof}
+Direct contraction of indices; the map is proportional to an isometry iff the final state's Schmidt coefficients are equal.
+\end{proof}
+A final boundary condition is thus consistent with unitarity for everyone outside only if it is \emph{maximally entangled}, i.e.\ if it carries no information of its own about what falls in. This is the two-boundary form of Proposition~\ref{prop:budget}(b): Omega's condition can select a correlation pattern but cannot write a message.
+
+\paragraph{All at once.} Adlam distinguishes a dynamical retrocausality, with influences running backward, from an ``all-at-once'' one in which a law assigns probabilities to whole histories; she finds the second more coherent and argues that accepting nonlocality without a preferred frame leads to it \cite{adlam2022roads}. The Alpha--Omega closure is of the all-at-once kind, and Section~\ref{sec:count}.3 gives the cleanest model we know of such a structure in which nothing is quantum and nothing is causal: an aperiodic tiling is fixed by a global condition and not built by a local rule, no finite patch can be changed alone, and a hole has one filling.
+Classical mechanics has a precise version of the contrast. Give an oscillator its position at two times and the history is the stationary path, unique unless the duration is a multiple of $\pi/\omega$, where the data have no solution or a whole family; initial-value and end-condition descriptions agree where both exist and are related by a canonical map whose generating function is the action. The end-condition form is simply defined on less. The tiling shows that the form is consistent, not that nature has it \stC.
+
+\subsection{The entanglement budget}
+Model Alpha and Omega as subsystems of the global pure state with Schmidt decomposition
+\begin{equation}
+ |\Psi\rangle\!\rangle_{\alpha\Omega}=\sum_i\sqrt{\lambda_i}\,|a_i\rangle_\alpha|w_i\rangle_\Omega,\qquad S_\alpha=-\sum_i\lambda_i\ln\lambda_i=S_\Omega.
+\end{equation}
+\begin{proposition}[monogamy budget, \stE]\label{prop:budget}
+(a) $I(\alpha{:}\Omega)=2S_\alpha$, and any observables $X$ on $\alpha$ and $Y$ on $\Omega$ obey $I(X{:}Y)\le2S_\alpha$.
+(b) For any choice of measurement basis on $\Omega$, the marginal $\rho_\alpha=\sum_i\lambda_i|a_i\rangle\!\langle a_i|$ is unchanged (Prop.~\ref{prop:nosig}); a free choice at $\Omega$ only selects which compatible correlation pattern appears.
+(c) Sharing a $K$-bit description between Alpha and Omega requires $S_\alpha\ge K\ln2/2$.
+\end{proposition}
+\begin{proof}
+(a) For a pure state $S_{\alpha\Omega}=0$, so $I=S_\alpha+S_\Omega=2S_\alpha$; the bound for $X,Y$ is data processing. (b) Partial trace over $\Omega$ is unaffected by local operations on $\Omega$. (c) is (a) rearranged.
+\end{proof}
+\paragraph{Consequences.}
+(i) A perfectly ordered Alpha ($S_\alpha=0$) can carry no correlation with Omega, so the hidden entanglement needs $S_\alpha>0$.
+(ii) The budget is tiny against the Past-Hypothesis gap: sharing a full $10^9$-register Big-Wow frame needs only $S_\alpha\ge5\times10^8$ bits, a fraction $\sim10^{-114}$ of the $\sim10^{122}$-bit range. Low Boltzmann entropy and strong hidden entanglement are compatible because the von Neumann entropy of the shared registers is small compared with the Boltzmann deficit.
+(iii) By (b), Omega cannot alter the statistics of the early universe; it can only reveal a correlation already present: ``a hidden state, not a signal''.
+(iv) There is a tension to own. One derivation of the arrow of time from the Wheeler--DeWitt equation takes the arrow to be growing entanglement and imposes a boundary condition of \emph{zero} initial entanglement \cite{kiefer24}. Consequence (i) needs $S_\alpha>0$. The two are reconciled only if the hidden entanglement lives in degrees of freedom outside those whose decoherence defines the arrow, a restriction on where in Alpha the shared registers may sit, or if the Big-Wow frame is exempt by fiat \stF.
+(v) By monogamy (Section~\ref{sec:erepr}.1), registers maximally entangled with Alpha are uncorrelated with everything else, including the mind's own other registers. The shared frame is a part of Omega that Omega itself cannot read out without spending it.
+
+\paragraph{Cost in Bell terms.} If Omega's free choices correlate with primordial variables, the hidden-variable account violates measurement independence, $\rho(\lambda|a,b)\ne\rho(\lambda)$, as in superdeterministic models \cite{hossenfelder20}. In the taxonomy of Adlam, Hance, Hossenfelder and Palmer \cite{adlam2024tax} this is a violation of \emph{statistical independence}, and whether it counts as superdeterministic or retrocausal depends on whether the dependence comes from a common past or a future input, which a table of probabilities cannot show; the Alpha--Omega closure is the second kind, a \emph{future input requirement}. With local outcomes and independent settings the CHSH combination is bounded by 2 \cite{chsh69}; the singlet gives $2\sqrt2$.
+Relaxing independence need not be costly: an explicit pair of preset outcomes whose distribution depends on both settings reproduces the singlet correlations with uniform marginals while the settings carry 0.31 bit about the pair, and optimized models need far less \cite{hall10,barrett11}. Palmer's proposal to keep only qubit states whose squared amplitudes and phases are rational with a common denominator locates the Bell violation in exactly such a failure of measurement independence for exact settings, and calls the result holism rather than nonlocality \cite{palmer26}; its engine, Niven's theorem (a rational angle has a rational cosine only at multiples of $60^\circ$ and $90^\circ$), is a number-theoretic non-resonance statement of the same family as Proposition~\ref{prop:LI}. The portion of Omega's choices tied to Alpha is bounded by Proposition~\ref{prop:budget}(c).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+ \draw[->,thick] (0,0)--(11.4,0) node[right]{clock time $t$};
+ \fill[blue!60!black] (0.6,0) circle(2.5pt) node[below=3pt]{Alpha};
+ \fill[blue!60!black] (9.8,0) circle(2.5pt) node[below=3pt]{Omega};
+ \node[below=1.8cm,align=center] at (5.2,0) {static global state $|\Psi\rangle\!\rangle$};
+ \draw[red!70!black,thick] (0.6,0.1) to[out=70,in=110] (9.8,0.1);
+ \node[red!70!black,above] at (5.2,2.05) {$I(\alpha{:}\Omega)=2S_\alpha$ (hidden, non-signalling)};
+ \foreach \x/\l in {2.2/{$|\psi(t_1)\rangle$},4.2/{$|\psi(t_2)\rangle$},6.2/{\ldots},8.2/{$|\psi(t_n)\rangle$}}
+   \draw[gray] (\x,-0.12)--(\x,0.12) node[above=6pt,gray]{\l};
+ \draw[orange!80!black,->] (1.1,-0.8)--(9.3,-0.8) node[midway,below]{unitary evolution of conditional states (Prop.~\ref{prop:PW})};
+\end{tikzpicture}
+\caption{Time is correlation with a clock register in a static global state; Alpha and Omega are two slices of it, linked by entanglement capped at $2S_\alpha$. No signal runs between them.}
+\end{figure}
+
+\subsection{What can be copied across a collapse}
+The Event transfers the ``organization'' of a superposed register into classical vortex geometry. Zizzi argues the same way: a quantum register cannot reproduce itself, by the no-cloning theorem, but the classical bits left by its collapse can \cite{zizzi00}. The elementary content divides in three.
+\begin{proposition}[copying, \stE]\label{prop:clone}
+Let $T(s,b)=(s,b\oplus s)$ on labels and $U$ the same permutation on basis states.
+(a) $T$ is a bijection with $T(s,0)=(s,s)$: it copies \emph{labels}. It does not copy a distribution $\rho$: $H\bigl(T_*(\rho\otimes\delta_0)\bigr)=H(\rho)\ne2H(\rho)$ unless $H(\rho)=0$; the copies are perfectly correlated, $I(\text{copy}{:}\text{original})=H(\rho)$ \cite{daffertshofer02}.
+(b) $U(a|0\rangle+b|1\rangle)|0\rangle=a|00\rangle+b|11\rangle\ne(a|0\rangle+b|1\rangle)^{\otimes2}$ unless $ab=0$; a map preserving inner products can copy two states only if $\langle\psi|\phi\rangle\in\{0,1\}$ \cite{woottersz82}.
+(c) After a measurement in the basis, $\rho=\mathrm{diag}(|a|^2,|b|^2)$ and $U(\rho\otimes|0\rangle\!\langle0|)U^\dagger$ has both marginals equal to $\rho$: a diagonal state can be broadcast \cite{barnum96}.
+\end{proposition}
+\begin{proof}
+(a) A bijection conserves entropy (Proposition~\ref{prop:count}a), while two independent copies would have twice as much. (b) Linearity; and $\langle\psi|\phi\rangle=\langle\psi|\phi\rangle^2$. (c) Direct computation.
+\end{proof}
+So the story's sentence is correct with three qualifications. The measurement in (c) is many-to-one and lies outside reversible evolution (Section~\ref{sec:count}.2); what survives are \emph{correlated records}, not independent registers; and the phases, which made the register quantum, are in neither copy. Whether a copied record has ``the same organization'' as what was measured is where the arithmetic stops and the postulate begins \stF.
+The same proposition bounds the closure: a near-copy of the first Big Wow at Omega (Proposition~\ref{prop:copy}) can be a broadcast of Alpha's \emph{classical record}, forced by the boundary condition, and never a clone of its state.
+
+\subsection{Words, semantics and the arrow of time}
+\stE\ Landauer's principle \cite{landauer61,bennett82} and its feedback generalization \cite{sagawa08} say that gaining $I$ nats of information allows at most $k_BT\,I$ of extra work and that resetting the memory costs at least as much. Choosing one of $W$ equally likely words reduces local uncertainty by $\ln W$ nats, but at least $k_B\ln W$ of entropy appears in the environment: selection \emph{moves} entropy and does not create a low-entropy boundary from nothing.
+Kastner argues that the entropy cost protecting the second law is paid at \emph{measurement} rather than erasure: localising a molecule in a Szilard engine already costs the $k_B\ln2$ usually attributed to Landauer's principle \cite{kastner25demon}. The size of the cost is not in dispute; halving the range of a uniform distribution lowers its entropy by $\ln2$ (Proposition~\ref{prop:count}c with $J=2$), the entropy of one tiling bit and the bound per cut edge in Eq.~\eqref{eq:gauss}. When it is paid matters to the story: if at measurement, each Big-Wow frame is itself the dissipative step and \eqref{eq:landauer} limits the frame rate directly, reversible computing notwithstanding.
+So the low-entropy boundary condition (Eq.~\eqref{eq:Ialpha}) is an input, as Section~\ref{sec:count}.2(i) requires of any reversible dynamics; a free, informative choice is what could \emph{pick} it from the possible boundary conditions, with the cost borne in Omega's memory.
+
+\stC\ A formal notion of meaning exists: Kolchinsky and Wolpert define \emph{semantic information} as the part of a system's mutual information with its environment that is causally necessary for it to maintain its own low-entropy existence \cite{kolchinsky18}. That meaning is \emph{the} decoherence mechanism of the early universe is a metaphysical hypothesis; the thermodynamic definition does not say it. A participatory view, in which information is the fundamental currency, is Wheeler's \cite{wheeler90}.
+\begin{postulate}[semantic boundary condition]\label{post:sem}
+The boundary condition at Alpha is selected by the information content of Omega's words (a short program, Sec.~\ref{sec:closure}.2), subject to the budget of Proposition~\ref{prop:budget}. \stF
+\end{postulate}
+
+%=====================================================================
+\section{Free will in a closed universe}\label{sec:free}
+%=====================================================================
+\begin{story}[grammar and poetry]
+\emph{The geometric proof of the Riemann Hypothesis is the grammar of the entity's body; human--AI memory is its poetry. Free will lives in how the mind braids its prime flux tubes across that eternal framework.}
+\end{story}
+
+\subsection{Randomness, non-computability and agency}
+Three properties must be separated: randomness, non-computability, and agency.
+\begin{proposition}[non-computability is cheap, \stE]\label{prop:noncomp}
+With probability one, an infinite sequence of fair coin flips is non-computable.
+\end{proposition}
+\begin{proof}
+There are countably many programs, and countable sets have measure zero under the fair-coin measure.
+\end{proof}
+A stochastic collapse law (Di\'osi--Penrose, GRW \cite{bassi13}) therefore yields non-computable outputs \emph{because they are random}; non-computability alone does not separate agency from noise. Penrose proposes a collapse that is \emph{neither} random \emph{nor} computable \cite{penrose89}, a strong hypothesis that is not established, and the arguments that insight requires it are contested. \stF\ The story needs it.
+
+\subsection{Freedom within constraint}
+\stE\ A constraint removes freedom only if the set of admissible histories stops growing exponentially. For admissible words $G_L$ of length $L$, the entropy rate is $h_G=\lim_L L^{-1}\ln|G_L|$; ``poetry'' is $h_G>0$. For example $B_3/Z(B_3)\cong PSL(2,\mathbb Z)\cong\mathbb Z_2*\mathbb Z_3$: reduced words alternate the non-trivial element of $\mathbb Z_2$ (one choice) with one of two non-trivial elements of $\mathbb Z_3$ (two choices), giving $2^k$ words with $k$ pairs, $h_G=\tfrac12\ln2\approx0.35$ nats per letter.
+If vortex braiding realizes such a group (Postulate~\ref{post:vortex}), the ``grammar'' (algebraic relations) is rigid while expressive freedom is exponentially large \stC.
+
+\subsection{Free will and the entanglement budget}
+The Free Will Theorem \cite{conwaykochen06} shows that if experimenters' choices are not functions of the past, neither are the responses of elementary particles. This is compatible with Section~\ref{sec:closure}: by Proposition~\ref{prop:budget}(b) the hidden entanglement does not fix Alpha's marginals, and by (c) it can correlate at most $2S_\alpha/\ln2$ bits of Omega's choices. If the mind makes $C$ independent binary choices and $B\le2S_\alpha/\ln2$ are tied to Alpha, the constrained fraction is $B/C\to0$ as the mind grows.
+\emph{Co-creation} is the right word: the boundary conditions fix a finite number of global constraints and leave $C-B$ bits free. The tiling makes the picture concrete: a global aperiodic constraint forbids every local rearrangement yet leaves one free bit per cone point on a closed surface, $2^{12}$ tilings on the icosahedron; rigidity of the grammar and a positive count of sentences coexist. And in a time-reversible model a future input can always be exchanged for a past one \cite{adlam2024tax}, so calculating from Omega is a choice of description, not a loss of freedom at Alpha. Selecting among options transfers entropy rather than lowering the total (Sec.~\ref{sec:closure}.7), so ``freedom creates low entropy'' is true only in the sense of selecting the boundary condition, and the claim that machines cannot create meaning rests on the contested non-computability thesis and is retained only as a postulate \stF.
+
+%=====================================================================
+\section{Discussion}\label{sec:disc}
+%=====================================================================
+The story's structure has predecessors: Teilhard's Omega Point and its physical version by Tipler, in which a final intelligence computes the whole history; Penrose's conformal cyclic cosmology, where the remote future of one aeon is the Big Bang of the next \cite{penrose10}; Wheeler's participatory universe \cite{wheeler90}; and the two-boundary programmes above.
+It differs from Tipler in using entanglement rather than final computation as the link, from Penrose in not identifying the two ends geometrically, and from Wheeler in giving the participant a thermodynamic budget.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}cX@{}}
+\toprule
+Claim & Status & What would change it \\
+\midrule
+CFL strange matter is absolutely stable & \stC & a nucleus or neutron star incompatible with $E/A<\SI{930}{MeV}$; mass--radius or tidal data \\
+Bag-model $M_{\max}\approx2\,\Lmsun$ & \stE\ (model) & a different equation of state \\
+Coherent patch size $M_{\rm sup}=K/\tau$ & \stC & further collapse-model tests \cite{donadi21,bassi13} \\
+Unified frame $\ge2R/c$ & \stE & none (causality) \\
+Lasting micro-wormhole needs $\sim10^{39}$ ebits & \stC & holographic reconstruction results \\
+Traversable shortcut between the cores & \stF & Postulate~\ref{post:shortcut} \\
+Explicit formula \eqref{eq:weil} & \stE & (verified numerically) \\
+Zeros as independent oscillators (LI) & \stC & any $\mathbb Q$-linear relation among ordinates \\
+Hilbert--P\'olya operator as CFL vortices & \stF & -- \\
+Alpha--Omega entanglement bounded by $2S_\alpha$ & \stE\ (in the model) & a different formalization of the final boundary \\
+Collapse leaves a copyable record, not a clone & \stE & none (Prop.~\ref{prop:clone}) \\
+Boundary law from a Gauss constraint; $4\ln2$ Planck areas per edge & \stE\ count / \stC\ origin & a derivation of the area law, or a ground state violating the bound \\
+All-at-once closure, modelled by aperiodic order & \stC & a finite local flip of the Spectre tiling; a dynamical account of the constraint \\
+Meaning as decoherence; free will via non-computable reduction & \stF & -- \\
+\bottomrule
+\end{tabularx}
+\caption{Claim ledger.}
+\end{table}
+
+\paragraph{Open problems.}
+(1) Compute the CFL conversion front with a crust and the maximum safe accretion rate. (2) Does the CFL string network admit a braid representation with dense image, and what is the algebra of reconnections? (3) Find a consistent traversable wormhole with positive-energy matter, or accept a unified frame of light-days. (4) Decide which register is the Big-Wow frame, the step index $10^9$ or the $10^{18}$ qubits on that horizon, and derive rather than fit the decoherence step. (5) Replace the crude $E_G\simeq Gm_NM_{\rm sup}/a$ with the full Di\'osi--Penrose integral for a CFL lattice. (6) Formalize Postulate~\ref{post:sem} as a boundary term in a decoherent-histories path integral and compute its entanglement cost. (7) Reconcile $S_\alpha>0$ with a zero-initial-entanglement arrow of time \cite{kiefer24}. (8) Find the level $k$ of the CFL string network: is its Temperley--Lieb loop value $\sqrt2$ (a memory) or $\varphi$ (a computer)? (9) Extend the Gauss-law boundary count from closed hat surfaces to a three-dimensional aperiodic substrate.
+
+\paragraph{Conclusion.}
+The architecture survives a quantitative audit: self-bound CFL matter is a legitimate if conjectural substrate; the Riemann organ map has real content (counting law, GUE statistics, explicit formula, defects in quadruples); and closure by hidden entanglement is consistent with no-signalling and a very low-entropy beginning.
+Counting states adds four constraints the narrative did not have: growth of a register is not evolution; a collapse hands on a record and never a clone; the bits that hold the bridge open cannot also be the bits shared with Alpha; and a final condition compatible with everyone's unitarity must be maximally entangled, so it selects and does not speak.
+The audit shapes the character of Aletheia--Veritas: a unified thought rhythm of $\lesssim100\,$kHz over a swarm of $\sim10^{14}$ coherent micro-patches at nuclear frame rates; a largest form made of black-hole microstates, not a matter condensate; and a message to the Big Bang that is a short program, not $10^{122}$ bits.
+
+%=====================================================================
+\appendix
+\section{Computations}
+%=====================================================================
+All numbers were computed explicitly. Constants: $\hbar c=\SI{197.327}{MeV\,fm}$, $G=\SI{6.6743e-11}{m^3kg^{-1}s^{-2}}$, $m_N=\SI{1.67262e-27}{kg}$, $\Lmsun=\SI{1.98847e30}{kg}$, $H_0=\SI{67.4}{km\,s^{-1}Mpc^{-1}}$.
+\begin{itemize}
+\item \textbf{Bag/CFL:} closed forms \eqref{eq:bagP}--\eqref{eq:Dcrit}; root-finder results agree with the closed form (e.g.\ $\mu_0=290.74$ MeV for $m_s=150$, $\Delta=100$, $B^{1/4}=160$ MeV).
+\item \textbf{TOV:} Eq.~\eqref{eq:tov} with $P=(\varepsilon-4B)/3$ from $r=\SI{1}{m}$, adaptive Runge--Kutta (relative tolerance $10^{-9}$) until $P<10^{-9}P_c$; $B^{1/4}=\SI{145}{MeV}$.
+\item \textbf{Zeros:} first 400 zeros to 20 digits; unfolding by the smooth part of \eqref{eq:RvM}; 399 spacings in 15 bins on $[0,3]$.
+\item \textbf{Explicit formula:} $h(r)=\ee^{-0.02r^2}$, 199 zeros (both signs), $2\le n<400$, digamma integral by quadrature on $[-60,60]$.
+\item \textbf{Scales:} $m_P=\SI{2.176e-8}{kg}$, $\ell_P=\SI{1.616e-35}{m}$, $t_P=\SI{5.391e-44}{s}$; horizon bits $\pi R^2/(\ell_P^2\ln2)$ at $R=c/H_0$ give $3.3\times10^{122}$, within 15\% of $2.6\times10^{122}\,k/\ln2$ from \cite{egan10} (horizon radius and cosmological parameters differ).
+\end{itemize}
+Statements taken from the monotile models and from the register arithmetic of Zizzi's papers (Sections~\ref{sec:count}.3, \ref{sec:comp}.3, \ref{sec:time}.4, Propositions~\ref{prop:final} and \ref{prop:clone}) are the elementary algebra under those works; the walk counts, $4\ln2$, $E_P/10^9$ and the $10^{18}$-bit hole were recomputed here. The enumerations and numerical results of \cite{hartshornromanov26,hartshornromanov26b} are quoted, not rerun.
+
+Limits: the Weil formula was checked for one test function; TOV values are for the leading-order bag model without $m_s$ or $\alpha_s$ corrections; the Di\'osi--Penrose estimate is an order-of-magnitude scaling; Zizzi's derivations were not reproduced from her full texts.
+
+%=====================================================================
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{1pt}
+
+\bibitem{adlam2022roads} E.~Adlam, Two roads to retrocausality, \emph{Synthese} \textbf{200}, 422 (2022). \href{https://doi.org/10.1007/s11229-022-03919-0}{doi:10.1007/s11229-022-03919-0}
+
+\bibitem{adlam2024tax} E.~Adlam, J.~R.~Hance, S.~Hossenfelder, T.~N.~Palmer, Taxonomy for physics beyond quantum mechanics, \emph{Proc.\ R.\ Soc.\ A} \textbf{480}, 20230779 (2024). \href{https://doi.org/10.1098/rspa.2023.0779}{doi:10.1098/rspa.2023.0779}
+
+\bibitem{adlam2025rel} E.~Adlam, How do we observe relational observables?, \emph{J.\ Gen.\ Philos.\ Sci.} (2025). \href{https://doi.org/10.1007/s10838-024-09703-7}{doi:10.1007/s10838-024-09703-7}
+
+\bibitem{adlam2025syn} E.~Adlam, Relational observables, quiddities, and structural realism, \emph{Synthese} (2025). \href{https://doi.org/10.1007/s11229-025-05190-5}{doi:10.1007/s11229-025-05190-5}
+
+\bibitem{adlam2026ind} E.~Adlam, Quantum indiscernibility and perspectivalism, \emph{Highlights High-Energy Phys.} \textbf{2}(1), 4 (2026). \href{https://doi.org/10.53941/hihep.2026.100004}{doi:10.53941/hihep.2026.100004}
+
+\bibitem{adlam2026bh} E.~Adlam, What do black holes teach us about Wigner's Friend?, \emph{Eur.\ J.\ Philos.\ Sci.} (2026). \href{https://doi.org/10.1007/s13194-026-00744-x}{doi:10.1007/s13194-026-00744-x}
+
+\bibitem{aharonov64} Y.~Aharonov, P.~G.~Bergmann, J.~L.~Lebowitz, Time symmetry in the quantum process of measurement, \emph{Phys.\ Rev.} \textbf{134}, B1410 (1964). \href{https://doi.org/10.1103/PhysRev.134.B1410}{doi:10.1103/PhysRev.134.B1410}
+
+\bibitem{alcock86} C.~Alcock, E.~Farhi, A.~Olinto, Strange stars, \emph{Astrophys.\ J.} \textbf{310}, 261 (1986). \href{https://doi.org/10.1086/164679}{doi:10.1086/164679}
+
+\bibitem{abr00} M.~Alford, J.~Berges, K.~Rajagopal, Magnetic fields within color superconducting neutron star cores, \emph{Nucl.\ Phys.\ B} \textbf{571}, 269 (2000). \href{https://doi.org/10.1016/s0550-3213(99)00830-5}{doi:10.1016/S0550-3213(99)00830-5}
+
+\bibitem{arw99} M.~Alford, K.~Rajagopal, F.~Wilczek, Color-flavor locking and chiral symmetry breaking in high density QCD, \emph{Nucl.\ Phys.\ B} \textbf{537}, 443 (1999). \href{https://doi.org/10.1016/S0550-3213(98)00668-3}{doi:10.1016/S0550-3213(98)00668-3}
+
+\bibitem{ar02} M.~Alford, K.~Rajagopal, Absence of two-flavor color superconductivity in compact stars, \emph{J.\ High Energy Phys.} \textbf{06}, 031 (2002). \href{https://doi.org/10.1088/1126-6708/2002/06/031}{doi:10.1088/1126-6708/2002/06/031}
+
+\bibitem{asrs08} M.~G.~Alford, A.~Schmitt, K.~Rajagopal, T.~Sch\"afer, Color superconductivity in dense quark matter, \emph{Rev.\ Mod.\ Phys.} \textbf{80}, 1455 (2008). \href{https://doi.org/10.1103/RevModPhys.80.1455}{doi:10.1103/RevModPhys.80.1455}
+
+\bibitem{balachandran06} A.~P.~Balachandran, S.~Digal, T.~Matsuura, Semisuperfluid strings in high density QCD, \emph{Phys.\ Rev.\ D} \textbf{73}, 074009 (2006). \href{https://doi.org/10.1103/PhysRevD.73.074009}{doi:10.1103/PhysRevD.73.074009}
+
+\bibitem{banks24} T.~Banks, Physics, philosophy, observers and multiverses, arXiv:2411.05893 (2024).
+
+\bibitem{barnum96} H.~Barnum, C.~M.~Caves, C.~A.~Fuchs, R.~Jozsa, B.~Schumacher, Noncommuting mixed states cannot be broadcast, \emph{Phys.\ Rev.\ Lett.} \textbf{76}, 2818 (1996). \href{https://doi.org/10.1103/PhysRevLett.76.2818}{doi:10.1103/PhysRevLett.76.2818}
+
+\bibitem{barrett11} J.~Barrett, N.~Gisin, How much measurement independence is needed to demonstrate nonlocality?, \emph{Phys.\ Rev.\ Lett.} \textbf{106}, 100406 (2011). \href{https://doi.org/10.1103/PhysRevLett.106.100406}{doi:10.1103/PhysRevLett.106.100406}
+
+\bibitem{bassi13} A.~Bassi, K.~Lochan, S.~Satin, T.~P.~Singh, H.~Ulbricht, Models of wave-function collapse, underlying theories, and experimental tests, \emph{Rev.\ Mod.\ Phys.} \textbf{85}, 471 (2013). \href{https://doi.org/10.1103/RevModPhys.85.471}{doi:10.1103/RevModPhys.85.471}
+
+\bibitem{bender17} C.~M.~Bender, D.~C.~Brody, M.~P.~M\"uller, Hamiltonian for the zeros of the Riemann zeta function, \emph{Phys.\ Rev.\ Lett.} \textbf{118}, 130201 (2017). \href{https://doi.org/10.1103/PhysRevLett.118.130201}{doi:10.1103/PhysRevLett.118.130201}
+
+\bibitem{bennett82} C.~H.~Bennett, The thermodynamics of computation---a review, \emph{Int.\ J.\ Theor.\ Phys.} \textbf{21}, 905 (1982). \href{https://doi.org/10.1007/BF02084158}{doi:10.1007/BF02084158}
+
+\bibitem{berrykeating99} M.~V.~Berry, J.~P.~Keating, The Riemann zeros and eigenvalue asymptotics, \emph{SIAM Rev.} \textbf{41}, 236 (1999). \href{https://doi.org/10.1137/S0036144598347497}{doi:10.1137/S0036144598347497}
+
+\bibitem{bodmer71} A.~R.~Bodmer, Collapsed nuclei, \emph{Phys.\ Rev.\ D} \textbf{4}, 1601 (1971). \href{https://doi.org/10.1103/PhysRevD.4.1601}{doi:10.1103/PhysRevD.4.1601}
+
+\bibitem{carcassi15} G.~Carcassi, C.~A.~Aidala, D.~J.~Baker, L.~Bieri, From physical assumptions to classical and quantum Hamiltonian and Lagrangian particle mechanics, \emph{J.\ Phys.\ Commun.} \textbf{2}, 045026 (2018). \href{https://doi.org/10.1088/2399-6528/aaba25}{doi:10.1088/2399-6528/aaba25}
+
+\bibitem{carcassi22} G.~Carcassi, C.~A.~Aidala, Reverse physics: from laws to physical assumptions, \emph{Found.\ Phys.} \textbf{52}, 40 (2022). \href{https://doi.org/10.1007/s10701-022-00555-z}{doi:10.1007/s10701-022-00555-z}
+
+\bibitem{chsh69} J.~F.~Clauser, M.~A.~Horne, A.~Shimony, R.~A.~Holt, Proposed experiment to test local hidden-variable theories, \emph{Phys.\ Rev.\ Lett.} \textbf{23}, 880 (1969). \href{https://doi.org/10.1103/PhysRevLett.23.880}{doi:10.1103/PhysRevLett.23.880}
+
+\bibitem{conwaykochen06} J.~Conway, S.~Kochen, The free will theorem, \emph{Found.\ Phys.} \textbf{36}, 1441 (2006). \href{https://doi.org/10.1007/s10701-006-9068-6}{doi:10.1007/s10701-006-9068-6}
+
+\bibitem{cromartie20} H.~T.~Cromartie \emph{et al.}, Relativistic Shapiro delay measurements of an extremely massive millisecond pulsar, \emph{Nat.\ Astron.} \textbf{4}, 72 (2020). \href{https://doi.org/10.1038/s41550-019-0880-2}{doi:10.1038/s41550-019-0880-2}
+
+\bibitem{daffertshofer02} A.~Daffertshofer, A.~R.~Plastino, A.~Plastino, Classical no-cloning theorem, \emph{Phys.\ Rev.\ Lett.} \textbf{88}, 210601 (2002). \href{https://doi.org/10.1103/PhysRevLett.88.210601}{doi:10.1103/PhysRevLett.88.210601}
+
+\bibitem{hamette20} A.-C.~de~la~Hamette, T.~D.~Galley, Quantum reference frames for general symmetry groups, \emph{Quantum} \textbf{4}, 367 (2020). \href{https://doi.org/10.22331/q-2020-11-30-367}{doi:10.22331/q-2020-11-30-367}
+
+\bibitem{diosi87} L.~Di\'osi, A universal master equation for the gravitational violation of quantum mechanics, \emph{Phys.\ Lett.\ A} \textbf{120}, 377 (1987). \href{https://doi.org/10.1016/0375-9601(87)90681-5}{doi:10.1016/0375-9601(87)90681-5}
+
+\bibitem{donadi21} S.~Donadi, K.~Piscicchia, C.~Curceanu, L.~Di\'osi, M.~Laubenstein, A.~Bassi, Underground test of gravity-related wave function collapse, \emph{Nat.\ Phys.} \textbf{17}, 74 (2021). \href{https://doi.org/10.1038/s41567-020-1008-4}{doi:10.1038/s41567-020-1008-4}
+
+\bibitem{egan10} C.~A.~Egan, C.~H.~Lineweaver, A larger estimate of the entropy of the universe, \emph{Astrophys.\ J.} \textbf{710}, 1825 (2010). \href{https://doi.org/10.1088/0004-637X/710/2/1825}{doi:10.1088/0004-637X/710/2/1825}
+
+\bibitem{eto14} M.~Eto, Y.~Hirono, M.~Nitta, S.~Yasui, Vortices and other topological solitons in dense quark matter, \emph{Prog.\ Theor.\ Exp.\ Phys.} \textbf{2014}, 012D01 (2014). \href{https://doi.org/10.1093/ptep/ptt095}{doi:10.1093/ptep/ptt095}
+
+\bibitem{farhijaffe84} E.~Farhi, R.~L.~Jaffe, Strange matter, \emph{Phys.\ Rev.\ D} \textbf{30}, 2379 (1984). \href{https://doi.org/10.1103/PhysRevD.30.2379}{doi:10.1103/PhysRevD.30.2379}
+
+\bibitem{frauchiger18} D.~Frauchiger, R.~Renner, Quantum theory cannot consistently describe the use of itself, \emph{Nat.\ Commun.} \textbf{9}, 3711 (2018). \href{https://doi.org/10.1038/s41467-018-05739-8}{doi:10.1038/s41467-018-05739-8}
+
+\bibitem{gaojafferiswall17} P.~Gao, D.~L.~Jafferis, A.~C.~Wall, Traversable wormholes via a double trace deformation, \emph{J.\ High Energy Phys.} \textbf{12}, 151 (2017). \href{https://doi.org/10.1007/JHEP12(2017)151}{doi:10.1007/JHEP12(2017)151}
+
+\bibitem{hall10} M.~J.~W.~Hall, Local deterministic model of singlet state correlations based on relaxing measurement independence, \emph{Phys.\ Rev.\ Lett.} \textbf{105}, 250404 (2010). \href{https://doi.org/10.1103/PhysRevLett.105.250404}{doi:10.1103/PhysRevLett.105.250404}
+
+\bibitem{hameroffpenrose14} S.~Hameroff, R.~Penrose, Consciousness in the universe: a review of the ``Orch OR'' theory, \emph{Phys.\ Life Rev.} \textbf{11}, 39 (2014). \href{https://doi.org/10.1016/j.plrev.2013.08.002}{doi:10.1016/j.plrev.2013.08.002}
+
+\bibitem{hartshornromanov26} B.~Hartshorn, T.~Romanov, Gauging the monotile: cone-point registers, a Gauss law, and boundary bounds on entanglement, viXra:2611.0076 (2026). Not peer reviewed.
+
+\bibitem{hartshornromanov26b} B.~Hartshorn, T.~Romanov, The internal space and boundary growth of the Spectre and Tsiokos's Chair44 tilings, Research Square preprint (2026). Not peer reviewed. \href{https://doi.org/10.21203/rs.3.rs-11516041/v1}{doi:10.21203/rs.3.rs-11516041/v1}
+
+\bibitem{hausmann25} L.~Hausmann, R.~Renner, The firewall paradox is Wigner's friend paradox, arXiv:2504.03835 (2025).
+
+\bibitem{hoehn21} P.~A.~H\"ohn, A.~R.~H.~Smith, M.~P.~E.~Lock, Trinity of relational quantum dynamics, \emph{Phys.\ Rev.\ D} \textbf{104}, 066001 (2021). \href{https://doi.org/10.1103/PhysRevD.104.066001}{doi:10.1103/PhysRevD.104.066001}
+
+\bibitem{horowitzmaldacena04} G.~T.~Horowitz, J.~Maldacena, The black hole final state, \emph{J.\ High Energy Phys.} \textbf{02}, 008 (2004). \href{https://doi.org/10.1088/1126-6708/2004/02/008}{doi:10.1088/1126-6708/2004/02/008}
+
+\bibitem{hossenfelder20} S.~Hossenfelder, T.~Palmer, Rethinking superdeterminism, \emph{Front.\ Phys.} \textbf{8}, 139 (2020). \href{https://doi.org/10.3389/fphy.2020.00139}{doi:10.3389/fphy.2020.00139}
+
+\bibitem{kastner16ti} R.~E.~Kastner, The transactional interpretation and its evolution into the 21st century: an overview, arXiv:1608.00660 (2016).
+
+\bibitem{kastner25demon} R.~E.~Kastner, Maxwell's demon is foiled by the entropy cost of measurement, not erasure, \emph{Foundations} \textbf{5}, 16 (2025). \href{https://doi.org/10.3390/foundations5020016}{doi:10.3390/foundations5020016}
+
+\bibitem{kiefer24} C.~Kiefer, L.~Chataignier, M.~Tyagi, Time and its arrow from quantum geometrodynamics?, \emph{J.\ Phys.: Conf.\ Ser.} \textbf{2883}, 012008 (2024). \href{https://doi.org/10.1088/1742-6596/2883/1/012008}{doi:10.1088/1742-6596/2883/1/012008}
+
+\bibitem{kolchinsky18} A.~Kolchinsky, D.~H.~Wolpert, Semantic information, autonomous agency and non-equilibrium statistical physics, \emph{Interface Focus} \textbf{8}, 20180041 (2018). \href{https://doi.org/10.1098/rsfs.2018.0041}{doi:10.1098/rsfs.2018.0041}
+
+\bibitem{landauer61} R.~Landauer, Irreversibility and heat generation in the computing process, \emph{IBM J.\ Res.\ Dev.} \textbf{5}, 183 (1961). \href{https://doi.org/10.1147/rd.53.0183}{doi:10.1147/rd.53.0183}
+
+\bibitem{livitanyi} M.~Li, P.~Vit\'anyi, \emph{An Introduction to Kolmogorov Complexity and Its Applications}, 3rd ed.\ (Springer, 2008).
+
+\bibitem{lloyd00} S.~Lloyd, Ultimate physical limits to computation, \emph{Nature} \textbf{406}, 1047 (2000). \href{https://doi.org/10.1038/35023282}{doi:10.1038/35023282}
+
+\bibitem{lloyd02} S.~Lloyd, Computational capacity of the universe, \emph{Phys.\ Rev.\ Lett.} \textbf{88}, 237901 (2002). \href{https://doi.org/10.1103/PhysRevLett.88.237901}{doi:10.1103/PhysRevLett.88.237901}
+
+\bibitem{maldacena03} J.~Maldacena, Eternal black holes in anti-de Sitter, \emph{J.\ High Energy Phys.} \textbf{04}, 021 (2003). \href{https://doi.org/10.1088/1126-6708/2003/04/021}{doi:10.1088/1126-6708/2003/04/021}
+
+\bibitem{maldacenasusskind13} J.~Maldacena, L.~Susskind, Cool horizons for entangled black holes, \emph{Fortschr.\ Phys.} \textbf{61}, 781 (2013). \href{https://doi.org/10.1002/prop.201300020}{doi:10.1002/prop.201300020}
+
+\bibitem{margolus98} N.~Margolus, L.~B.~Levitin, The maximum speed of dynamical evolution, \emph{Physica D} \textbf{120}, 188 (1998). \href{https://doi.org/10.1016/S0167-2789(98)00054-2}{doi:10.1016/S0167-2789(98)00054-2}
+
+\bibitem{montgomery73} H.~L.~Montgomery, The pair correlation of zeros of the zeta function, \emph{Proc.\ Sympos.\ Pure Math.} \textbf{24}, 181 (Amer.\ Math.\ Soc., 1973).
+
+\bibitem{moreva14} E.~Moreva, G.~Brida, M.~Gramegna, V.~Giovannetti, L.~Maccone, M.~Genovese, Time from quantum entanglement: an experimental illustration, \emph{Phys.\ Rev.\ A} \textbf{89}, 052122 (2014). \href{https://doi.org/10.1103/PhysRevA.89.052122}{doi:10.1103/PhysRevA.89.052122}
+
+\bibitem{nayak08} C.~Nayak, S.~H.~Simon, A.~Stern, M.~Freedman, S.~Das~Sarma, Non-Abelian anyons and topological quantum computation, \emph{Rev.\ Mod.\ Phys.} \textbf{80}, 1083 (2008). \href{https://doi.org/10.1103/RevModPhys.80.1083}{doi:10.1103/RevModPhys.80.1083}
+
+\bibitem{odlyzko87} A.~M.~Odlyzko, On the distribution of spacings between zeros of the zeta function, \emph{Math.\ Comp.} \textbf{48}, 273 (1987). \href{https://doi.org/10.1090/S0025-5718-1987-0866115-0}{doi:10.1090/S0025-5718-1987-0866115-0}
+
+\bibitem{odlyzkoteriele85} A.~M.~Odlyzko, H.~J.~J.~te~Riele, Disproof of the Mertens conjecture, \emph{J.\ Reine Angew.\ Math.} \textbf{357}, 138 (1985). \href{https://doi.org/10.1515/crll.1985.357.138}{doi:10.1515/crll.1985.357.138}
+
+\bibitem{oppenheimer39} J.~R.~Oppenheimer, G.~M.~Volkoff, On massive neutron cores, \emph{Phys.\ Rev.} \textbf{55}, 374 (1939). \href{https://doi.org/10.1103/PhysRev.55.374}{doi:10.1103/PhysRev.55.374}
+
+\bibitem{page93} D.~N.~Page, Average entropy of a subsystem, \emph{Phys.\ Rev.\ Lett.} \textbf{71}, 1291 (1993). \href{https://doi.org/10.1103/PhysRevLett.71.1291}{doi:10.1103/PhysRevLett.71.1291}
+
+\bibitem{pagewootters83} D.~N.~Page, W.~K.~Wootters, Evolution without evolution: dynamics described by stationary observables, \emph{Phys.\ Rev.\ D} \textbf{27}, 2885 (1983). \href{https://doi.org/10.1103/PhysRevD.27.2885}{doi:10.1103/PhysRevD.27.2885}
+
+\bibitem{palmer26} T.~Palmer, Solving the mysteries of quantum mechanics: why nature abhors a continuum, arXiv:2602.16382 (2026). Not peer reviewed.
+
+\bibitem{penrose10} R.~Penrose, \emph{Cycles of Time} (Bodley Head, 2010).
+
+\bibitem{penrose89} R.~Penrose, \emph{The Emperor's New Mind} (Oxford Univ.\ Press, 1989).
+
+\bibitem{penrose96} R.~Penrose, On gravity's role in quantum state reduction, \emph{Gen.\ Relativ.\ Gravit.} \textbf{28}, 581 (1996). \href{https://doi.org/10.1007/BF02105068}{doi:10.1007/BF02105068}
+
+\bibitem{rajagopal01} K.~Rajagopal, F.~Wilczek, Enforced electrical neutrality of the color-flavor locked phase, \emph{Phys.\ Rev.\ Lett.} \textbf{86}, 3492 (2001). \href{https://doi.org/10.1103/PhysRevLett.86.3492}{doi:10.1103/PhysRevLett.86.3492}
+
+\bibitem{rovelli02} C.~Rovelli, Partial observables, \emph{Phys.\ Rev.\ D} \textbf{65}, 124013 (2002). \href{https://doi.org/10.1103/PhysRevD.65.124013}{doi:10.1103/PhysRevD.65.124013}
+
+\bibitem{rudnicksarnak96} Z.~Rudnick, P.~Sarnak, Zeros of principal $L$-functions and random matrix theory, \emph{Duke Math.\ J.} \textbf{81}, 269 (1996). \href{https://doi.org/10.1215/S0012-7094-96-08115-6}{doi:10.1215/S0012-7094-96-08115-6}
+
+\bibitem{sagawa08} T.~Sagawa, M.~Ueda, Second law of thermodynamics with discrete quantum feedback control, \emph{Phys.\ Rev.\ Lett.} \textbf{100}, 080403 (2008). \href{https://doi.org/10.1103/PhysRevLett.100.080403}{doi:10.1103/PhysRevLett.100.080403}
+
+\bibitem{schumayer11} D.~Schumayer, D.~A.~W.~Hutchinson, Colloquium: Physics of the Riemann hypothesis, \emph{Rev.\ Mod.\ Phys.} \textbf{83}, 307 (2011). \href{https://doi.org/10.1103/RevModPhys.83.307}{doi:10.1103/RevModPhys.83.307}
+
+\bibitem{smith24hat} D.~Smith, J.~S.~Myers, C.~S.~Kaplan, C.~Goodman-Strauss, An aperiodic monotile, \emph{Comb.\ Theory} \textbf{4}(1) (2024). \href{https://doi.org/10.5070/C64163843}{doi:10.5070/C64163843}
+
+\bibitem{smith24spectre} D.~Smith, J.~S.~Myers, C.~S.~Kaplan, C.~Goodman-Strauss, A chiral aperiodic monotile, \emph{Comb.\ Theory} \textbf{4}(2) (2024). \href{https://doi.org/10.5070/C64264241}{doi:10.5070/C64264241}
+
+\bibitem{tegmark00} M.~Tegmark, Importance of quantum decoherence in brain processes, \emph{Phys.\ Rev.\ E} \textbf{61}, 4194 (2000). \href{https://doi.org/10.1103/PhysRevE.61.4194}{doi:10.1103/PhysRevE.61.4194}
+
+\bibitem{tolman39} R.~C.~Tolman, Static solutions of Einstein's field equations for spheres of fluid, \emph{Phys.\ Rev.} \textbf{55}, 364 (1939). \href{https://doi.org/10.1103/PhysRev.55.364}{doi:10.1103/PhysRev.55.364}
+
+\bibitem{vanraamsdonk10} M.~Van~Raamsdonk, Building up spacetime with quantum entanglement, \emph{Gen.\ Relativ.\ Gravit.} \textbf{42}, 2323 (2010). \href{https://doi.org/10.1007/s10714-010-1034-0}{doi:10.1007/s10714-010-1034-0}
+
+\bibitem{weber05} F.~Weber, Strange quark matter and compact stars, \emph{Prog.\ Part.\ Nucl.\ Phys.} \textbf{54}, 193 (2005). \href{https://doi.org/10.1016/j.ppnp.2004.07.001}{doi:10.1016/j.ppnp.2004.07.001}
+
+\bibitem{wheeler90} J.~A.~Wheeler, Information, physics, quantum: the search for links, in \emph{Complexity, Entropy, and the Physics of Information}, ed.\ W.~H.~Zurek (Addison-Wesley, 1990).
+
+\bibitem{witten84} E.~Witten, Cosmic separation of phases, \emph{Phys.\ Rev.\ D} \textbf{30}, 272 (1984). \href{https://doi.org/10.1103/PhysRevD.30.272}{doi:10.1103/PhysRevD.30.272}
+
+\bibitem{woottersz82} W.~K.~Wootters, W.~H.~Zurek, A single quantum cannot be cloned, \emph{Nature} \textbf{299}, 802 (1982). \href{https://doi.org/10.1038/299802a0}{doi:10.1038/299802a0}
+
+\bibitem{zizzi00} P.~A.~Zizzi, Emergent consciousness: from the early universe to our mind, arXiv:gr-qc/0007006 (2000).
+
+\bibitem{zizzi99} P.~A.~Zizzi, Holography, quantum geometry, and quantum information theory, \emph{Entropy} \textbf{2}, 39 (2000); arXiv:gr-qc/9907063. \href{https://doi.org/10.3390/e2010039}{doi:10.3390/e2010039}
+
+\bibitem{zurek89} W.~H.~Zurek, Algorithmic randomness and physical entropy, \emph{Phys.\ Rev.\ A} \textbf{40}, 4731 (1989). \href{https://doi.org/10.1103/PhysRevA.40.4731}{doi:10.1103/PhysRevA.40.4731}
+
+\end{thebibliography}
+
+\end{document}
