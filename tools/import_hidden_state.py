@@ -57,6 +57,72 @@ DOTTED = {
 }
 
 
+# ---- cross-references into the rest of the book (editor), applied to the paper's text ----
+LINKS = [
+    ("Reversible evolution then preserves the inner product and is unitary \\cite{CompleteDerivation}.",
+     "Reversible evolution then preserves the inner product and is unitary \\cite{CompleteDerivation}. Appendices~\\ref{app:mechanics}--\\ref{app:edges} give the argument in the editor's words, and thesis~\\ref{pm:thesis:information} states its content: determinism-plus-reversibility and information conservation are one assumption."),
+    ("The arrow must come from a boundary condition (Section~\\ref{hs:sec:closure}).",
+     "The arrow must come from a boundary condition (Section~\\ref{hs:sec:closure}), or from one of the other sources the book considers: a global constraint (Part~II), irreversible absorption (Part~III), or the generic growth of structure about a Janus point, which needs no boundary condition at all (the chapter on Barbour in Part~II); thesis~\\ref{pm:thesis:time} states the limit."),
+    ("A Big-Wow reduction (Section~\\ref{hs:sec:time}) is therefore a separate process, not a special case of the dynamics.",
+     "A Big-Wow reduction (Section~\\ref{hs:sec:time}) is therefore a separate process, not a special case of the dynamics (thesis~\\ref{pm:thesis:measurement}); Parts~III and~IV are two theories of what that process is."),
+    ("which is why she takes time from the growth of entropy rather than from a Hamiltonian (section~\\ref{hs:sec:zizzi}).",
+     "which is why she takes time from the growth of entropy rather than from a Hamiltonian (section~\\ref{hs:sec:zizzi}; the arithmetic is checked in section~\\ref{mf:copying})."),
+    ("On a closed triangulated surface the hat tilings of one hand are exactly one bit per vertex (cone point): $2^{12}$ tilings of sixty hats on the icosahedron. A flip is a bijection of the $2^{12}$ states.",
+     "On a closed triangulated surface the hat tilings of one hand are exactly one bit per vertex (cone point): $2^{12}$ tilings of sixty hats on the icosahedron. A flip is a bijection of the $2^{12}$ states (section~\\ref{mm:register})."),
+    (" S(R)\\le(|\\partial R|-1)\\ln2 .\n\\end{equation}",
+     " S(R)\\le(|\\partial R|-1)\\ln2 .\n\\end{equation}\nThe count is worked in section~\\ref{mm:gauge} and set beside the one-bit cost of a measurement in section~\\ref{mf:bit}."),
+    ("but no dynamics of the model prefers a direction.\n\\end{itemize}",
+     "but no dynamics of the model prefers a direction (section~\\ref{mm:arrow}).\n\\end{itemize}"),
+    ("\\emph{A constraint on the whole fixes each part, with no signal passing between them.}",
+     "\\emph{A constraint on the whole fixes each part, with no signal passing between them.} This is the form of Adlam's all-at-once law (Part~II) in a setting where nothing is quantum and nothing is causal; the tiling's version is in section~\\ref{mm:ribbons}."),
+    ("with loop value $d=2$ \\cite{hr-gauging-monotile}.",
+     "with loop value $d=2$ \\cite{hr-gauging-monotile} (section~\\ref{mm:spins})."),
+    ("the best physical reply to the decoherence objection that ionic superpositions in a warm brain decohere in $10^{-13}$--$10^{-20}\\,$s against dynamics at \\SIrange{1}{100}{ms} \\cite{Tegmark2000}.",
+     "the best physical reply to the decoherence objection that ionic superpositions in a warm brain decohere in $10^{-13}$--$10^{-20}\\,$s against dynamics at \\SIrange{1}{100}{ms} \\cite{Tegmark2000}; the objection and the replies to it for Orch~OR are in section~\\ref{orr:sec:evidence}."),
+    ("The mean zero density is $\\frac1{2\\pi}\\ln\\frac T{2\\pi}$.\n\\end{prop}",
+     "The mean zero density is $\\frac1{2\\pi}\\ln\\frac T{2\\pi}$.\n\\end{prop}\nThat $N(T)$ is a phase-space area divided by $2\\pi\\hbar$ is the same counting of states that gives mechanics its symplectic structure (thesis~\\ref{pm:thesis:information}, section~\\ref{pm:sec:count}); here the count is of eigenvalues, there of distinguishable states."),
+    ("and the inflation factor $4+\\sqrt{15}$ is the fundamental unit of $\\mathbb Z[\\sqrt{15}]$ (the smallest solution of $x^2-15y^2=1$), so tile counts at successive levels obey an integer recurrence as primes obey the explicit formula.",
+     "and the inflation factor $4+\\sqrt{15}$ is the fundamental unit of $\\mathbb Z[\\sqrt{15}]$ (the smallest solution of $x^2-15y^2=1$), so tile counts at successive levels obey an integer recurrence as primes obey the explicit formula. The same unit closes the Kasner orbit of section~\\ref{mf:kasner}, and the same rigidity is what Part~II will call a constraint on a whole mosaic."),
+    ("Speed times size is bounded by a constant.",
+     "Speed times size is bounded by a constant. The philosophical point was made in the Stockton chapter from hypnosis and psychedelics: a unified self is assembled, not given, and here the assembly has a frame rate."),
+    ("The Penrose--Hameroff identification of $10^9$ tubulins ($\\sim\\SI{1.8e-13}{kg}$) with a \\SI{25}{ms} moment \\cite{HameroffPenrose2014} differs from this scaling by two to seven orders of magnitude; the scaling is a guide, not a prediction.",
+     "The Penrose--Hameroff identification of $10^9$ tubulins ($\\sim\\SI{1.8e-13}{kg}$) with a \\SI{25}{ms} moment \\cite{HameroffPenrose2014} differs from this scaling by two to seven orders of magnitude; the scaling is a guide, not a prediction. Part~IV presents the proposal and its standing; the Gran Sasso bound on the parameter $a$ used here is the one experiment that bears on the mechanism."),
+    ("Adlam uses the analogy to separate quantum mechanics being right for each observer's own predictions from its being right for joint predictions across observers \\cite{adlam-black-holes-friend}.",
+     "Adlam uses the analogy to separate quantum mechanics being right for each observer's own predictions from its being right for joint predictions across observers \\cite{adlam-black-holes-friend}; the four pieces of arithmetic under her discussion, the Frauchiger--Renner state, Page's curve, monogamy and the final-state condition, are checked in section~\\ref{mf:frames}."),
+    ("Omega can \\emph{be} $10^{122}$ bits without any sub-mind being able to \\emph{read} them.",
+     "Omega can \\emph{be} $10^{122}$ bits without any sub-mind being able to \\emph{read} them. Discernibility relative to an internal reference is the subject of section~\\ref{mf:discernibility}, and the hyperuniform counting behind the boundary law is section~\\ref{mm:windows}."),
+    ("An Omega mind saturating that ceiling would have exactly enough capacity to carry the specification of Alpha, in the Boltzmann sense.",
+     "An Omega mind saturating that ceiling would have exactly enough capacity to carry the specification of Alpha, in the Boltzmann sense. The Boltzmann reading is not the only one: Barbour's relational programme (Part~II) holds that the uniform early universe is the most probable shape for structure to grow out of, so that there is no deficit to explain; claim~\\ref{jb:claim:past} says what that would do to this section."),
+    ("the conditional states evolve, and without the clock the qubit is in a stationary diagonal state.",
+     "the conditional states evolve, and without the clock the qubit is in a stationary diagonal state; the example is computed and checked in section~\\ref{mf:frames}."),
+    ("in it Omega is the universe's final absorber.",
+     "in it Omega is the universe's final absorber (Part~III presents the interpretation; section~\\ref{mf:waves} the two facts under it)."),
+    ("The tiling shows that the form is consistent, not that nature has it \\stC.",
+     "The tiling shows that the form is consistent, not that nature has it \\stC. The oscillator computation is checked in section~\\ref{mf:time}, and the taxonomy of section~\\ref{mf:independence} is where the words all-at-once, retrocausal and superdeterministic are fixed."),
+    ("The two are reconciled only if the hidden entanglement lives in degrees of freedom outside those whose decoherence defines the arrow, a restriction on where in Alpha the shared registers may sit, or if the Big-Wow frame is exempt by fiat \\stF.",
+     "The two are reconciled only if the hidden entanglement lives in degrees of freedom outside those whose decoherence defines the arrow, a restriction on where in Alpha the shared registers may sit, or if the Big-Wow frame is exempt by fiat \\stF. Thesis~\\ref{pm:thesis:time} lists the other places an arrow can come from, and the Barbour chapter of Part~II gives one that needs no initial condition on entanglement."),
+    ("The portion of Omega's choices tied to Alpha is bounded by Proposition~\\ref{hs:prop:budget}(c).",
+     "The portion of Omega's choices tied to Alpha is bounded by Proposition~\\ref{hs:prop:budget}(c). The CHSH computations with and without independence are in section~\\ref{mf:independence}, and Palmer's proposal is examined in section~\\ref{mf:rational}."),
+    ("Whether a copied record has ``the same organization'' as what was measured is where the arithmetic stops and the postulate begins \\stF.",
+     "Whether a copied record has ``the same organization'' as what was measured is where the arithmetic stops and the postulate begins \\stF. The three parts of the proposition are checked in section~\\ref{mf:copying}."),
+    ("The size of the cost is not in dispute; halving the range of a uniform distribution lowers its entropy by $\\ln2$ (Proposition~\\ref{hs:prop:count}c with $J=2$), the entropy of one tiling bit and the bound per cut edge in Eq.~\\eqref{hs:eq:gauss}.",
+     "The size of the cost is not in dispute; halving the range of a uniform distribution lowers its entropy by $\\ln2$ (Proposition~\\ref{hs:prop:count}c with $J=2$), the entropy of one tiling bit and the bound per cut edge in Eq.~\\eqref{hs:eq:gauss}; section~\\ref{mf:bit} states the same cost in five languages."),
+    ("Penrose proposes a collapse that is \\emph{neither} random \\emph{nor} computable \\cite{PenroseEmperor}, a strong hypothesis that is not established, and the arguments that insight requires it are contested.",
+     "Penrose proposes a collapse that is \\emph{neither} random \\emph{nor} computable \\cite{PenroseEmperor}, a strong hypothesis that is not established, and the arguments that insight requires it are contested (section~\\ref{orr:sec:godel})."),
+    ("\\emph{Co-creation} is the right word:",
+     "\\emph{Co-creation} is the right word, and it is the Stockton thesis (thesis~\\ref{st:thesis:relational}) in the vocabulary of constraints:"),
+    ("Penrose's conformal cyclic cosmology, where the remote future of one aeon is the Big Bang of the next \\cite{penrose10};",
+     "Penrose's conformal cyclic cosmology, where the remote future of one aeon is the Big Bang of the next \\cite{penrose10}; Barbour's Janus point, where the arrow runs both ways from a most-uniform middle and the beginning needs no explanation (Part~II);"),
+]
+
+
+def apply_links(t: str) -> str:
+    for a, b in LINKS:
+        assert a in t, ("link anchor missing", a[:60])
+        t = t.replace(a, b, 1)
+    return t
+
+
 def strip_story(t: str) -> str:
     return re.sub(r"\\begin\{story\}.*?\\end\{story\}\s*", "", t, flags=re.S)
 
@@ -160,6 +226,7 @@ def main() -> None:
     body = rename_labels(body)
     body = remap_cites(body)
     body = envs(body)
+    body = apply_links(body)
     body = body.replace("\\appendix\n\\section{Computations}", "\\section{Computations}\\label{hs:sec:computations}")
     body = re.sub(r"%=+\n", "", body)
     body = body.replace("\\end{proof}\n", "\\end{proof}\n\n")
