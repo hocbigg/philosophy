@@ -1,13 +1,11 @@
-% Where Determinism Ends. Build with: python3 tools/build_book.py (or make book)
-% All chapters are in chapters/, with label prefixes st: (Stockton), or: (orientation),
-% pm: (Part II, mechanics from practice), lc: (laws as constraints),
-% tr: (transactions), orr: (objective reduction), syn: (synthesis).
-% Part II explains and credits the Assumptions of Physics programme of
-% Carcassi, Aidala and collaborators in the editor's own words; the proofs
-% are in their open-access papers, cited at the end of each chapter.
+% The Hidden State. Build with: python3 tools/build_book.py (or make book)
+% All chapters are in chapters/, with label prefixes st: (Stockton), hs: (the thought experiment),
+% or: (how to read), lc: (laws as constraints), tr: (transactions), orr: (objective reduction),
+% mf:/mm:/mp: (chapters imported from the metaphysics repository), syn: (synthesis),
+% pm: (the appendix on mechanics from experimental practice).
 \input{preamble}
 
-\title{Where Determinism Ends\\[0.6em]\large Laws, Measurement and Mind beyond Deterministic Evolution\\[0.4em]\normalsize A philosophy-of-physics reader}
+\title{The Hidden State\\[0.6em]\large Counting Minds, Laws and Measurements\\beyond Determinism}
 \author{Brent Hartshorn\\[0.3em]\small Stockton, California}
 \date{\today}
 
@@ -19,65 +17,40 @@
 \chapter*{Preface}
 \addcontentsline{toc}{chapter}{Preface}
 \markboth{Preface}{Preface}
-This book is the capstone reader of the philosophy curriculum kept in the same
-repository. It opens with a personal introduction that says where it comes from
-and what it is for, followed by a thought experiment, adapted from the author's
-paper \emph{Counting the Mind at Both Ends of Time}, that takes the
-introduction's thesis to the largest scale and attaches numbers to it; the
-preface says what is in the rest. The curriculum teaches logic, the history of the subject and the
-systematic fields; its advanced track on the philosophy of physics ends here,
-with one question worked through in detail.
+This book asks one question in several sizes. If physical evolution is
+deterministic and reversible, it conserves a count of distinguishable states,
+and a great deal of mechanics follows; but a count cannot supply a
+measurement, a direction for time, or a mind to read the result. What lies
+beyond the count?
 
-The question is this. Suppose, with Gabriele Carcassi, Christine Aidala and
-their collaborators, that the evolution of a physical system is deterministic
-and reversible, and ask what follows. Part~II explains their answer: almost
-all of particle mechanics, classical and quantum, Hamiltonian and Lagrangian,
-follows from that assumption together with an assumption about how the whole
-of a system relates to its parts. The derivation is remarkable for how much it
-recovers, and equally for what it declines to recover. It cannot say what a
-law is, beyond a map that carries states to states. It cannot describe a
-measurement, which it hands to a process outside its scope. It cannot supply
-an arrow of time. And it says nothing about the mind that prepares the states
-and reads the detectors.
+Part~I answers in the first person and at the largest scale. It begins in
+Stockton, California, with a complaint about the vagueness of what people
+there believe, and proposes to replace Descartes's \emph{I think, therefore I
+am} with \emph{I am because you are}; it then takes that thesis to a thought
+experiment about a mind at the end of time entangled with the beginning, with
+every claim tagged as established~\stE, conjectural~\stC\ or postulated~\stF.
+Parts~II to~IV present three programmes that each begin where the count
+stops: Emily Adlam's laws as global constraints, Ruth Kastner's transactional
+account of measurement, and Penrose and Hameroff's objective reduction. Each
+is followed by chapters of small computed models, written with Tristan
+Romanov, in which the property at issue can be counted. Part~V asks what
+changes if the continuum of states is given up, with Palmer's rational quantum
+mechanics and the aperiodic tilings. Part~VI compares everything on five
+questions and gives a reading path and projects.
 
-The rest of the book is about those gaps, and about three contemporary
-programmes that each take one of them as its starting point. Emily Adlam
-argues that laws should be understood not as rules of time evolution at all
-but as global constraints on whole histories, which changes what determinism
-means (Part~III). Ruth E. Kastner's relativistic transactional interpretation
-makes measurement a physical process between emitters and absorbers, with the
-Born rule as its consequence (Part~IV). Roger Penrose and Stuart Hameroff's
-orchestrated objective reduction makes the collapse of the quantum state a
-gravitational, non-computable event, and locates conscious moments in it
-(Part~V). Part~VI asks what changes if the continuum of states is given up, with
-Palmer's rational quantum mechanics and the aperiodic tilings as discrete models
-that can be counted exactly. Part~VII sets the programmes side by side and
-gives a reading path and projects.
+The derivation of mechanics from experimental practice, due to Gabriele
+Carcassi, Christine Aidala and their collaborators, is the ground the book
+stands on; it is set out in the editor's words in
+Appendices~\ref{app:mechanics}--\ref{app:edges}, in small type, for the
+reader who wants the foundations. Appendix~\ref{app:checks} lists every
+equation the computed chapters point to and what a sympy model verified about
+it. The status tags run through the whole book: a claim marked~\stC\ is a live
+hypothesis, one marked~\stF\ is kept because an argument needs it, and the
+ledger at the end of Part~VI collects them.
 
-Every chapter was written for this book. Part~II presents the Assumptions of
-Physics programme in the editor's words and from the standpoint of the
-philosophy it connects with: the logic of testable statements, the metaphysics
-of composition, and the limits of a method that starts from experimental
-practice. It explains and credits; it does not reproduce the authors' proofs
-or their text, which are in their open-access papers, cited at the end of
-each chapter, and the reader is expected to go to them. The chapters on the
-three later programmes are expository and take positions only where they say
-so. Where a claim rests on an abstract or a review rather than on a full text,
-the chapter says so. Several of the connections drawn between the programmes
-are the editor's, not the authors', and are marked as claims so that they can
-be found and disputed.
-
-Seven chapters, written with Tristan Romanov and imported from our metaphysics
-repository, set small computed models beside the philosophical positions: a
-property such as discernibility, relational description or the cost of a
-measurement is easier to assess when there is a finite model in which it can be
-counted. Every such computation points, with the mark \checked{Eq.}, to an
-entry of the appendix, which lists the equation as registered in the
-repository's knowledge base, the author's note, and what the sympy model
-verified; 996 checks pass in the build from which the appendix was taken. The
-checks test that the formulas are consistent with one another and with the
-sources' numbers. They prove no proposition of the derivation and no
-philosophical claim.
+Each chapter ends with its sources and says what was read in full and what in
+abstract. Where a connection between programmes is the editor's, it is marked
+as a claim, so that it can be found and disputed.
 
 \tableofcontents
 
@@ -103,26 +76,9 @@ philosophical claim.
 \chaptermeta{Brent Hartshorn}{chapters/hidden_closure.tex}{2026-12-18}
 \input{../chapters/hidden_closure}
 
-\chapter{What Determinism Buys, and What It Leaves Out}
-\shorttitle{What Determinism Buys}
+\chapter{How to Read This Book}
 \chaptermeta{Editor}{chapters/orientation.tex}{2026-12-17}
 \input{../chapters/orientation}
-
-\part{Mechanics from Experimental Practice}
-
-\chapter{Verifiable Statements and the Shape of a State Space}
-\shorttitle{Verifiable Statements}
-\chaptermeta{Editor, on the work of Gabriele Carcassi and Christine A. Aidala}{chapters/verification.tex}{2026-12-17}
-\input{../chapters/verification}
-
-\chapter{Determinism as the Conservation of Distinguishability}
-\shorttitle{Determinism as Conservation}
-\chaptermeta{Editor, on the work of Carcassi, Aidala, Baker and Bieri}{chapters/counting.tex}{2026-12-17}
-\input{../chapters/counting}
-
-\chapter{The Edges of the Derivation}
-\chaptermeta{Editor, on the work of Carcassi, Aidala, Baker and Bieri}{chapters/edges.tex}{2026-12-17}
-\input{../chapters/edges}
 
 \part{Laws beyond Time Evolution}
 
@@ -174,13 +130,32 @@ philosophical claim.
 \input{../chapters/tilings}
 
 \part{Where the Views Meet}
-% Part VII
 
 \chapter{Four Programmes, One Boundary}
 \chaptermeta{Editor}{chapters/synthesis.tex}{2026-12-17}
 \input{../chapters/synthesis}
 
 \appendix
+\begingroup\footnotesize
+
+\chapter{Mechanics from Experimental Practice I: Verifiable Statements}
+\label{app:mechanics}
+\shorttitle{Mechanics from Practice I}
+\chaptermeta{Editor, on the work of Gabriele Carcassi and Christine A. Aidala}{chapters/verification.tex}{2026-12-17}
+\input{../chapters/verification}
+
+\chapter{Mechanics from Experimental Practice II: Determinism as Conservation}
+\shorttitle{Mechanics from Practice II}
+\chaptermeta{Editor, on the work of Carcassi, Aidala, Baker and Bieri}{chapters/counting.tex}{2026-12-17}
+\input{../chapters/counting}
+
+\chapter{Mechanics from Experimental Practice III: The Edges of the Derivation}
+\label{app:edges}
+\chaptermeta{Editor, on the work of Carcassi, Aidala, Baker and Bieri}{chapters/edges.tex}{2026-12-17}
+\shorttitle{Mechanics from Practice III}
+\input{../chapters/edges}
+
+\endgroup
 \chapter{The Checked Equations}
 \label{app:checks}
 \chaptermeta{Generated by tools/kb\_appendix.py}{chapters/appendix_checks.tex}{2026-12-18}
