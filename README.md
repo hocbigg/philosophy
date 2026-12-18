@@ -1,4 +1,4 @@
-## The book in six figures
+## The book in figures
 
 Each figure is drawn by a script in [`figures/`](figures/) from the book's own models and tables; `python3 figures/make_all.py` regenerates them.
 
@@ -10,6 +10,8 @@ Each figure is drawn by a script in [`figures/`](figures/) from the book's own m
 | *From mind to cell.* The gravitational reduction time of a phonon condensate in a microtubule lattice is 10⁵ to 10¹⁹ s; Orch OR's 25 ms is out of reach for every smearing length the Gran Sasso experiment allows. (Part IV) | *The anatomy of a mind.* The unfolded spacings of the first 400 Riemann zeros repel like the eigenvalues of a random Hermitian matrix. The zeros were proved to lie on the critical line in November 2026; the chapter says what that did to the thought experiment. (Part I) |
 | [![The event horizon of the self](figures/self_horizon.png)](figures/fig_self_horizon.py) | [![The capacity ladder](figures/capacity_ladder.png)](figures/fig_capacity_ladder.py) |
 | *The event horizon of the self.* A self is a distribution behind a Markov blanket. Its divergence from the world is finite while it stays inside the world's support and infinite the moment it does not; the reverse divergence is infinite already. *I am because you are*, as information theory. (Part I) | *How large can a mind become?* Bits by what a mind is made of: matter falls 18 orders short of the cosmic horizon, so the largest mind must be made of gravitational degrees of freedom, and the Nariai limit is the top rung. (Part I) |
+| [![Two horizons become one](figures/nariai_horizons.png)](figures/fig_nariai_horizons.py) | [![Squeezed flux on the Nariai horizon](figures/nariai_flux.png)](figures/fig_nariai_flux.py) |
+| *Gravity from a divergence.* The black-hole and cosmological horizons of Schwarzschild–de Sitter merge at the Nariai limit into one sphere of area 4π/Λ with one temperature. There the entropic derivation of the Einstein equations (Jacobson; Dorau and Much) has every term finite, and the chapter says what it still does not derive: the 1/4, and the sign of the area change. (Part II) | *Borrowing and paying back.* A squeezed excitation of the horizon violates the null energy condition in windows of boost time; weighted by the modular weight the windows sum to zero. The algebra behind the cancellation is proved in Lean; the companion repository is [NariaiRelativeEntropy](https://github.com/brentharts/NariaiRelativeEntropy). (Part II) |
 
 ## A result worth reading first
 
@@ -154,7 +156,7 @@ Studies the relationship between the mental and the physical, the nature of cons
 
 ## Building the book
 
-The capstone book of the Philosophy of Physics track, *The Hidden State* (formerly *Where Determinism Ends*), is compiled from source in this repository: `book/book.tex` is the spine and `chapters/` holds the twenty-two chapters and the generated appendix. Appendices A to C present the *Assumptions of Physics* programme of Carcassi, Aidala and collaborators in the author's own words, crediting the ideas and citing the authors' open-access papers for the proofs; no text from their papers is reproduced. A prebuilt `book/book.pdf` is kept in the repository.
+The capstone book of the Philosophy of Physics track, *The Hidden State* (formerly *Where Determinism Ends*), is compiled from source in this repository: `book/book.tex` is the spine and `chapters/` holds the twenty-three chapters and the generated appendix. Appendices A to C present the *Assumptions of Physics* programme of Carcassi, Aidala and collaborators in the author's own words, crediting the ideas and citing the authors' open-access papers for the proofs; no text from their papers is reproduced. A prebuilt `book/book.pdf` is kept in the repository.
 
     make book       # builds book/book.pdf with latexmk (TeX Live)
     make stats      # the book as a graph: counts, cross-chapter links, problems found
