@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the appendix of checked equations for Where Determinism Ends.
+"""Generate the appendix of checked equations for The Hidden State.
 
 Reads kb/equations.json (a copy of sympy_models/build/equations.json from the
 metaphysics repository, github.com/crustos/metaphysics, which export.py writes
