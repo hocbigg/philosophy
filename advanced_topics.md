@@ -6,6 +6,7 @@ Specialization tracks designed for learners who have completed the core undergra
 - [Philosophy of Language, Mind, and Cognitive Science](#philosophy-of-language-mind-and-cognitive-science): Theories of reference, the hard problem of consciousness, intentionality, and cognitive architecture.
 - [Advanced Metaphysics and Philosophy of Science](#advanced-metaphysics-and-philosophy-of-science): Modal realism, constructive empiricism, laws of nature, and the philosophical foundations of spacetime physics.
 - [Moral, Political, and Legal Philosophy](#moral-political-and-legal-philosophy): Metaethical realism, contractualist ethics, distributive justice, analytical jurisprudence, and the ethics of mortality.
+- [Philosophy of Physics: Determinism, Laws, Measurement, and Mind](#philosophy-of-physics-determinism-laws-measurement-and-mind): Deriving mechanics from deterministic reversible evolution, laws as global constraints, the transactional interpretation, and objective reduction; capstone book included in this repository.
 - [Continental Philosophy and Critical Theory](#continental-philosophy-and-critical-theory): Phenomenological ontology, Frankfurt School critique of instrumental reason, post-structuralist genealogy, and social epistemology.
 
 ## Mathematical Logic and Formal Epistemology
@@ -65,6 +66,36 @@ Philosophy of Law and Jurisprudence: [Philosophy of Law (MIT OpenCourseWare / Ju
 Philosophy of Law and Jurisprudence: [The Concept of Law (H. L. A. Hart / Oxford University Press)](https://books.google.com/books?isbn=9780199644704) - The cornerstone text of modern analytical jurisprudence, defining law as the union of primary and secondary rules grounded in a social rule of recognition.
 
 Ethics of Mortality and Personal Identity: [Death (Open Yale Courses / Shelly Kagan)](https://oyc.yale.edu/philosophy/phil-176) - A full-semester video lecture course investigating the nature of personal identity, the metaphysics of death, the rationality of suicide, and the value of life.
+
+## Philosophy of Physics: Determinism, Laws, Measurement, and Mind
+
+Follows a single thread, the assumption that physical evolution is deterministic and reversible, through a derivation of classical and quantum mechanics and three contemporary programmes that begin where that assumption stops. The track's capstone is the book [*Where Determinism Ends*](book/book.pdf) kept in this repository (sources in `book/` and `chapters/`; build with `make book`), which presents the derivation in philosophical terms, with chapters on each of the three programmes, a comparison, a reading path and projects. Prerequisites: the core curriculum, plus the Mathematical Logic track for the Gödel argument and the Advanced Metaphysics and Philosophy of Science track for laws and realism.
+
+Deriving Mechanics from Assumptions: [From Physical Assumptions to Classical and Quantum Hamiltonian and Lagrangian Particle Mechanics (Gabriele Carcassi, Christine A. Aidala, David J. Baker, & Lydia Bieri / Journal of Physics Communications, open access)](https://arxiv.org/abs/1702.07052) - Obtains Hamiltonian, Lagrangian, relativistic and quantum mechanics from deterministic reversible evolution and an assumption about parts and wholes, and locates measurement, the arrow of time and the experimenter outside the derivation; Part II of the capstone book is a philosophical presentation of it.
+
+Deriving Mechanics from Assumptions: [Hamiltonian Mechanics Is Conservation of Information Entropy (Gabriele Carcassi & Christine A. Aidala / Studies in History and Philosophy of Modern Physics)](https://arxiv.org/abs/2004.11569) - Reads the determinism assumption as the conservation of Shannon information and shows that the canonical transformations are exactly the information-preserving ones.
+
+Deriving Mechanics from Assumptions: [Assumptions of Physics (Gabriele Carcassi & Christine A. Aidala / Maize Books, open access)](https://doi.org/10.3998/mpub.12204707) - The project's book-length statement, with the general mathematical theory of experimental science that the derivation presupposes.
+
+Deriving Mechanics from Assumptions: [Reverse Physics: From Laws to Physical Assumptions (Gabriele Carcassi & Christine A. Aidala / Foundations of Physics)](https://arxiv.org/abs/2111.09107) - A short statement of the method: start from laws and find the minimal physical assumptions that recover them, with six equivalent characterizations of classical mechanics.
+
+Laws as Global Constraints: [Laws of Nature as Constraints (Emily Adlam / Foundations of Physics)](https://arxiv.org/abs/2109.13836) - Argues that fundamental laws are constraints on the whole history of the universe, with time-evolution laws as a special case, and that neither Humean nor standard governing accounts accommodate action principles, retrocausal models or information-theoretic constraints.
+
+Laws as Global Constraints: [Determinism Beyond Time Evolution (Emily Adlam)](https://arxiv.org/abs/2110.07656) - Replaces Laplacean determinism with global, strong, weak and hole-free global determinism, and applies the framework to quantum chance, frequency constraints and superdeterminism.
+
+Laws as Global Constraints: [Foundations of Quantum Mechanics (Emily Adlam / Cambridge Elements)](https://doi.org/10.1017/9781108885515) - A compact survey of nonlocality, contextuality, the reality of the wavefunction and the measurement problem, written from the standpoint the two papers above develop.
+
+Measurement as a Physical Process: [The Transactional Interpretation of Quantum Mechanics: A Relativistic Treatment, 2nd ed. (Ruth E. Kastner / Cambridge University Press)](https://doi.org/10.1017/9781108907538) - The full statement of the possibilist and relativistic transactional interpretation: offer and confirmation waves as physical possibilities, measurement as a completed transaction, the Born rule from the handshake, and the quantum-classical boundary set by the electromagnetic coupling.
+
+Measurement as a Physical Process: [On the Status of the Measurement Problem: Recalling the Relativistic Transactional Interpretation (Ruth E. Kastner)](https://arxiv.org/abs/1709.09367) - The shortest open-access statement of the relativistic version and its reply to Maudlin's objection; read before the book.
+
+Measurement as a Physical Process: [The Transactional Interpretation of Quantum Mechanics (John G. Cramer / Reviews of Modern Physics)](https://doi.org/10.1103/RevModPhys.58.647) - The original proposal, from the Wheeler-Feynman absorber theory.
+
+Objective Reduction and Consciousness: [Consciousness in the Universe: A Review of the 'Orch OR' Theory (Stuart Hameroff & Roger Penrose / Physics of Life Reviews)](https://doi.org/10.1016/j.plrev.2013.08.002) - The 2014 review of orchestrated objective reduction, with the gravitational reduction time scale, the microtubule biology, replies to critics and the panprotopsychist metaphysics; read with the published comments in the same issue.
+
+Objective Reduction and Consciousness: [Shadows of the Mind: A Search for the Missing Science of Consciousness (Roger Penrose / Oxford University Press)](https://books.google.com/books?isbn=9780195106466) - The Gödel argument for the non-computability of mathematical understanding and the gravitational proposal for state reduction, in one place.
+
+Objective Reduction and Consciousness: [Underground Test of Gravity-Related Wave Function Collapse (Sandro Donadi et al. / Nature Physics)](https://doi.org/10.1038/s41567-020-1008-4) - The experiment that rules out the parameter-free Diósi-Penrose model by the absence of its predicted radiation; the one direct test of the reduction mechanism.
 
 ## Continental Philosophy and Critical Theory
 

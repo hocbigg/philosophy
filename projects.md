@@ -8,6 +8,7 @@ A curated directory of concrete project walkthroughs, step-by-step methodologica
 - [Conduct an Applied Ethics Case Analysis](#conduct-an-applied-ethics-case-analysis)
 - [Write an Exegetical Commentary on a Primary Text](#write-an-exegetical-commentary-on-a-primary-text)
 - [Draft a Public Philosophy Essay or Op-Ed](#draft-a-public-philosophy-essay-or-op-ed)
+- [Work Through *Where Determinism Ends*](#work-through-where-determinism-ends)
 
 ## Write an Argumentative Philosophy Essay
 
@@ -46,3 +47,14 @@ A curated directory of concrete project walkthroughs, step-by-step methodologica
 - [The Use of Narrative in Public Philosophy: A Diagrammatic Guide (Barry Lam / Blog of the APA)](https://blog.apaonline.org/2018/10/01/the-use-of-narrative-in-public-philosophy-a-diagrammatic-guide/)
 - [Op-Ed Writing: The Basics (The OpEd Project)](https://www.theopedproject.org/resources)
 - [Public Philosophy Editors on Pitching (Helen De Cruz & David V. Johnson / Blog of the APA)](https://blog.apaonline.org/2020/12/10/public-philosophy-editors-on-pitching/)
+
+## Work Through *Where Determinism Ends*
+
+Projects from the capstone book of the Philosophy of Physics track ([PDF](book/book.pdf); the full list with instructions is in its last chapter). Each uses one of the formats above.
+
+- Reconstruct the measurement argument of Carcassi et al.'s derivation paper as a numbered argument map, compare it with the book's reconstruction, then align it premise by premise with Kastner's transactional account.
+- Restate the derivation's first assumption, deterministic and reversible evolution, as a global constraint in Adlam's sense, and decide what, if anything, is lost when time evolution is not assumed to generate it.
+- Suppose both the transactional and the gravitational accounts of collapse are correct; for a photomultiplier and for a dust grain, work out which trigger comes first and whether the other could follow from it.
+- Write an exegetical commentary on one primary text: Adlam's *Laws of Nature as Constraints*, Kastner's *On the Status of the Measurement Problem*, or Hameroff and Penrose's *Consciousness in the Universe*.
+- Construct a thought experiment in which the experimenter is herself an irreducible system, and test it against the Wigner's-friend literature and against Orch OR.
+- Write an op-ed on whether the world has an arrow of time, using only the four positions compared in the book's last chapter.

@@ -9,7 +9,7 @@ Philosophy is the systematic examination of fundamental questions concerning rea
 
 This curriculum is designed for self-directed learners starting from scratch, with no prior formal background assumed. It provides a lean, rigorous foundation covering the central historical traditions, logical tools, and systematic subfields that define an undergraduate education in philosophy. 
 
-This core does not attempt to cover the entire discipline. Advanced subfields, specialized methodologies, and technical concentrations (such as modal logic, decision theory, philosophy of science, and critical theory) are reserved for [Advanced Topics](advanced_topics.md). To engage directly with primary source literature, refer to [Readings](extras/readings.md); to explore structured lecture series, consult [Courses](extras/courses.md); and to apply these methods through independent writing and argument analysis, visit [Projects](projects.md).
+This core does not attempt to cover the entire discipline. Advanced subfields, specialized methodologies, and technical concentrations (such as modal logic, decision theory, philosophy of science, and critical theory) are reserved for [Advanced Topics](advanced_topics.md). To engage directly with primary source literature, refer to [Readings](extras/readings.md); to explore structured lecture series, consult [Courses](extras/courses.md); and to apply these methods through independent writing and argument analysis, visit [Projects](projects.md). The Philosophy of Physics track ends in a book kept in this repository, [*Where Determinism Ends*](book/book.pdf), which explains Carcassi and Aidala's derivation of mechanics from deterministic reversible evolution in philosophical terms and adds chapters on Adlam's laws as constraints, Kastner's transactional interpretation and Penrose and Hameroff's objective reduction; see [Building the book](#building-the-book).
 
 ### Recommended Study Path
 
@@ -137,3 +137,13 @@ Studies the relationship between the mental and the physical, the nature of cons
 [Minds and Machines (MIT OpenCourseWare / Alex Byrne)](https://ocw.mit.edu/courses/24-09-minds-and-machines-fall-2011/) - A structured course with detailed lecture notes, study materials, and syllabi exploring the Chinese Room argument, functionalism, and physicalist theories of consciousness; works as a syllabus guide through the Chalmers reader.
 
 [Philosophy of Mind Lectures (UC Berkeley / John Searle)](https://www.youtube.com/playlist?list=PL553DCA4DB88B0408) - An audio lecture course covering intentionality, dualism, behaviorism, and consciousness directly from one of the discipline's most influential contributors; provides an alternative, conversational lecture format to Byrne's course notes.
+
+## Building the book
+
+The capstone book of the Philosophy of Physics track, *Where Determinism Ends*, is compiled from source in this repository: `book/book.tex` is the spine and `chapters/` holds the eight chapters, all written for this book. Part II presents the *Assumptions of Physics* programme of Carcassi, Aidala and collaborators in the editor's own words, crediting the ideas and citing the authors' open-access papers for the proofs; no text from their papers is reproduced. A prebuilt `book/book.pdf` is kept in the repository.
+
+    make book       # builds book/book.pdf with latexmk (TeX Live)
+    make stats      # the book as a graph: counts, cross-chapter links, problems found
+    make graph      # JSON, Graphviz and a PDF map of the graph in build/graph/
+
+`tools/build_book.py` and `tools/book_graph.py` come from the [physics repository](https://github.com/brentharts/physics). The graph reads every part, chapter, section and theorem-like statement (assumptions, theses, claims) and every `\ref` and `\cite` between them, so the links from the later chapters into Part II are checked on every build. `book/bbm.sty` is a one-line shim for a font package that is not in every TeX Live; remove it if yours has `bbm`.
