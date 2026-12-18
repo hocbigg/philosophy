@@ -1,0 +1,79 @@
+% Chapter source for Part II. Label prefix: pm:
+\begin{abstract}
+Once a state space has the shape that finite experiments give it, a single further requirement, that evolution be deterministic and reversible, turns out to carry most of mechanics with it. This chapter explains why, without reproducing the proofs. The key idea, due to Carcassi, Aidala and their collaborators, is that a deterministic and reversible evolution can neither merge distinguishable states nor split one, so it conserves the \emph{number} of distinguishable states in any region; Hamiltonian mechanics is what one gets when that count is a density on a continuum, and conservation of the count is conservation of information. Which mechanics one gets, classical or quantum, then depends on an assumption about parts and wholes that philosophers will recognize as mereological. The chapter states the assumptions in its own words, sets out what each buys, works a small example, and places each assumption in the philosophical tradition it belongs to: Laplace, Leibniz, Shannon and the metaphysics of composition.
+\keywords{Determinism $\cdot$ Reversibility $\cdot$ Information $\cdot$ Mereology $\cdot$ Hamiltonian mechanics}
+\end{abstract}
+
+\section{Two senses of determinism}
+\label{pm:sec:senses}
+
+Laplace's intelligence, which knows the state of the universe at one instant and computes its state at every other, is the picture that the word \emph{determinism} usually calls up~\cite{Laplace1814,Earman1986}. The picture has two parts that are easy to run together. One is that the present fixes the future: the evolution is a function from states to states. The other is that the present also fixes the past: the function is invertible. The first is determinism proper; the second is reversibility. A world could have one without the other. A process that sends two distinct states to the same later state is deterministic but not reversible, and information about which of the two obtained is lost in it.
+
+The programme's first assumption demands both.
+
+\begin{assump}[Determinism and reversibility]
+\label{pm:ass:determinism}
+For the systems under study, the state at any one time fixes the state at any other, earlier or later. The evolution between two times is therefore a one-to-one correspondence between states.
+\end{assump}
+
+The wording is the editor's; the content is that of the derivation~\cite{CompleteDerivation}. Three remarks are in order before anything is derived from it.
+
+First, the assumption is about a form, not a content. It says that a law of evolution is a bijection; it does not say which bijection, and it does not say what makes the bijection a law rather than a coincidence. The programme is deliberately silent on the metaphysics of lawhood, and Part~III is where that silence is filled.
+
+Second, the assumption is stated for a system, not for the universe. The authors are explicit that they do not claim it for the world as a whole, and the next chapter shows that the one process they cannot bring under it, measurement, is one in which a system is coupled to something outside itself.
+
+Third, and this is the observation the whole Part turns on, a one-to-one correspondence has a consequence that is invisible until one remembers the previous chapter. States are things an experiment can tell apart. A bijection cannot send two distinguishable states to one, because then they would not have been distinguishable by any later test; and it cannot send one state to two, because then the earlier state would not have fixed the later. So the evolution preserves distinguishability. Carcassi and Aidala put this as the conservation of the number of states: if a region of the state space contains a certain quantity of distinguishable states, its image under the evolution contains the same quantity~\cite{HamiltonianInformation}. In a finite state space the quantity is a count. In a continuum it is a density, and the surprise of the programme is how much the existence of such a density forces.
+
+\section{What the count forces}
+\label{pm:sec:count}
+
+Consider the simplest continuous case: a system whose state is given by a single coordinate $q$ and whose evolution is some smooth bijection $q \mapsto f(q)$. If one asks how many distinguishable states lie in a small interval, the answer depends on the resolution of the tests, and under the map the interval is stretched or compressed by a factor $|f'(q)|$, so a count that is uniform before the map is not uniform after it. Nothing is conserved. A one-dimensional state space therefore cannot carry a density of states that every deterministic reversible evolution preserves.
+
+Now give the system a second coordinate $p$, and ask the same question of a small rectangle in the $(q,p)$ plane. A map that stretches $q$ by a factor $\lambda$ and compresses $p$ by the same factor leaves the rectangle's area unchanged. If the count of distinguishable states in a region is proportional to its area, such a map conserves it. The derivation shows that, in a space of any even dimension, the requirement that \emph{every} deterministic reversible evolution conserve the count singles out a definite structure on the space, which mathematicians call a symplectic form, and that the maps conserving it are exactly the canonical transformations of classical mechanics~\cite{CompleteDerivation,Arnold}. The conserved count is Liouville's theorem, which in the textbooks is derived from Hamilton's equations and here is what Hamilton's equations are derived from. And once the evolution is required to be continuous in time as well, so that it is generated by a vector field on the state space, the generator must be a function $H(q,p)$ whose derivatives give the field, which is to say that the evolution obeys Hamilton's equations. The reader who wants the chain of propositions should go to the derivation paper; what matters here is its shape.
+
+\begin{thesis}[Mechanics as conservation of information]
+\label{pm:thesis:information}
+On a state space with the structure of the previous chapter, the requirement that evolution be deterministic and reversible is equivalent to the requirement that the density of distinguishable states be conserved, which is equivalent to Hamiltonian mechanics. Reading the density as Shannon information, the content of assumption~\ref{pm:ass:determinism} is that physical evolution neither creates nor destroys information.
+\end{thesis}
+
+The information reading is the authors' own and is the title of one of their papers~\cite{HamiltonianInformation}. It is more than a gloss. Shannon's entropy, defined for a distribution over distinguishable alternatives~\cite{Shannon}, is the quantity a bijection on the alternatives leaves fixed, and Jaynes long ago argued that the entropy of statistical mechanics is an instance of it~\cite{Jaynes}. The derivation adds that the dynamics of mechanics is \emph{also} an instance of it: the symplectic form measures information per unit region, and Hamilton's equations are the statement that evolution is an information-preserving flow. A philosopher will want to note what has and has not been shown. It has been shown that, given states distinguishable by finite tests, determinism-plus-reversibility and information-conservation are the same assumption. It has not been shown that either is true; the assumption is an input, chosen because the practice of preparing and re-preparing a system seems to require it. Part~III asks whether that practice is a good guide to the form of fundamental law, and Part~V describes a proposal on which the assumption fails at a definite rate.
+
+A second consequence of the count deserves separate mention because it bears on the status of time. If time is treated as one more coordinate of the state, paired with energy as position is paired with momentum, the whole construction goes through on the enlarged space and the resulting mechanics is relativistic: a state is a point of spacetime together with an energy-momentum, and the relativistic constraint between them is the statement that the extended phase space has one fewer independent dimension than it appears to~\cite{CompleteDerivation}. The programme thus arrives at a space in which time is not the parameter along which states evolve but a coordinate like any other, and the evolution is a flow on that space. This is precisely the standpoint from which Adlam, in Part~III, argues that laws of time evolution are not fundamental. The derivation and the constraints view meet here, and the reader should mark the place.
+
+\section{Parts and wholes}
+\label{pm:sec:mereology}
+
+Everything so far holds for a single system with a single state. Mechanics, classical or quantum, is about systems that have parts, and the second family of assumptions is about how the state of a whole relates to the states of its parts. This is a question philosophers have discussed since the atomists under the name of composition, and the derivation's answer to it is where classical and quantum mechanics part company.
+
+\begin{assump}[Infinitesimal reducibility]
+\label{pm:ass:reducibility}
+A classical system can be divided into parts, each part into smaller parts, and so on without limit; at each stage the state of the whole is fixed by the states of the parts, and the evolution of the whole by the evolution of the parts.
+\end{assump}
+
+\begin{assump}[Irreducibility]
+\label{pm:ass:irreducibility}
+A quantum system cannot be so divided: the state of the whole, however completely specified, says nothing about the state of any part, and the system is prepared and detected only as a whole.
+\end{assump}
+
+The derivation's classical mechanics is the mechanics of a material that satisfies assumption~\ref{pm:ass:reducibility}: a classical particle is an infinitesimal part of such a material, the state of the material is a distribution over the states of its parts, and conservation of the count applies to that distribution. Its quantum mechanics is the mechanics of a system that satisfies assumption~\ref{pm:ass:irreducibility}. The mathematics changes because a state that carries no information about parts cannot be a distribution over them, and the authors show that the structure left over, once distinguishability and the conserved count are imposed on an irreducible system, is a complex vector space with an inner product, on which deterministic reversible evolution is unitary and the continuous version is the Schr\"odinger equation~\cite{CompleteDerivation}. The Born rule, in the form that detection statistics are given by the inner product, follows from requiring that an unbiased array of detectors register the system's distribution of amplitude; the individual detection event does not follow, and the next chapter is about that.
+
+The philosophical content of the pair is considerable and the curriculum's unit on metaphysics, under composition and mereology, is the place to argue it. Assumption~\ref{pm:ass:reducibility} is the thesis that composition is unrestricted and that wholes supervene on their parts, down to arbitrarily small parts: the Democritean picture with the atoms shrunk to nothing. Leibniz objected to exactly this picture, holding that a true unity cannot be composed of parts that are themselves divisible~\cite{Leibniz1714}, and assumption~\ref{pm:ass:irreducibility} is close to his conclusion, if not to his reason for it. What is new in the derivation is that the choice between the two assumptions is not a free metaphysical option but has empirical consequences: one yields commuting observables, the other does not, and the difference is testable. The authors note elsewhere that classical mechanics is recovered from quantum mechanics in a limit of high entropy, which is to say when the system is so poorly specified that the parts' states are effectively independent~\cite{HighEntropy}. Reducibility is then not false but approximate, and the metaphysics of composition inherits a parameter.
+
+One more assumption completes the set, and it is of a different kind.
+
+\begin{assump}[Kinematic equivalence]
+\label{pm:ass:kinematic}
+For the systems under study, specifying a trajectory through space is equivalent to specifying the evolution of the state: position and velocity along the path fix the state, and the state fixes them.
+\end{assump}
+
+This is the assumption that turns Hamiltonian mechanics into Lagrangian mechanics. Under it the derivation shows that the Hamiltonian must be quadratic in momentum up to a vector and a scalar potential, so that the only forces available are those of a particle in an electromagnetic-like field, and that the trajectories extremize an action~\cite{CompleteDerivation}. The action principle is thus a theorem of the programme, derived from time evolution, and the note the authors add, that the variational problem is well posed only when the Hamiltonian is convex in momentum, shows that the derived form is narrower than the one it was derived from. Hunt, Carcassi and Aidala have since made the direction explicit as a philosophical thesis, that Hamiltonian mechanics is more fundamental than Lagrangian because a system needs to satisfy fewer physical conditions to be Hamiltonian than to be Lagrangian~\cite{HamiltonianPrivilege}. Part~III takes up the question whether the derivation runs in the right direction.
+
+\section{What has been bought}
+\label{pm:sec:bought}
+
+It is useful to tabulate the exchange. For the price of assumption~\ref{pm:ass:determinism}, the programme obtains the symplectic structure of state space, canonical transformations, Liouville's theorem and Hamilton's equations, with their relativistic extension and an interpretation of all of it as conservation of information. For the price of assumption~\ref{pm:ass:reducibility} it obtains classical particle mechanics; for the price of assumption~\ref{pm:ass:irreducibility}, the Hilbert space, unitary evolution, the Schr\"odinger equation and the statistical form of the Born rule; for the price of assumption~\ref{pm:ass:kinematic}, Lagrangian mechanics, the restriction of forces to potentials, and the action principle. The programme's later \emph{reverse physics} papers extend the method, finding several further sets of assumptions each equivalent to classical mechanics~\cite{ReversePhysics} and treating the quantum case in the same spirit~\cite{ReversePhysicsQM}.
+
+What has not been bought is a theory of lawhood, a description of measurement, a direction for time, or an account of the experimenter. The next chapter sets out each of these as the programme itself does, as a limit of its method rather than an oversight, and the three Parts that follow are built on them.
+
+\section*{Sources}
+Primary: the derivation paper~\cite{CompleteDerivation}, which is open access, and \emph{Hamiltonian Mechanics Is Conservation of Information Entropy}~\cite{HamiltonianInformation}; both were read in full and the chapter's claims about what is derived are checked against them, though the proofs are not reproduced and the wording is the editor's throughout. \emph{Reverse Physics}~\cite{ReversePhysics} and its quantum sequel~\cite{ReversePhysicsQM} for the later form of the method; \cite{HighEntropy} for the classical limit. Background: Laplace~\cite{Laplace1814} and Earman~\cite{Earman1986} on determinism; Shannon~\cite{Shannon} and Jaynes~\cite{Jaynes} on information; Arnold~\cite{Arnold} for the mathematics of symplectic mechanics; Leibniz~\cite{Leibniz1714} on composition.

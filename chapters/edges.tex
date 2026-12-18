@@ -1,0 +1,76 @@
+% Chapter source for Part II. Label prefix: pm:
+\begin{abstract}
+A derivation is defined as much by what it declines to derive as by what it derives. This chapter sets out the four places where the programme of the previous two chapters stops, by its own account: it has no theory of what makes a law a law; it cannot describe the individual measurement event, only its statistics; it cannot supply a direction to time; and it presupposes an experimenter it does not describe. The measurement limit is treated in detail, with a reconstruction in the editor's words of the argument from irreducibility to the Born statistics and of the authors' notion of a system's ``unstated part''. Each limit is stated as a thesis, and the three Parts that follow are each built on one of them.
+\keywords{Measurement problem $\cdot$ Born rule $\cdot$ Arrow of time $\cdot$ Laws of nature $\cdot$ Observer}
+\end{abstract}
+
+\section{Limits by design}
+\label{pm:sec:limits}
+
+The programme's authors are unusually candid about the boundary of their results, and the candour is part of the method: if the mathematics of mechanics is to follow from a few requirements on experimental practice, then whatever does not follow is a sign of something the practice does not contain. This chapter lists what does not follow. It is organized as four theses, each of which is the starting point of a later Part, and the order is the order of the book.
+
+\section{The law gap}
+\label{pm:sec:law}
+
+Assumption~\ref{pm:ass:determinism} says that a law of evolution is a bijection between states at different times. It does not say what distinguishes a lawful bijection from an accidental one, and the programme does not try to: its question is what structure a law must have, not what a law is. The question it leaves is the one the curriculum's unit on philosophy of science treats under laws of nature, with the Humean regularity account on one side and governing accounts on the other, and the programme's results are compatible with either.
+
+But the programme does commit to something about laws, namely their \emph{form}: a law carries a state at one time to a state at another. This is the time-evolution form, and it is built into the assumption from the start. Two features of the programme's own results put the form under strain. The relativistic construction treats time as a coordinate of the state rather than the parameter of its evolution, and on that space a law is a flow, not a succession. And the action principle is derived as a theorem, so that a condition on a whole trajectory is obtained from a condition on instants, although the authors' own note on the Lagrangian shows that the derived form is narrower than the Hamiltonian one. Neither feature contradicts the time-evolution form; both suggest that it may not be the only form in which the same physics can be stated.
+
+\begin{thesis}[The law gap]
+\label{pm:thesis:law}
+The programme takes a law of evolution to be a deterministic, reversible map between states at different times, and derives mechanics from the form of that map. It offers no account of what makes the map a law, and its form excludes laws that constrain a whole history at once, although its own results include such a law as a theorem.
+\end{thesis}
+
+Part~III presents Adlam's argument that the global form is fundamental and the time-evolution form derived.
+
+\section{The measurement gap}
+\label{pm:sec:measurement}
+
+This is the limit the programme treats most carefully and the one on which the rest of the book most depends, so the argument is reconstructed here in full. The reconstruction is the editor's; the reader should compare it with the authors' own~\cite{CompleteDerivation}.
+
+Consider an irreducible system, in the sense of assumption~\ref{pm:ass:irreducibility}, approaching an array of detectors. The system's state fixes a distribution of amplitude over the array, the quantity the inner product measures.
+
+\begin{enumerate}
+  \item By irreducibility, the system has no parts, so it cannot be partly absorbed by one detector and partly by another. If it is detected at all, it is detected whole, by one detector.
+  \item The state, being a distribution over the array, does not single out any detector. So which detector fires is not fixed by the state. Since the state is by definition everything the experimenter can prepare and verify, which detector fires is not fixed by anything the experimenter can prepare and verify.
+  \item Suppose the detectors are unbiased: none registers more or less than its share of the incoming amplitude. Then over many repetitions of the same preparation, the fraction of events at each detector must equal the amplitude's distribution over the array. This is the Born rule, in its statistical form.
+  \item The individual event is therefore not deterministic in the state. Either it is deterministic in something else, or it is not deterministic at all. The programme cannot decide which, because anything that fixed the event and could be prepared and verified would be part of the state, contradicting step~2.
+\end{enumerate}
+
+The authors give a name to the ``something else'' of step~4: the \emph{unstated part} of a system, what is physically there but makes no difference to any test and so does not enter the state. Their position is that the detection event may be fixed by the unstated part of the detector, of the system, or of the environment, and that the derivation has no way to say which, nor whether any of them does. Two consequences follow. The evolution of the unstated part, if it has one, is not deterministic and reversible in the sense of assumption~\ref{pm:ass:determinism}, since if it were, it would conserve distinguishability and could be brought into the state. And the Born statistics are a constraint on whatever the unstated part does: it may decide the event, but not in a way that biases the frequencies, since those are fixed by the state.
+
+\begin{thesis}[The measurement gap]
+\label{pm:thesis:measurement}
+For an irreducible system, the detection event is not fixed by the state. Its statistics are fixed, in the form of the Born rule, by the requirement that detectors be unbiased. What fixes the event, if anything does, lies outside the state, evolves non-deterministically, and cannot bias the statistics. The programme does not say what it is, when it acts, or what the system's state is afterward.
+\end{thesis}
+
+The reader who has done the curriculum's unit on philosophy of mind will have met a structurally similar argument in Chalmers's work on consciousness: a theory of the functional role of experience is shown to leave the experience itself undetermined, and the question is whether to conclude that something further exists or that the question is confused. The measurement gap has the same two readings. On the first, the unstated part is real and a theory of it is wanted; Parts~IV and~V are two such theories, with very different accounts of what the unstated part is and when it acts. On the second, the programme has shown that no such theory can be had from within experimental practice, and the gap is a limit of knowledge rather than a hole in the world. The authors' own remarks lean toward the second, and their later no-go result against models that treat the quantum state as a classical distribution over hidden facts~\cite{PsiOnticNoGo} closes off the most obvious way of filling the gap. The authors' quantum sequel to reverse physics describes a non-selective measurement, in which the outcome is not recorded, as an open-system equilibration~\cite{ReversePhysicsQM}; this says what the process looks like from the outside but, as the authors note, not what happens in any one run.
+
+\section{The time gap}
+\label{pm:sec:time}
+
+A bijection has an inverse, and nothing in assumption~\ref{pm:ass:determinism} prefers the map to its inverse. The mechanics derived from it is therefore symmetric under the reversal of time, as Hamiltonian and unitary mechanics are. The programme cannot define a direction of time, and says so. It also cannot define time itself in the sense of a flow: in the relativistic construction, time is a coordinate, and what plays the role of evolution is a flow on the extended space whose parameter is not time.
+
+The authors point to two kinds of proposal for where an arrow could come from, neither of which they endorse. One locates it in the global geometry of spacetime, as Castagnino, Lombardi and Lara do~\cite{Castagnino}; the other locates it in the loss of experimental access to a system's fine state, so that the arrow is a feature of what can be verified rather than of what happens~\cite{Wolfson}. The second is in the spirit of the programme, since it makes the arrow a consequence of the same practice that gave the state space its shape; the first is in the spirit of Part~III, since it makes the arrow a global constraint.
+
+\begin{thesis}[The time gap]
+\label{pm:thesis:time}
+Deterministic reversible evolution is symmetric under time reversal and cannot supply a direction to time. Any arrow must come from outside the assumptions: from a global condition, from a loss of access, or from a process, such as measurement, that is itself not deterministic and reversible.
+\end{thesis}
+
+Each of the three later Parts supplies an arrow of a different kind: none at all (constraints), absorption (transactions), reduction (objective reduction).
+
+\section{The mind gap}
+\label{pm:sec:mind}
+
+The previous chapters were explicit that the programme assumes an experimenter who prepares, repeats and tests, and who stands outside the state space. The assumption is harmless as long as the experimenter is not herself under study. The measurement argument above shows that it cannot stay harmless, because the detector is a physical system and the derivation says nothing about whether it is reducible or irreducible, about what its unstated part does, or about what happens when the experimenter reads it. A no-go theorem on the absoluteness of observed events in scenarios where one observer measures another~\cite{MukherjeeHance} sharpens the point: if observed events are not absolute, the experimenter's record is itself relative to what is accessible, which is a conclusion the programme can accept but not explain.
+
+\begin{thesis}[The mind gap]
+\label{pm:thesis:mind}
+The programme presupposes an experimenter who prepares and tests, and does not describe her as a physical system. It therefore says nothing about measurement as performed by a system within the theory, about what a record is, or about what, if anything, the experimenter's experience has to do with the detection event.
+\end{thesis}
+
+Of the three programmes that follow, only the last addresses this gap directly, and it does so with the most contested proposal in the book. The reader should hold the question as the programme leaves it, open, and judge each later Part partly by how it handles it.
+
+\section*{Sources}
+The derivation paper~\cite{CompleteDerivation}, in particular its treatment of the projection postulate and its closing discussion, is the primary source for all four theses; the reconstruction of the measurement argument is the editor's. \cite{PsiOnticNoGo}, \cite{ReversePhysicsQM}, \cite{Castagnino}, \cite{Wolfson} and~\cite{MukherjeeHance} were consulted as the authors' own pointers beyond the derivation; the first two were read in full, the rest in abstract.

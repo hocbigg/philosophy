@@ -1,0 +1,86 @@
+% Chapter source for Part III. Label prefix: lc:
+\begin{abstract}
+Emily Adlam proposes that the fundamental laws of physics are constraints on the whole history of the universe, understood as modal structure, rather than rules that carry the present state into the future. Laws of time evolution are a special case; action principles, boundary conditions, retrocausal models and the information-theoretic constraints of quantum theory are others. Determinism is then redefined as a property of the laws' selection of histories, in strengths she calls global, strong global, weak global and hole-free. This chapter sets out the view, the kinds of law it is designed for, its relation to Humean and governing accounts, and what it says about the derivation of Part~II, whose first assumption is a time-evolution law and whose own result includes an action principle.
+\keywords{Laws of nature $\cdot$ Constraints $\cdot$ Global determinism $\cdot$ Humeanism $\cdot$ Action principle}
+\end{abstract}
+
+\section{The time-evolution paradigm}
+\label{lc:sec:paradigm}
+
+Newton's mechanics gave physics a template for what a law is: a rule that takes the state of the world at one instant and produces the state at the next. Laplace made the template into a thesis about the world, that a sufficiently informed intelligence could compute the whole future from the present, and philosophy of science has mostly discussed determinism, causation and explanation in those terms since. The derivation of Part~II is an unusually pure instance of the template. Assumption~\ref{pm:ass:determinism} says that evolution is a bijection between states at different times, and everything else follows from asking what structure such a bijection must preserve.
+
+Adlam's starting observation is that physics itself has been drifting away from the template for a century, without philosophy quite noticing~\cite{AdlamConstraints}. The examples she gives are of several kinds, and it is worth listing them because the derivation touches most of them.
+
+\begin{itemize}
+  \item \emph{Action principles.} Lagrangian mechanics says that the actual trajectory extremizes the action over the whole interval. Written as a differential equation it looks like time evolution; written as the principle it is, it is a condition on the whole path. Feynman's path integral gives the quantum amplitude as a sum over whole paths. Wharton has argued that this ``all-at-once'' form should be taken as fundamental and the differential form as derived~\cite{Wharton2015}. The derivation goes the other way: it obtains the action principle from Hamiltonian evolution plus kinematic equivalence (assumption~\ref{pm:ass:kinematic}).
+  \item \emph{General relativity and quantum gravity.} A solution of Einstein's equations is a whole spacetime. One can slice it and run an initial-value problem, but the slicing is not part of the physics, and several approaches to quantum gravity have no time variable to evolve in.
+  \item \emph{Retrocausal and time-symmetric models.} The two-state vector formalism, Wharton's retrocausal path-integral models, Sutherland's causally symmetric Bohmian model, Kent's Lorentzian beables and the transactional interpretation (Part~IV) all condition on the future as well as the past. They are not time-evolution laws in either direction.
+  \item \emph{Information-theoretic constraints.} No-signalling, no-cloning, information causality and the monogamy of entanglement are stated as prohibitions on what any process can achieve, not as dynamics. They are the kind of principle from which reconstructions of quantum theory start, and the derivation's own propositions on irreducibility have the same character.
+  \item \emph{Consistency conditions.} Earman's treatment of closed timelike curves imposes global consistency on a history, ruling out paradoxical ones. Constructor theory states physics as which tasks are possible and which impossible, and the Kelvin form of the second law is already of that form.
+\end{itemize}
+
+None of these is naturally a map from states at $t$ to states at $t+dt$. Adlam's claim is not that time-evolution laws are wrong but that an account of lawhood that only fits them is too narrow, and that both the Humean and the main non-Humean accounts are built around them.
+
+\section{Laws as constraints}
+\label{lc:sec:constraints}
+
+The proposal is simple to state. Let a \emph{mosaic} be a complete history of the world, in Lewis's sense: everything that happens, everywhere, at all times. A constraint is a set of mosaics, the ones in which it holds. A law selects a constraint; a probabilistic law induces a probability distribution over constraints. The actual mosaic must lie in the intersection of the constraints selected by all the laws.
+
+\begin{defn}[Constraint]
+\label{lc:def:constraint}
+A constraint is a subset of the space of mosaics. A fundamental law of nature is a modal fact that selects a constraint, or a probability distribution over constraints, and the actual mosaic lies in the intersection of the selected constraints.
+\end{defn}
+
+Three features of the definition matter. First, it is extensional: a constraint is identified by which histories satisfy it, not by how it is written, so an action principle and its Euler--Lagrange equations select the same constraint. Second, it is global: a constraint is a condition on the whole history, so laws that relate distant times or that have no time direction are no harder to express than Newton's. Third, it is realist and modal: the laws are prior to the mosaic and have modal force, which is what distinguishes the view from the Humean best-system account. A time-evolution law is recovered as the constraint that excludes every history in which the state at a later time is not the image of the state at an earlier one.
+
+Why insist on modal force? Adlam's argument against the Humean is that some laws are \emph{possibility} laws: they say that something can be done, such as that any state can be reached by a continuous reversible transformation, or that a certain task is possible. ``$X$ is possible'' cannot be analysed as ``$X$ occurs,'' so a view on which laws are summaries of what occurs has no room for them. Her argument against governing views is that they localize. Armstrong's laws are relations among universals instantiated at places and times, Cartwright's and Mumford's are powers of individuals exercised at times, and both struggle with a law like no-signalling that is about a whole history and no individual in it. Maudlin's primitivism is the nearest neighbour, and Adlam allows that her view may be a species of it; her complaint is that Maudlin builds time evolution into the primitive. The 2025 paper softens the opposition to powers: it proposes that the world is governed by global constraints and that causal powers earn a place in the ontology as the entities that figure in the best set of local conditional descriptions extractable from the constraints, a dualism in which the global level is fundamental~\cite{AdlamPowers2025}.
+
+The view has company. Chen and Goldstein's minimal primitivism holds that laws govern by constraining the mosaic without any fundamental direction of time~\cite{ChenGoldstein2022}; Meacham's nomic likelihood account takes nomic probabilities over histories as primitive~\cite{Meacham2023}. Meacham has since surveyed the three together as ``primitive global constraint'' accounts and set out a framework for debating them~\cite{ErgoGlobalConstraints}. Adlam's \emph{Foundations of Quantum Mechanics} is the accessible entry to her reasons for thinking quantum theory pushes in this direction~\cite{AdlamElement}.
+
+\section{Determinism beyond time evolution}
+\label{lc:sec:determinism}
+
+If laws are constraints, Laplacean determinism is the wrong notion of determinism, and Adlam gives three reasons~\cite{AdlamDeterminism}. It has a temporal direction, so it gives the wrong verdict for worlds with retrocausal, non-Markovian or all-at-once laws, which may be perfectly determined without the present fixing the future. It privileges the initial state, which the time symmetry of the fundamental laws gives no reason to do. And it runs together determinism, a property of the world, with predictability, a property of what an agent can compute, which is the confusion the derivation avoids when it separates the state from the unstated part (section~\ref{pm:sec:measurement}).
+
+In their place she defines determinism as a property of the laws' selection of histories.
+
+\begin{defn}[Global determinism]
+\label{lc:def:global}
+A theory is globally deterministic if every fundamental law selects a single constraint, that is, induces a probability distribution that puts probability one on one constraint. It is \emph{strongly} globally deterministic if the intersection of the selected constraints contains exactly one mosaic; \emph{weakly} globally deterministic if the intersection contains more than one, so that some features of the history are left arbitrary but none are left to objective chance; and \emph{hole-free} globally deterministic if no two mosaics in the intersection differ only on a small region, so that whatever arbitrariness remains cannot be localized.
+\end{defn}
+
+The hole-free condition is named for Einstein's hole argument. A theory with diffeomorphism freedom leaves the history arbitrary inside a hole while fixing it outside; such a world is weakly but not hole-free deterministic. The distinction is useful precisely because it separates two things the Laplacean picture runs together: whether the laws fix everything, and whether what they leave open is the kind of thing that could show up in a localized event, such as the firing of one detector rather than another.
+
+The second half of the paper applies the framework to quantum theory. Objective chance in a globally deterministic world is impossible by definition, so Adlam asks how apparent chance could arise, and answers with constraints on frequencies: laws that fix the long-run statistics of outcomes without fixing individual outcomes. Superdeterminism, in which the hidden variables of a Bell experiment are correlated with the measurement settings, is discussed as the extreme case, and the paper is careful to separate the conceptual point, that global determinism makes such correlations unmysterious, from the empirical question of whether any such model is viable~\cite{AdlamDeterminism,AdlamGlobal2018}.
+
+\section{Bearing on the derivation}
+\label{lc:sec:bearing}
+
+The derivation and the constraints view agree about more than one might expect, and disagree at a precise point.
+
+They agree that the content of determinism is conservation of information. Adlam's strong global determinism says the laws pick out one history; thesis~\ref{pm:thesis:information} says the map between any two times preserves the count of distinguishable states, which is to say the information. Read as a constraint, assumption~\ref{pm:ass:determinism} selects the set of histories along which that count is conserved. Nothing in the derivation's mathematics requires the constraint to be \emph{generated} by stepping forward in time; the relativistic construction described in section~\ref{pm:sec:count} already treats time as a coordinate and evolution as a flow on a space in which time is not privileged.
+
+They disagree about which form is fundamental. The derivation obtains the action principle from time evolution plus kinematic equivalence; its authors then observe that the variational problem is well defined only when the Hamiltonian is convex in momentum, so not every Hamiltonian has a Lagrangian (section~\ref{pm:sec:mereology}). Adlam and Wharton read the path integral as evidence that the all-at-once form is prior. The disagreement is not settled by the mathematics, which goes both ways where both forms exist. It is settled, if at all, by which starting point one takes as physically meaningful, and here the derivation has a genuine argument: its starting point is what an experimenter can do, and an experimenter prepares a state and waits. A constraint on a whole history is not something one can prepare. The reply available to Adlam is that laboratory practice is a poor guide to the form of fundamental law, because a laboratory is a small open subsystem whose boundary conditions are set from outside, and that the derivation's own admission that it cannot apply to the universe as a whole (its remark that the classical assumption cannot be fundamental) concedes the point.
+
+\begin{claim}
+\label{lc:claim:unstated}
+In Adlam's taxonomy, the world of the derivation is at most weakly globally deterministic, and not hole-free.
+\end{claim}
+
+The reason is the unstated part. The derivation holds (thesis~\ref{pm:thesis:measurement}) that the state determines all statistics but that individual measurement outcomes depend on what it calls the unstated part, which evolves non-deterministically and is physically indistinguishable. If the laws do not fix the unstated part, then the intersection of the constraints contains many mosaics, differing in which detector fires on each occasion; and since those differences are localized to detector events, two allowed mosaics can differ on a small region. Whether this is a defect depends on one's view of the hole-free condition. Adlam's motivation for it is the hole argument, where localized arbitrariness is a sign of surplus structure. The derivation would say the arbitrariness is not surplus: it is the shadow of irreducibility, the fact that the whole does not fix the parts, and removing it would violate assumption~\ref{pm:ass:irreducibility}. This is a place where a reader can do original work: is irreducibility a constraint in Adlam's sense, and if so, what does it select?
+
+A last connection is methodological. Carcassi and Aidala's \emph{reverse physics} starts from laws and looks for the minimal physical assumptions that recover them~\cite{ReversePhysics}; the quantum sequel finds that, under stated background assumptions, deterministic and reversible evolution is equivalent to unitarity~\cite{ReversePhysicsQM}. Adlam starts from laws and looks for the modal structure they express. Both are reverse-engineering projects that refuse to take the formalism as given. They differ in what they hope to find at the bottom: physical requirements on a practice, or facts about what is possible. The curriculum's unit on philosophy of science, under the heading of scientific realism, is where that difference is usually argued, and the reader should bring the two programmes to it.
+
+\section{Objections}
+\label{lc:sec:objections}
+
+Three objections recur in the literature and the reader should weigh them.
+
+The \emph{thinness} objection says that a set of mosaics is too little to be a law: it does not explain why the history is as it is, it merely lists what is allowed. Letertre's defence of the global constraints approach against this objection, in a setting without spacetime, is the most direct treatment~\cite{Letertre}. Adlam's own answer is that explanation by constraint is a recognized form, and that the past hypothesis and the value of the cosmological constant are already explained that way if at all.
+
+The \emph{epistemic access} objection says that we only ever observe local time evolution, so the global form is idle. This is the derivation's objection, put above, and it is the strongest. The reply has to be that locality of access does not entail locality of law.
+
+The \emph{chance} objection says that if the world is globally deterministic, quantum probabilities are frequencies fixed by constraint, and the usual arguments against superdeterminism (loss of experimental freedom, conspiracy) apply. Adlam's distinction between frequency constraints and superdeterminism proper is her reply, and whether it holds is open.
+
+\section*{Sources}
+Primary: Adlam, \emph{Laws of Nature as Constraints}~\cite{AdlamConstraints} (read in full, open access) and \emph{Determinism Beyond Time Evolution}~\cite{AdlamDeterminism} (read in full); \emph{Constraints and Causal Powers}~\cite{AdlamPowers2025} (abstract); \emph{Foundations of Quantum Mechanics}~\cite{AdlamElement} (front matter and bibliography). Context: Chen and Goldstein~\cite{ChenGoldstein2022} and Meacham~\cite{Meacham2023,ErgoGlobalConstraints} (abstracts and introductions); Wharton~\cite{Wharton2015}; Letertre~\cite{Letertre} (abstract and contents).
