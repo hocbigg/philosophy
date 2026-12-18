@@ -57,4 +57,6 @@ Projects from the capstone book of the Philosophy of Physics track ([PDF](book/b
 - Suppose both the transactional and the gravitational accounts of collapse are correct; for a photomultiplier and for a dust grain, work out which trigger comes first and whether the other could follow from it.
 - Write an exegetical commentary on one primary text: Adlam's *Laws of Nature as Constraints*, Kastner's *On the Status of the Measurement Problem*, or Hameroff and Penrose's *Consciousness in the Universe*.
 - Construct a thought experiment in which the experimenter is herself an irreducible system, and test it against the Wigner's-friend literature and against Orch OR.
-- Write an op-ed on whether the world has an arrow of time, using only the four positions compared in the book's last chapter.
+- Write an op-ed on whether the world has an arrow of time, using only the positions compared in the book's last chapter.
+- Run one sympy model from the metaphysics repository that the book's appendix names, and write down for one equation exactly what was checked and what the chapter's claim goes beyond.
+- Decide in what sense the Spectre tiling, fixed by a global condition with no local rule, is a model of a law in Adlam's sense and in what sense only of a constraint without modal force.
